@@ -6,7 +6,7 @@ Bitcoin is the money of the internet. By design, bitcoins have several highly de
 
 On top of that, Bitcoin is decentralized. Decentralization adds an extra layer of robustness because the Bitcoin network has no single point of failure.
 
-Any and all Bitcoin transactions are publicly available on the a ledger a.k.a “The Blockchain”, and are immutable [[1](#immutability)].
+Any and all Bitcoin transactions are publicly available on the a ledger a.k.a “The Blockchain”, and are immutable [[1](*notes#immutability)].
 
 While originally designed to be a currency, Bitcoin supports a limited scripting language that can be used to store metadata on the blockchain. The term “Colored Coins” refers to a protocol that uses the blockchain as a public ledger for asset manipulation. 
 
