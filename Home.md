@@ -1,0 +1,1 @@
+Welcome to the colu colored coins protocol wiki!
