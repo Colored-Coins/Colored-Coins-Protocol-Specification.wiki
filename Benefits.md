@@ -15,14 +15,15 @@ We can attach metadata to any colored transaction. Not only when the asset is is
 ### Process zero confirmation transactions
 why?
 
+### Support light wallets
+Colu's protocol supports SPV wallets
+
+### Support for smart contracts
+Colu's protocol supports adding rules in the metadata that can be used for creating smart contracts on top of Bitcoin
+
 ***
 *  Runs on top of the secure Bitcoin blockchain, does not require a fork in Bitcoin
 *  Does not have it's own currency thus avoiding issues of centralization etc
 *  More than 3 assets in a transaction
-*  Work in 0 confirmations
-*  Torrents
-
-* Possible to add metadata in a send transaction, not only at issuance, critical for use cases like movie tickets
 * Smart contracts via Rule Engine
-* Support for SPV wallets
 * Cheaper in big transactions
