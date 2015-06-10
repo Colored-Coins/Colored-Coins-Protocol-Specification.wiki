@@ -18,14 +18,19 @@ why?
 
 ### Support light wallets
 Colu's protocol supports SPV wallets
+TODO: write more
 
 ### Support for smart contracts
 Colu's protocol supports adding rules in the metadata that can be used for creating smart contracts on top of Bitcoin
+TODO: expand 
 
 ### Number of assets in a transaction
 Colu's protocol supports more than 3 assets in a transaction
+This makes transactions cheaper
 
 Why?
 
 ### Price
 Colu's protocol is cheaper for big transactions
+
+Why exactly..
