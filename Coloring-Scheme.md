@@ -13,9 +13,13 @@ Brute force through keys until you get an address that encodes your data, extrem
 #### 1 of N Multisig Address
 These are more complex Bitcoin addresses that require one key out of N to redeem. We can use only one key as a real key (like with a standard address) and encode 32 bytes of data in the remaining `N-1` keys.
 
+#### OP_RETURN
+OP_RETURN is a command in the Bitcoin scripting language that was specifically added to allow developers to add metadata on the blockchain. Currently a Bitcoin transaction can accommodate a single OP_RETURN command and each OP_RETURN command can accommodate up to 40 bytes on information. However, there is a live debate about the size of OP_RETURN outputs and it seems possible that the size will be increased to 80 bytes in the foreseeable future.
+
+ 
 ### Summary Table
 | Method             | Pros       |  Cons  | 
-| ----------------   |------------|------- |
+| -------------------------   |------------|------- |
 | **Value**          | Very Simple  | Expensive, temporary burden on the network  |
 | **Fake** Address   | Simple, up to 20 bytes | Lost coins, permanent burden on the network | 
 | **Vanity** Address | Simple       | Resource intensive, impractical for more than a few bytes | 
