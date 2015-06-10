@@ -24,7 +24,9 @@ The advantage given by using the blockchain as the backbone for such asset manip
 
 # Desired attributes of a colored coins protocol
 * Embed the maximal amount of data with minimal amount of load on the blockchain
-
+* Be as decentralized as possible
+* Allow for sending arbitrary amounts of metadata with every colored transaction
+* Allow for both mutable assets (can be reissued) and immutable assets (cannot be reissued)
 
 # Implementations
 Over the past few years we have seen the appearance of several colored coins implementations (which are part of the larger [Bitconi 2.0](bitcoin-2.0) movement.
