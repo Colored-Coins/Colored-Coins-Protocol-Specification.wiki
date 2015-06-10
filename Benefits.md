@@ -1,4 +1,8 @@
 ## Advantages of Colu Coloring scheme
+
+# Use of Torrent files
+some colored coins implementations store asset metadata on their servers and embed a link to that data on Bitcoin blockchain
+
 *  Runs on top of the secure Bitcoin blockchain, does not require a fork in Bitcoin
 *  Does not have it's own currency thus avoiding issues of centralization etc
 *  Re-issuance, Asset lock by tying to UTXO at issuance
