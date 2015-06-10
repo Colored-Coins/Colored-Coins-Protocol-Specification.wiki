@@ -22,11 +22,9 @@ Colu's protocol supports SPV wallets
 ### Support for smart contracts
 Colu's protocol supports adding rules in the metadata that can be used for creating smart contracts on top of Bitcoin
 
-### 
+### Number of assets in a transaction
+Colu's protocol supports more than 3 assets in a transaction
+Why?
 
-***
-*  Runs on top of the secure Bitcoin blockchain, does not require a fork in Bitcoin
-*  Does not have it's own currency thus avoiding issues of centralization etc
-*  More than 3 assets in a transaction
-
-* Cheaper in big transactions
+### Price
+Colu's protocol is cheaper for big transactions
