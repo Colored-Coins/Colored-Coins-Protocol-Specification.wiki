@@ -14,14 +14,21 @@ Brute force through keys until you get an address that encodes your data, extrem
 These are more complex Bitcoin addresses that require one key out of N to redeem. We can use only one key as a real key (like with a standard address) and encode 32 bytes of data in the remaining `N-1` keys.
 
 #### OP_RETURN
-OP_RETURN is a command in the Bitcoin scripting language that was specifically added to allow developers to include metadata on the blockchain. Currently 40 bytes of information can be added to a transaction using OP_RETURN. However, there is a live debate about the size of OP_RETURN outputs and it seems possible that the size will be increased to 80 bytes in the foreseeable future.
+OP_RETURN is a command in the Bitcoin scripting language that was specifically added to allow the inclusion of metadata on the blockchain. Currently 40 bytes of information can be added to a transaction using OP_RETURN. However, there is a live debate about the size of OP_RETURN outputs and it seems possible that the size will be increased to 80 bytes in the foreseeable future.
 
+#### Input Sequence
+This is an unused 32 bit integer .
+
+#### Coinbase
+Miners can include up to 100 bytes worth of data in a coinbase transaction.
  
 ### Summary Table
 | Method             | Pros       |  Cons  | 
 | -------------------------   |------------|------- |
-| **Value**          | Very Simple  | Expensive, temporary burden on the network  |
-| **Vanity** Address | Simple       | Resource intensive, impractical for more than a few bytes | 
-| **Fake** Address   | Simple, 20 bytes | Lost coins, permanent burden on the network | 
+| **Value**                   | Very Simple  | Expensive, temporary burden on the network  |
+| **Vanity** Address          | Simple       | Resource intensive, impractical for more than a few bytes | 
+| **Fake** Address            | Simple, 20 bytes | Lost coins, permanent burden on the network | 
 | 1 of N **Multisig** Address | `32x(N-1)` bytes | More complex, temporary burden on the network|
-| OP_RETURN                   | 40 bytes, no burden on the network |
+| **OP_RETURN**               | 40 bytes, no burden on the network |
+| **Sequence**                | | Only 4 bytes
+| **Coinbase**                | Up to 100 bytes| Can only be used by Miners|
