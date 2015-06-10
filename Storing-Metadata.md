@@ -1,4 +1,4 @@
-# Metadata storage on the Bitcoin blockchain
+## Metadata storage on the Bitcoin blockchain
 
 There are several ways to store data on top of the Bitcoin blockchain.
 #### Value
