@@ -12,10 +12,12 @@ Asset ID's are attached to a specific UTXO, not an address. Thus, even if the is
 ### Metadata on every colored transaction
 We can attach metadata to any colored transaction. Not only when the asset is issued.
 
+### Process zero confirmation transactions
+why?
+
 ***
 *  Runs on top of the secure Bitcoin blockchain, does not require a fork in Bitcoin
 *  Does not have it's own currency thus avoiding issues of centralization etc
-*  Re-issuance, Asset lock by tying to UTXO at issuance
 *  More than 3 assets in a transaction
 *  Work in 0 confirmations
 *  Torrents
