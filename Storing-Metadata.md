@@ -22,7 +22,7 @@ This is an unused 32 bit integer .
 #### Coinbase
 Miners can include up to 100 bytes worth of data in a coinbase transaction.
  
-### Summary Table
+## Comparison of Data Storage Methods
 | Method             | Pros       |  Cons  | 
 | -------------------------   |------------|------- |
 | **Value**                   | Very Simple  | **Expensive**, temporary burden on the network  |
