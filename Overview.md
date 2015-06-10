@@ -1,6 +1,6 @@
 # Bitcoin
 
-Bitcoin is the forerunner and by far the most widely used cryptocurrency. In what follows we will use the customary notation of referring to the Bitcoin network/protocol as **Bitcoin** (Capitalized) and to the units of currency flowing in the Bitcoin network as **bitcoins** (lowercase). Sometimes we will be using  smaller units called **satoshis**. There are 100 million satoshis in one bitcoin.
+Bitcoin is the forerunner and by far the most widely used cryptocurrency. In what follows we will use the customary notation of referring to the Bitcoin network/protocol as **Bitcoin** (Capitalized) and to the units of currency flowing in the Bitcoin network as **bitcoins** (lowercase). Sometimes we will be using  smaller units called **[satoshis](notes#satoshis)**.
 
 By design, bitcoins have several highly desired technical attributes
 * Fixed supply
@@ -10,7 +10,7 @@ By design, bitcoins have several highly desired technical attributes
 
 On top of that, Bitcoin is decentralized. Decentralization adds an extra layer of robustness because the Bitcoin network has no single point of failure.
 
-Any and all Bitcoin transactions are publicly available on the a ledger a.k.a “The Blockchain”, and are immutable [[1](notes#immutability)].
+Any and all Bitcoin transactions are publicly available on the a ledger a.k.a “The Blockchain”, and are  [immutable](notes#immutability).
 
 # Colored Coins
 
@@ -28,4 +28,3 @@ Over the past few years we have seen the appearance of several colored coins imp
 * [chromawallet](http://chromawallet.com/)
 * [coinspark](http://coinspark.org/)
 * [colu](http://www.colu.co)
-
