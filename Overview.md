@@ -36,3 +36,4 @@ Colored Coins are in fact a part of a larger theme in cryptocurrency development
 * [Counterparty]()
 * [Nxt]()
 * [SideChains]()
+* [Ripple]()
