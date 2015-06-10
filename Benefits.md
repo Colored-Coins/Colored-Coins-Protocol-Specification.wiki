@@ -24,6 +24,7 @@ Colu's protocol supports adding rules in the metadata that can be used for creat
 
 ### Number of assets in a transaction
 Colu's protocol supports more than 3 assets in a transaction
+
 Why?
 
 ### Price
