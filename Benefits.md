@@ -6,7 +6,7 @@ There are several important advantages to this approach:
 * **Decentralization**: even if our servers go down, the data is not lost 
 * The information is **provably immutable**: the torrent link is the hash of the metadata itself
 
-### Locked/unlocked assets
+### Coherent issuance policy
 Colu's protocol supports two types of Assets, locked and unlocked. 
 Locked asset ID's are attached to a specific UTXO, not an address. Thus, even if the issuers still holds the private key of the issuing address they cannot issue more assets.
   
