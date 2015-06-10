@@ -29,11 +29,3 @@ Over the past few years we have seen the appearance of several colored coins imp
 * [coinspark](http://coinspark.org/)
 * [colu](http://www.colu.co)
 
-# Bitcoin 2.0
-Colored Coins are in fact a part of a larger theme in cryptocurrency development dubbed **Bitcoin 2.0**
-* [Ethereum]()
-* [Mastercoin]()
-* [Counterparty]()
-* [Nxt]()
-* [SideChains]()
-* [Ripple]()
