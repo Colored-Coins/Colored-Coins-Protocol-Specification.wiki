@@ -1,5 +1,5 @@
 ## Advantages of Colu Coloring scheme
-
+*  Runs on top of the secure Bitcoin blockchain, does not require a fork in Bitcoin
 *  Re-issuance, Asset lock by tying to UTXO at issuance
 *  More than 3 assets in a transaction
 *  Work in 0 confirmations
