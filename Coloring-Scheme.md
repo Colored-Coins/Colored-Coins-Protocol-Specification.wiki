@@ -11,11 +11,12 @@ Encode data in the Address itself. Because the Address encodes data of your choi
 Brute force through keys until you get an address that encodes your data, extremely resource intensive and impractical for anything bigger than a couple of bytes.
 
 #### 1 of N Multisig Address
+These are more complex Bitcoin addresses that require one key out of N to redeem. We can use only one key as a real key (like with a standard address) and encode 32 bytes of data in the remaining `N-1` keys.
 
 ### Summary Table
 | Method             | Pros       |  Cons  | 
 | ----------------   |------------|------- |
-| Value              | Very Simple  | Expensive, temporary burden on the network  |
-| Fake Address       | Simple, up to 20 bytes | Lost coins, permanent burden on the network | 
-| Vanity Address     | Simple       | Resource intensive, impractical for more than a few bytes | 
-| 1 of N **Multisig** Address | Can store up to 32x(N-1) bytes | More complex
+| **Value**          | Very Simple  | Expensive, temporary burden on the network  |
+| **Fake** Address   | Simple, up to 20 bytes | Lost coins, permanent burden on the network | 
+| **Vanity** Address | Simple       | Resource intensive, impractical for more than a few bytes | 
+| 1 of N **Multisig** Address | Can store up to `32x(N-1)` bytes | More complex
