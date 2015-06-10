@@ -10,7 +10,7 @@ There are several important advantages to this approach:
 Asset ID's are attached to a specific UTXO, not an address. Thus, even if the issuers still holds the private key of the issuing address they cannot issue more assets.
   
 ### Metadata on every colored transaction
-
+We can attach metadata to any colored transaction. Not only when the asset is issued.
 
 ***
 *  Runs on top of the secure Bitcoin blockchain, does not require a fork in Bitcoin
