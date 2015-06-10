@@ -1,6 +1,8 @@
 # Bitcoin
 
-Bitcoin is the forerunner and by far the most widely used cryptocurrency. By design, bitcoins have several highly desired technical attributes
+Bitcoin is the forerunner and by far the most widely used cryptocurrency. In what follows we will use the customary notation of referring to the Bitcoin network/protocol as **Bitcoin** (Capitalized) and to the units of currency flowing in the Bitcoin network as **bitcoins** (lowercase). Sometimes we will be using  smaller units called **satoshis**. There are 100 million satoshis in one bitcoin.
+
+By design, bitcoins have several highly desired technical attributes
 * Fixed supply
 * Non-counterfeitable
 * Divisible
