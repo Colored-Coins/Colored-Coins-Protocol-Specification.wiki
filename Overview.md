@@ -12,9 +12,9 @@ On top of that, Bitcoin is decentralized. Decentralization adds an extra layer o
 
 Any and all Bitcoin transactions are publicly available on the a ledger a.k.a “The Blockchain”, and are immutable [[1](notes#immutability)].
 
-While originally designed to be a currency, Bitcoin supports a limited scripting language that can be used to store metadata on the blockchain. The term “Colored Coins” refers to a protocol that uses the blockchain as a public ledger for asset manipulation. 
-
 # Colored Coins
+
+While originally designed to be a currency, Bitcoin supports a limited scripting language that can be used to store metadata on the blockchain. The term “Colored Coins” refers to a protocol that uses the blockchain as a public ledger for asset manipulation. 
 
 The basic trick is to create digital tokens by [associating metadata](storing-metadata) with a bitcoin transaction that can unambiguously represent the creation or transfer of an asset (hence “coloring the (bit)coins”).
 
