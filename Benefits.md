@@ -1,4 +1,4 @@
-# Advantages of Colu Coloring scheme
+## Advantages of Colu Coloring scheme
 
 *  Re-issuance, Asset lock by tying to UTXO at issuance
 *  More than 3 assets in a transaction
