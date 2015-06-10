@@ -22,6 +22,10 @@ The value of such digital assets is tied to a real-world promise by the asset is
 
 The advantage given by using the blockchain as the backbone for such asset manipulation is that one can rely on the blockchain’s transparency, immutability, ease of transfer and non-counterfeitability to transfer and trade such digital tokens with unprecedented security and ease.
 
+# Desired attributes of a colored coins protocol
+* Embed the maximal amount of data with minimal amount of load on the blockchain
+
+
 # Implementations
 Over the past few years we have seen the appearance of several colored coins implementations (which are part of the larger [Bitconi 2.0](bitcoin-2.0) movement.
 * [openassets](https://www.coinprism.com/)
