@@ -25,10 +25,10 @@ Miners can include up to 100 bytes worth of data in a coinbase transaction.
 ### Summary Table
 | Method             | Pros       |  Cons  | 
 | -------------------------   |------------|------- |
-| **Value**                   | Very Simple  | Expensive, temporary burden on the network  |
-| **Vanity** Address          | Simple       | Resource intensive, impractical for more than a few bytes | 
+| **Value**                   | Very Simple  | **Expensive**, temporary burden on the network  |
+| **Vanity** Address          | Simple       | Resource intensive, **impractical** for more than a few bytes | 
 | **Fake** Address            | Simple, 20 bytes | Lost coins, permanent burden on the network | 
-| 1 of N **Multisig** Address | `32x(N-1)` bytes | More complex, temporary burden on the network|
+| 1 of N **Multisig** Address | `32x(N-1)` bytes | More **complex**, temporary burden on the network|
 | **OP_RETURN**               | 40 bytes, no burden on the network |
 | **Sequence**                | | Only 4 bytes
-| **Coinbase**                | Up to 100 bytes| Can only be used by Miners|
+| **Coinbase**                | Up to 100 bytes| Can only be used by **Miners**|
