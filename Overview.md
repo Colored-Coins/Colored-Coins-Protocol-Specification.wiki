@@ -14,6 +14,6 @@ While originally designed to be a currency, Bitcoin supports a limited scripting
 
 # Colored Coins
 
-The basic trick is to create digital tokens by [associating metadata](storing_data) with a bitcoin transaction that can unambiguously represent the creation or transfer of an asset (hence “coloring the (bit)coins”).
+The basic trick is to create digital tokens by [associating metadata](storing-metadata) with a bitcoin transaction that can unambiguously represent the creation or transfer of an asset (hence “coloring the (bit)coins”).
 The value of such digital assets is tied to a real-world promise by the asset issuers that they are willing to redeem those digital tokens for something of value in the real world. 
 The advantage given by using the blockchain as the backbone for such asset manipulation is that one can rely on the blockchain’s transparency, immutability, ease of transfer and non-counterfeitability to transfer and trade such digital tokens with unprecedented security and ease.
