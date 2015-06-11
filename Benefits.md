@@ -6,6 +6,8 @@ There are several important advantages to this approach:
 * **Decentralization**: even if our servers go down, the data is not lost 
 * The information is **provably immutable**: the torrent link is the hash of the metadata itself
 
+![Using torrent files to keep metadata allows decentralization and provable immutability](https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcST49YrJZnZvhg_k0yKnNPysd72j5cGbfEUZogKNSEUM2ZOzVyLrQ)
+
 ## Coherent issuance policy
 Colu's protocol supports two types of Assets, locked and unlocked. 
 ### Locked Assets
