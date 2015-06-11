@@ -1,14 +1,20 @@
 ## Advantages of Colu's Coloring scheme
 
 ### Use of Torrent files
-some colored coins implementations store asset metadata on their servers and embed a link to that data on Bitcoin blockchain. Our implementation stores asset metadata in torrent files.
+some colored coins implementations store asset metadata on their servers and embed a link to that data on the Bitcoin blockchain. Colu's implementation stores asset metadata in torrent files.
 There are several important advantages to this approach:
 * **Decentralization**: even if our servers go down, the data is not lost 
 * The information is **provably immutable**: the torrent link is the hash of the metadata itself
 
 ### Coherent issuance policy
 Colu's protocol supports two types of Assets, locked and unlocked. 
-Locked asset ID's are attached to a specific UTXO, not an address. Thus, even if the issuers still holds the private key of the issuing address they cannot issue more assets.
+#### Locked Assets
+Locked asset ID's are attached to a specific UTXO, not to an address. Thus, even if the issuers still hold the private key of the issuing address they cannot issue more assets.
+
+#### Unlocked Assets
+Issuers of unlocked assets can keep issuing more units of their asset.
+
+For example, a coffee shop brand issues each month 1000 units of a free-cup-of-coffee asset, each redeemable in it's stores for a free cup of coffee. Each month, 1000 extra units are issued.  
   
 ### Metadata on every colored transaction
 We can attach metadata to any colored transaction. Not only when the asset is issued.
