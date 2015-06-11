@@ -41,23 +41,21 @@ An asset metadata is an optional JSON object that can be added to an asset trans
 Asset Meta-data is a JSON object added per Asset (not required) containing data about the Asset and if there are Rules attached to it.
 ```
 {
-	data: {
-		Asset_ID: String,
-		Asset_name: String,
-		Asset_Genesis: {block, tx},
-		Issuer: String,
-		Description: String,
-		URLs: [{name,url,data_hash}],
-		user_data: {}
-	
+  data: {
+    Asset_ID: String,
+    Asset_name: String,
+    Asset_Genesis: {block, tx},
+    Issuer: String,
+    Description: String,
+    URLs: [{name,url,data_hash}],
+    user_data: {}
 	}
-rules: {
-	fees: [{}],
-	expiration: {},
-	minters: [{}],
-	holders: [{}]
-	
-}
+  rules: {
+    fees: [{}],
+    expiration: {},
+    minters: [{}],
+    holders: [{}]	
+        }
 }
 ```
 
