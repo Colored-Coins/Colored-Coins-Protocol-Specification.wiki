@@ -38,7 +38,6 @@ Colu's protocol records asset metadata with OP_RETURN, and possibly with *1 of 2
 
 An asset metadata is an optional JSON object that can be added to an asset transaction:
 
-Asset Meta-data is a JSON object added per Asset (not required) containing data about the Asset and if there are Rules attached to it.
 ```
 {
   data: {
@@ -59,3 +58,6 @@ Asset Meta-data is a JSON object added per Asset (not required) containing data 
 }
 ```
 
+The metadata consists of two parts:
+### Data
+This is static data
