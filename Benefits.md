@@ -37,7 +37,7 @@ Another example would be adding temporary data for stocks when there some kind o
 
 ## Support for smart contracts using a Rule Engine
 
-## Mark - Give an overview on why we added it etc... and we will give a link to the "how it works" that assay is writing.
+# Mark - Give an overview on why we added it etc... and we will give a link to the "how it works" that assay is writing.
 Colu's protocol includes a **Rule Engine** that operates on rules that can be added in the metadata of an asset.
 
 At first stage our rule engine will support 4 different rule that could be very powerful when combined: 
@@ -51,12 +51,18 @@ Example - A private equity market issuing an asset that only accredited investor
 Sending or selling the asset to an un confirmed address will end in loosing the asset (the asset will become invalid in an un registered address). 
 The issuer of the asset would be able to add more permissions (addresses) to the list of confirmed users using a simple transaction, adding more address to the metadata .       
 
-#2. Asset affiliation 
+#2. Asset Affiliation 
 
 Determines if there should be a fee when an Asset is transferred and what address should receive the fee,
 there could be multiple fee rules for one asset.By default the fees rule is empty and the rule is Open. 
 Creating a decentralised seconderiy marketplace for specific assets like ticketing has a problematic business model for ticketing companies. When creating an asset and selling it in the market the issuer loose control over the market receiving zero fees when asset is being transferred between users. 
-This rule will allow companies to use the security mechanism of the blockchain to eliminate fraud while still gaining from each transaction    
+This rule will allow companies to use the security mechanism of the blockchain to eliminate fraud while still gaining from each transaction being made outside of the companies centralised database. 
+
+
+#3.Asset Expiration
+
+Determines the lifespan of an Asset, when expiration time is reached the asset returns to the last valid Output that has a valid expiration.by default the expiration rule is empty and Open. 
+   
 
 
 # Usability
