@@ -96,7 +96,7 @@ locked (boolean): Name of the category
 Issuing an asset with a set of rules on what addresses are allowed to hold this Asset. by default the holders rule is empty and Open.
 
 One of the biggest debates for using a permissionless blockchain like the bitcoin blockchain as a financial instetution is the ability to control the assets in a manner that will comply with regulations like AML and KYC. 
-Using this rule one would be able to issue an asset that is valid only when stored in pre defined addresses. 
+Using this rule one would be able to issue an asset that is valid only when stored in pre defined confirmed addresses adding permissions in a permissionless blockchain. 
 
 Example - A private equity market issuing an asset that only accredited investor are allowed to buy and hold a specific address after a full KYC. In that case the exchange/ crowdfunding platform will verify the identity and the address by signing a transaction and match between the person and the address.
 Sending or selling the asset to an un confirmed address will end in loosing the asset (the asset will become invalid in an un registered address). 
@@ -113,16 +113,19 @@ This rule will allow companies to use the security mechanism of the blockchain t
 
 ##3.Asset Expiration
 
-Determines the lifespan of an Asset, when expiration time is reached the asset returns to the last valid Output that has a valid expiration.by default the expiration rule is empty and Open. 
+Determines the lifespan of an Asset, when expiration time is reached the asset returns to the last valid Output that has a valid expiration.by default the expiration rule is empty and Open.  
+Time based assets could be used for loans, limited time access assets like a key, a coupon valid for X amount of time and many other use cases where an asset have a life time. 
+
+Example - A time sharing platform like Airbnb issuing a "key" asset that opens a specific apartment door for X amount of time.  
+ 
 
 
 ##4.Minters 
 
 Addresses that are allowed to re-Issue an Asset. by default the minters rule is empty and Locked
-
 Give "Admin" permission to pre defined addresses like issue more of the same assets or add meta data. 
- 
+
+Example - Headquarters of a bank issuing a USD coin backed by the bank and want to give permission to other branches of the same bank or other bank to issue more of the same USD coins.   
 
    
-
 
