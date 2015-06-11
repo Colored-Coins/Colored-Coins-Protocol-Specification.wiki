@@ -17,7 +17,11 @@ The output of the form
 | 1      | [Issuance Flag](#issuance-flag)     | In fact only 4 bits are used
 
 ## Amount
-A signed integer of size up to 
+A signed integer encoded with the [Precision Encoding Scheme](#Encoding Scheme).
+
+## Transfer
+
+
 ## Issuance Flag
 Only 4 bites are actually used at the moment.
 The first 3 bits describe the divisibility of the asset
