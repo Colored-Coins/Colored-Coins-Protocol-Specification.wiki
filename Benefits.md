@@ -39,10 +39,16 @@ While it is true that each confirmation of a Bitcoin transaction increases our c
 
 Supporting zero confirmations is thus a big boon for user experience.
 
+<a><img src="http://blog.livehelpnow.net/wp-content/uploads/2012/07/speedometer-540-2501.png" align="middle" height="200" ></a><br/>
+
 **TODO**: explain why
 
 ## Support light wallets
-Colu's protocol supports SPV wallets
+In order to allow colored coin wallets to run on mobile devices, the protocol must be able to verify colored transactions without needing a full node. Colu's protocol supports thin (a.k.a SPV) Bitcoin wallets and can thus run on mobile devices.
+
+<a><img src="http://blogs-images.forbes.com/antonyleather/files/2014/09/iphone-6.jpg" align="middle" height="200" ></a><br/>
+
+
 TODO: write more
 
 ## Support for smart contracts
