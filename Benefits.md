@@ -34,6 +34,36 @@ This property of our protocol is extremely useful when not all the relevant data
 For example, a movie theater has 500 seats. The theater can issue 500 units of a *mission-impossible-10-premiere* asset representing a ticket to the premiere of the new blockbuster in town. During the buy process of a ticket on the theater's website a client selects a seating position. Each single unit of the *mission-impossible-10-premiere* asset sent to a client's colored coin wallet already contains the metadata of the selected seat.
 Another example would be adding temporary data for stocks when there some kind of an event, like restrictions, stock splits etc. 
 
+# Usability
+
+## Process zero confirmation transactions
+Bitcoin transaction are confirmed every 10 minutes (on average). Waiting for confirmations gives a poor user experience, especially considering current standards of responsiveness expected from web and mobile applications.
+While it is true that each confirmation of a Bitcoin transaction increases our confidence in that transaction, for many real world cases that involve small amounts of money (a cup of coffee, a movie ticket, etc..) most users and merchants accept zero confirmation transactions.
+
+Supporting zero confirmations is thus a big boon for user experience.
+
+
+
+**TODO**: explain why
+
+## Support light wallets
+In order to allow colored coin wallets to run on mobile devices, the protocol must be able to verify colored transactions without needing a full node. Colu's protocol supports thin (a.k.a SPV) Bitcoin wallets and can thus run on mobile devices.
+
+
+
+
+TODO: write more
+
+## Number of assets in a transaction
+Colu's protocol supports more than 3 assets in a transaction
+This makes transactions cheaper
+
+Why?
+
+## Price
+Colu's protocol is cheaper for big transactions
+
+Why exactly..
 
 # Support for smart contracts using a Rule Engine
 
@@ -47,7 +77,8 @@ At first stage our rule engine will support 4 different rule that could be very 
 ```
 {
 version (int32): version of the rule system,
-fees (addressAssetValueList, optional): Array of fee itmes and locking items,
+fees (addressAssetValueList, optional): Array of fee itmes and 
+locking items,
 expiration (expirationItem, optional): Name of the category,
 minters (array[mintersList], optional): Name of the category,
 holders (array[holdersList], optional): Name of the category
@@ -85,7 +116,7 @@ This rule will allow companies to use the security mechanism of the blockchain t
 Determines the lifespan of an Asset, when expiration time is reached the asset returns to the last valid Output that has a valid expiration.by default the expiration rule is empty and Open. 
 
 
-#4.Minters 
+##4.Minters 
 
 Addresses that are allowed to re-Issue an Asset. by default the minters rule is empty and Locked
 
@@ -95,33 +126,3 @@ Give "Admin" permission to pre defined addresses like issue more of the same ass
    
 
 
-# Usability
-
-## Process zero confirmation transactions
-Bitcoin transaction are confirmed every 10 minutes (on average). Waiting for confirmations gives a poor user experience, especially considering current standards of responsiveness expected from web and mobile applications.
-While it is true that each confirmation of a Bitcoin transaction increases our confidence in that transaction, for many real world cases that involve small amounts of money (a cup of coffee, a movie ticket, etc..) most users and merchants accept zero confirmation transactions.
-
-Supporting zero confirmations is thus a big boon for user experience.
-
-
-
-**TODO**: explain why
-
-## Support light wallets
-In order to allow colored coin wallets to run on mobile devices, the protocol must be able to verify colored transactions without needing a full node. Colu's protocol supports thin (a.k.a SPV) Bitcoin wallets and can thus run on mobile devices.
-
-
-
-
-TODO: write more
-
-## Number of assets in a transaction
-Colu's protocol supports more than 3 assets in a transaction
-This makes transactions cheaper
-
-Why?
-
-## Price
-Colu's protocol is cheaper for big transactions
-
-Why exactly..
