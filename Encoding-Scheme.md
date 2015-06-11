@@ -1,4 +1,4 @@
-# Colored Coins Precision Encoding Scheme
+# Colored Coins Encoding Scheme
 
 The new colored coins implementation uses a precision encoding scheme in order to encode the integral amount of an asset's units during issuance and transfer.
 This scheme was devised with the intention of favoring round and small numbers, since it is anticipated that in most use cases an asset will be issued (or reissued) in with either small or round number amounts.
@@ -17,16 +17,14 @@ With this scheme
 * Next in line (requiring 2 bytes) are round numbers, namely numbers that require no more than 2 non zero digits to express with full precision (e.g. 33 trillion or 99 but not 666).
 Consult the [table](#technical-details) below to see how much memory is allocated according to the breakup into Mantis and Exponent 
 
-## Technical details
-
-In the following table we list the amount of bytes used in order to encode a number in the specified range.
+In the following table we list the amount of bytes used in order to encode a number with in the specified range.
 
 The number is represented using a Mantis and an Exponent
 ```
 Number=2^(Mantis bits) X 10^(2^(Exponent bits))
 ```
 
-| Bytes  | Number                                 |Max Precision Digits|Mantis Bits|Exponent Bits| 
+| Bytes  | Mantis                                 |Max Precision Digits|Mantis Bits|Exponent Bits| 
 | :----: |----------------------------------------|:------------------:|:---------:|:-----------:|
 | 1      | 1-31                                   | 1                  | 5         | 0           | 
 | 2      | 32-99                                  | 2                  | 9         | 4           |
