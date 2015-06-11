@@ -49,8 +49,13 @@ One of the biggest debates for using a permissionless blockchain like the bitcoi
 Using this rule one would be able to issue an asset that is valid only when stored in pre defined addresses. 
 Example - A private equity market issuing an asset that only accredited investor are allowed to buy and hold a specific address after a full KYC. In that case the exchange/ crowdfunding platform will verify the identity and the address by signing a transaction and match between the person and the address.
 Sending or selling the asset to an un confirmed address will end in loosing the asset (the asset will become invalid in an un registered address). 
-The issuer of the asset would be able to add more permissions (addresses) to the list of confirmed users using a simple transaction and .       
+The issuer of the asset would be able to add more permissions (addresses) to the list of confirmed users using a simple transaction, adding more address to the metadata .       
 
+#2. Asset affiliation 
+
+Determines if there should be a fee when an Asset is transferred and what address should receive the fee,
+there could be multiple fee rules for one asset.By default the fees rule is empty and the rule is Open. 
+Creating a decentralised marketplace for specific assets  
 
 
 # Usability
