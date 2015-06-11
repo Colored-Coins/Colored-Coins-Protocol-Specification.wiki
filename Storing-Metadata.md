@@ -66,4 +66,4 @@ This is static data including:
 #### Asset Name
 A free string 
 #### Asset Genesis
-This field is required only upon re-issuance of an [unlocked asset]()
+This field is required only upon re-issuance of an [unlocked asset](Benefits#coherent-issuance-policy)
