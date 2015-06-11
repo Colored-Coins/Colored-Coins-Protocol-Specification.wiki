@@ -6,7 +6,7 @@ There are several important advantages to this approach:
 * **Decentralization**: even if our servers go down, the data is not lost & no one 'owns' your data
 * **Provable immutability**: the torrent link is the hash of the metadata itself
 
-![Using torrent files to keep metadata allows decentralization and provable immutability](https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcST49YrJZnZvhg_k0yKnNPysd72j5cGbfEUZogKNSEUM2ZOzVyLrQ)
+![Using torrent files to keep metadata allows decentralization and provable immutability]
 
 # Coherent issuance policy
 Colu's protocol supports two types of Assets, locked and unlocked. 
@@ -17,14 +17,14 @@ Some colored coins implementations tie an asset to an issuance address. This des
 
 An example of of a locked asset is an asset that represents ownership of a company. For example, a Venture Capital firm is interested in investing 2.5 million dollars in a startup, provided that it receives 25% control, even in face of future dilution of shares. The company can issue a locked *startup-x-to-the-moon* asset with an amount of, say, 1 million units and send 25% of the issued units to the VC firm upon receiving their investment. The VC can be completely confident that no dilution of it's shares is possible.
 
-<a><img src="http://tommytoy.typepad.com/.a/6a0133f3a4072c970b014e8c304a9a970d-400wi" align="middle" height="200" ></a><br/>
+
 
 ### Unlocked Assets
 Issuers of unlocked assets can keep issuing more units of their asset.
 
 For example, a coffee shop brand issues each month 1000 units of a free-cup-of-coffee asset, each redeemable in it's stores for a free cup of coffee. Each month, 1000 extra units are issued from the same asset. 
 
-<a><img src="http://www.icravefreebies.com/wp-content/uploads/2014/02/racetrac-free-coffee.jpg" align="middle" height="100" ></a><br/>
+
 
 # Flexibility
 
@@ -75,14 +75,14 @@ While it is true that each confirmation of a Bitcoin transaction increases our c
 
 Supporting zero confirmations is thus a big boon for user experience.
 
-<a><img src="http://www.horseraceaustralia.com/wp-content/horse_racing.jpg" align="middle" height="200" ></a><br/>
+
 
 **TODO**: explain why
 
 ## Support light wallets
 In order to allow colored coin wallets to run on mobile devices, the protocol must be able to verify colored transactions without needing a full node. Colu's protocol supports thin (a.k.a SPV) Bitcoin wallets and can thus run on mobile devices.
 
-<a><img src="http://blogs-images.forbes.com/antonyleather/files/2014/09/iphone-6.jpg" align="middle" height="200" ></a><br/>
+
 
 
 TODO: write more
