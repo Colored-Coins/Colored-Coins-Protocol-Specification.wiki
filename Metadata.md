@@ -77,3 +77,9 @@ An array of JSON objects, each containing a link to a torrent file that contain 
 The link includes on top of the [torrent file](Benefits#use-of-torrent-files) URL also the hash of the data, thus allowing to prove that the stored data is in fact immutable.
 
 For example, a data field tied to an asset might be the legal contract describing the issuer's promise to redeem each unit for goods or services in the real world. Both issuers and holders of an asset can refer unambiguously to the original contract against which the asset was issued.
+
+#### User data
+A free data field to be used by the issuer
+
+### Rules
+This part of the metadata is one of novel features of Colu's metadata scheme which opens up the possibility of creating [smart contracts](http://www.fastcolabs.com/3035723/app-economy/smart-contracts-could-be-cryptocurrencys-killer-app) with colored coins.
