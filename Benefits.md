@@ -39,7 +39,7 @@ While it is true that each confirmation of a Bitcoin transaction increases our c
 
 Supporting zero confirmations is thus a big boon for user experience.
 
-<a><img src="http://blog.livehelpnow.net/wp-content/uploads/2012/07/speedometer-540-2501.png" align="middle" height="200" ></a><br/>
+<a><img src="http://www.horseraceaustralia.com/wp-content/horse_racing.jpg" align="middle" height="200" ></a><br/>
 
 **TODO**: explain why
 
