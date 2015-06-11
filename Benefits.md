@@ -40,9 +40,17 @@ Another example would be adding temporary data for stocks when there some kind o
 ## Mark - Give an overview on why we added it etc... and we will give a link to the "how it works" that assay is writing.
 Colu's protocol includes a **Rule Engine** that operates on rules that can be added in the metadata of an asset.
 
-At first stage our rule engine will support three different rules:
+At first stage our rule engine will support 4 different rule that could be very powerful when combined: 
 
-1.  
+#1. Restricted adresses
+
+Issuing an asset with a set of rules on what addresses are allowed to hold this Asset. by default the holders rule is empty and Open.
+One of the biggest debates for using a permissionless blockchain like the bitcoin blockchain as a financial instetution is the ability to control the assets in a manner that will comply with regulations like AML and KYC. 
+Using this rule one would be able to issue an asset that is valid only when stored in pre defined addresses. 
+Example - A private equity market issuing an asset that only accredited investor are allowed to buy and hold a specific address after a full KYC. In that case the exchange/ crowdfunding platform will verify the identity and the address by signing a transaction and match between the person and the address.
+Sending or selling the asset to an un confirmed address will end in loosing the asset (the asset will become invalid in an un registered address). 
+The issuer of the asset would be able to add more permissions (addresses) to the list of confirmed users using a simple transaction and .       
+
 
 
 # Usability
