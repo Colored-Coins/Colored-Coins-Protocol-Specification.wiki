@@ -23,15 +23,15 @@ This is an unused 32 bit integer .
 Miners can include up to 100 bytes worth of data in a coinbase transaction.
  
 ## Comparison of Data Storage Methods
-| Method             | Pros       |  Cons  | 
-| -------------------------   |------------|------- |
-| **Value**                   | Very Simple  | **Expensive**, temporary burden on the network  |
-| **Vanity** Address          | Simple       | Resource intensive, **impractical** for more than a few bytes | 
-| **Fake** Address            | Simple, 20 bytes | Lost coins, permanent burden on the network | 
-| 1 of N **Multisig** Address | `32x(N-1)` bytes | More **complex**, temporary burden on the network|
-| **OP_RETURN**               | 40 bytes, no burden on the network |
-| **Sequence**                | | Only 4 bytes
-| **Coinbase**                | Up to 100 bytes| Can only be used by **Miners**|
+| Method                      | Pros                   | Cons                                          | 
+| ----------------------------|------------------------|---------------------------------------------- |
+| **Value**                   | Very Simple            | **Expensive**, temporary burden on the network|
+| **Vanity** Address          | Simple | Resource intensive, **impractical** for more than a few bytes | 
+| **Fake** Address            | Simple, 20 bytes          | Lost coins, permanent burden on the network| 
+| 1 of N **Multisig** Address | `32x(N-1)` bytes    | More **complex**, temporary burden on the network|
+| **OP_RETURN**               | 40 bytes, no burden on the network |                                   |
+| **Sequence**                |                                    | Only 4 bytes                      |
+| **Coinbase**                | Up to 100 bytes                    | Can only be used by **Miners**    |
 
 # Colu's protocol metadata
 Colu's protocol records asset metadata with OP_RETURN, and possibly with *1 of 2* or *1 of 3* multisig in case [more space is needed](encoding-scheme). 
