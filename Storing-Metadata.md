@@ -60,4 +60,10 @@ An asset metadata is an optional JSON object that can be added to an asset trans
 
 The metadata consists of two parts:
 ### Data
-This is static data
+This is static data including:
+#### The Asset ID
+**TODO** Add technical spec of Asset ID
+#### Asset Name
+A free string 
+#### Asset Genesis
+This field is required only upon re-issuance of an [unlocked asset]()
