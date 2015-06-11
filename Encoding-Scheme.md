@@ -1,7 +1,7 @@
 # Colu's Precision Encoding Scheme
 
 Colu's protocol is using the following encoding scheme in order to encode the integral amount of an asset's units.
-This scheme was devised with the intention of favoring round numbers, since it is anticipated that in most use cases an asset will be issued (and reissued) in round number amounts.
+This scheme was devised with the intention of favoring round numbers, since it is anticipated that in most use cases an asset will be issued (or reissued) in round number amounts.
 
 ## Technical explanation
 
