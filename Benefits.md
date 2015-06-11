@@ -42,7 +42,7 @@ Colu's protocol includes a **Rule Engine** that operates on rules that can be ad
 
 At first stage our rule engine will support 4 different rule that could be very powerful when combined: 
 
-#1. Restricted adresses
+#1. Valid/Confirmed adresses
 
 Issuing an asset with a set of rules on what addresses are allowed to hold this Asset. by default the holders rule is empty and Open.
 One of the biggest debates for using a permissionless blockchain like the bitcoin blockchain as a financial instetution is the ability to control the assets in a manner that will comply with regulations like AML and KYC. 
