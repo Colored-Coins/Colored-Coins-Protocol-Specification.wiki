@@ -29,10 +29,9 @@ For example, a coffee shop brand issues each month 1000 units of a free-cup-of-c
 ## Metadata on every colored transaction
 Some colored coins protocols allow for adding metadata to an asset only at issuance. Using our protocol metadata can be attached to any colored transaction. 
 This property of our protocol is extremely useful when not all the relevant data is present at the moment of issuance.
-For example, a movie theater has 500 seats. The theater can issue an asset representing a ticket to the sell 100 seats to a screening and 
+For example, a movie theater has 500 seats. The theater can issue 500 units of a *mission-impossible-10-premiere* asset representing a ticket to the premiere of the new blockbuster in town. During the buy process of a ticket on the theater's website a client selects a seating position. Each single unit of the *mission-impossible-10-premiere* asset sent to a client's colored coin wallet already contains the metadata of the selected seat.
 
 <a><img src="http://the72project.files.wordpress.com/2014/02/cinema20ticket.jpg" align="center" height="200" ></a><br/>
-
 
 ## Process zero confirmation transactions
 why?
