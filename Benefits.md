@@ -17,7 +17,7 @@ Some colored coins implementations tie an asset to an issuance address. This des
 
 An example of of a locked asset is an asset that represents ownership of a company. For example, a Venture Capital firm is interested in investing 2.5 million dollars in a startup, provided that it receives 25% control, even in face of future dilution of shares. The company can issue a locked asset with an amount of, say, 1 million units and send 25% to the VC firm upon receiving the investment. The VC can be completely confident that no dilution of it's shares is possible.
 
-![Venture capital investment as an example for locked asset](http://tommytoy.typepad.com/.a/6a0133f3a4072c970b014e8c304a9a970d-400wi)
+<a><img src="http://tommytoy.typepad.com/.a/6a0133f3a4072c970b014e8c304a9a970d-400wi" align="middle" height="200" ></a><br/>
 
 ### Unlocked Assets
 Issuers of unlocked assets can keep issuing more units of their asset.
@@ -34,7 +34,12 @@ For example, a movie theater has 500 seats. The theater can issue 500 units of a
 <a><img src="http://the72project.files.wordpress.com/2014/02/cinema20ticket.jpg" align="center" height="200" ></a><br/>
 
 ## Process zero confirmation transactions
-why?
+Bitcoin transaction are confirmed every 10 minutes (on average). Waiting for confirmations gives a poor user experience, especially considering current standards of responsiveness expected from web and mobile applications.
+While it is true that each confirmation of a Bitcoin transaction increases our confidence in that transaction, for many real world cases that involve small amounts of money (a cup of coffee, a movie ticket, etc..) most users and merchants accept zero confirmation transactions.
+
+Supporting zero confirmations is thus a big boon for user experience.
+
+**TODO**: explain why
 
 ## Support light wallets
 Colu's protocol supports SPV wallets
