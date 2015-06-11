@@ -24,7 +24,7 @@ The number is represented using a Mantis and an Exponent
 Number=2^(Mantis bits) X 10^(2^(Exponent bits))
 ```
 
-| Bytes  | Mantis                                 |Max Precision Digits|Mantis Bits|Exponent Bits| 
+| Bytes  | Mantis (**TODO** change, inaccurate)   |Max Precision Digits|Mantis Bits|Exponent Bits| 
 | :----: |----------------------------------------|:------------------:|:---------:|:-----------:|
 | 1      | 1-31                                   | 1                  | 5         | 0           | 
 | 2      | 32-99                                  | 2                  | 9         | 4           |
