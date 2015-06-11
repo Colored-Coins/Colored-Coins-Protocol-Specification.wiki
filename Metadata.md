@@ -1,4 +1,4 @@
-# Metadata storage on the Bitcoin blockchain
+# Data storage on the blockchain
 
 There are several ways to store data on top of the Bitcoin blockchain.
 #### Value
@@ -66,4 +66,4 @@ This is static data including:
 #### Asset Name
 A free string 
 #### Asset Genesis
-This field is required only upon re-issuance of an [unlocked asset](Benefits#coherent-issuance-policy)
+This field is required only upon re-issuance of an [unlocked asset](Benefits#unlocked-assets)
