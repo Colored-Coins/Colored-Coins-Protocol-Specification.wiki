@@ -74,6 +74,6 @@ A free string describing the Asset's issuer
 A free string describing the Asset
 #### URLs
 An array of JSON objects, each containing a link to a torrent file that contain data about the asset.
-For example, a data field tied to an asset might be the legal contract describing the issuer's promise to redeem each unit for goods or services in the real world.
-The link includes on top of the [torrent file](Benefits#torrents) URL also the hash of the data in that torrent, thus allowing to prove that the stored data is in fact immutable.
-For example, both issuers and holders of an asset can always refer unambiguously to the original contract against which the asset was issued.
+The link includes on top of the [torrent file](Benefits#use-of-torrent-files) URL also the hash of the data, thus allowing to prove that the stored data is in fact immutable.
+
+For example, a data field tied to an asset might be the legal contract describing the issuer's promise to redeem each unit for goods or services in the real world. Both issuers and holders of an asset can refer unambiguously to the original contract against which the asset was issued.
