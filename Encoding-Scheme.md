@@ -6,8 +6,11 @@ This scheme was devised with the intention of favoring round numbers, since it i
 ## Technical explanation
 
 In the following table we list the amount of bytes used in order to encode a number in the specified range.
+
 The number is represented using a Mantis and an Exponent
-`Number=1+N`
+```
+Number=2^(Mantis bits) X 10^(2^(Exponent bits))
+```
 
 
 | Bytes  | Number                              |Max Precision Digits|Mantis Bits|Exponent Bits| 
