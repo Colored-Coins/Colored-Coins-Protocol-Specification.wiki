@@ -1,7 +1,7 @@
 # Colored Coins Precision Encoding Scheme
 
-The new colored coins implementation uses the following encoding scheme in order to encode the integral amount of an asset's units during issuance and transfer.
-This scheme was devised with the intention of favoring round numbers, since it is anticipated that in most use cases an asset will be issued (or reissued) in round number amounts.
+The new colored coins implementation uses a precision encoding scheme in order to encode the integral amount of an asset's units during issuance and transfer.
+This scheme was devised with the intention of favoring round and small numbers, since it is anticipated that in most use cases an asset will be issued (or reissued) in with either small or round number amounts.
 More specifically, the amount of bytes required to store an integer depends on the Mantis and the Exponent, i.e. the non-zero number (Mantis) and exponent required to express this number in "scientific form"
 ```
 Number = Mantis X 10^(Exponent)
