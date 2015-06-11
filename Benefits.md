@@ -68,7 +68,8 @@ Why exactly..
 # Support for smart contracts using a Rule Engine
 
 **TODO**
-Mark - Give an overview on why we added it etc... and we will give a link to the "how it works" that assay is writing.
+Mark - Give an overview on why we added it etc... and we will give a link to the "how it works" that assaf is writing.
+
 Colu's protocol includes a **Rule Engine** that operates on rules that can be added in the metadata of an asset.
 Rules may be Open or Locked, when Open any Issuer or Transfer-er may add to the rule-set, when Locked the Rule becomes Immutable.
 
