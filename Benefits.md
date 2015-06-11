@@ -44,6 +44,22 @@ Colu's protocol includes a **Rule Engine** that operates on rules that can be ad
 
 At first stage our rule engine will support 4 different rule that could be very powerful when combined: 
 
+```
+{
+version (int32): version of the rule system,
+fees (addressAssetValueList, optional): Array of fee itmes and locking items,
+expiration (expirationItem, optional): Name of the category,
+minters (array[mintersList], optional): Name of the category,
+holders (array[holdersList], optional): Name of the category
+}
+
+holdersList {
+address (string): Array of fee itmes and locking items,
+locked (boolean): Name of the category
+}
+
+```
+
 ##1. Valid/Confirmed adresses
 
 Issuing an asset with a set of rules on what addresses are allowed to hold this Asset. by default the holders rule is empty and Open.
