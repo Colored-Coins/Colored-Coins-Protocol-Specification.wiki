@@ -22,7 +22,7 @@ An example of of a locked asset is an asset that represents ownership of a compa
 ### Unlocked Assets
 Issuers of unlocked assets can keep issuing more units of their asset.
 
-For example, a coffee shop brand issues each month 1000 units of a free-cup-of-coffee asset, each redeemable in it's stores for a free cup of coffee. Each month, 1000 extra units are issued. 
+For example, a coffee shop brand issues each month 1000 units of a free-cup-of-coffee asset, each redeemable in it's stores for a free cup of coffee. Each month, 1000 extra units are issued from the same asset. 
 
 <a><img src="http://www.icravefreebies.com/wp-content/uploads/2014/02/racetrac-free-coffee.jpg" align="middle" height="100" ></a><br/>
 
@@ -32,16 +32,18 @@ For example, a coffee shop brand issues each month 1000 units of a free-cup-of-c
 Some colored coins protocols allow for adding metadata to an asset only at issuance. Using our protocol metadata can be attached to any colored transaction. 
 This property of our protocol is extremely useful when not all the relevant data is present at the moment of issuance.
 For example, a movie theater has 500 seats. The theater can issue 500 units of a *mission-impossible-10-premiere* asset representing a ticket to the premiere of the new blockbuster in town. During the buy process of a ticket on the theater's website a client selects a seating position. Each single unit of the *mission-impossible-10-premiere* asset sent to a client's colored coin wallet already contains the metadata of the selected seat.
+Another example would be adding temporary data for stocks when there some kind of an event, like restrictions, stock splits etc. 
 
-<a><img src="http://the72project.files.wordpress.com/2014/02/cinema20ticket.jpg" align="center" height="200" ></a><br/>
 
-## Support for smart contracts
-### Colu's Rule Engine
+## Support for smart contracts using a Rule Engine
+
+## Mark - Give an overview on why we added it etc... and we will give a link to the "how it works" that assay is writing.
 Colu's protocol includes a **Rule Engine** that operates on rules that can be added in the metadata of an asset.
 
-There are 
+At first stage our rule engine will support three different rules:
 
-TODO: expand 
+1.  
+
 
 # Usability
 
