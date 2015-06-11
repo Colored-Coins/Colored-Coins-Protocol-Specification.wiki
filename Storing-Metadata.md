@@ -34,4 +34,4 @@ Miners can include up to 100 bytes worth of data in a coinbase transaction.
 | **Coinbase**                | Up to 100 bytes| Can only be used by **Miners**|
 
 # Colu's protocol metadata
-Colu's protocol records asset metadata with OP_RETURN, and possibly with *1 of 2* or *1 of 3* multisig in case [more space is needed](). 
+Colu's protocol records asset metadata with OP_RETURN, and possibly with *1 of 2* or *1 of 3* multisig in case [more space is needed](encoding-scheme). 
