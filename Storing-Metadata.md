@@ -35,3 +35,29 @@ Miners can include up to 100 bytes worth of data in a coinbase transaction.
 
 # Colu's protocol metadata
 Colu's protocol records asset metadata with OP_RETURN, and possibly with *1 of 2* or *1 of 3* multisig in case [more space is needed](encoding-scheme). 
+
+An asset metadata is an optional JSON object that can be added to an asset transaction:
+
+Asset Meta-data is a JSON object added per Asset (not required) containing data about the Asset and if there are Rules attached to it.
+```
+{
+	data: {
+		Asset_ID: String,
+		Asset_name: String,
+		Asset_Genesis: {block, tx},
+		Issuer: String,
+		Description: String,
+		URLs: [{name,url,data_hash}],
+		user_data: {}
+	
+	}
+rules: {
+	fees: [{}],
+	expiration: {},
+	minters: [{}],
+	holders: [{}]
+	
+}
+}
+```
+
