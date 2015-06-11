@@ -66,4 +66,5 @@ This is static data including:
 #### Asset Name
 A free string 
 #### Asset Genesis
-This field is required only upon re-issuance of an asset by a [minter](Metadata#minters), regardless of whether the asset is [locked or unlocked](Benefits#coherent-issuance-policy)
+This field is required only upon re-issuance of an asset by a [minter](Metadata#minters), regardless of whether the asset is [locked or unlocked](Benefits#coherent-issuance-policy). 
+The genesis field stores the block and transaction id of the issuance transaction.
