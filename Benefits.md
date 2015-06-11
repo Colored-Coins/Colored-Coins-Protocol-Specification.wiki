@@ -1,4 +1,4 @@
-# Advantages of our Coloring scheme
+# Decentralization
 
 ## Use of Torrent files
 some colored coins implementations store asset metadata on their servers and embed a link to that data on the Bitcoin blockchain. Colu's implementation stores asset metadata in torrent files.
@@ -8,7 +8,7 @@ There are several important advantages to this approach:
 
 ![Using torrent files to keep metadata allows decentralization and provable immutability](https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcST49YrJZnZvhg_k0yKnNPysd72j5cGbfEUZogKNSEUM2ZOzVyLrQ)
 
-## Coherent issuance policy
+# Coherent issuance policy
 Colu's protocol supports two types of Assets, locked and unlocked. 
 ### Locked Assets
 Locked assets are an asset with a fixed amount set at the moment of issuance.
@@ -26,12 +26,20 @@ For example, a coffee shop brand issues each month 1000 units of a free-cup-of-c
 
 <a><img src="http://www.icravefreebies.com/wp-content/uploads/2014/02/racetrac-free-coffee.jpg" align="middle" height="100" ></a><br/>
 
+# Flexibility
+
 ## Metadata on every colored transaction
 Some colored coins protocols allow for adding metadata to an asset only at issuance. Using our protocol metadata can be attached to any colored transaction. 
 This property of our protocol is extremely useful when not all the relevant data is present at the moment of issuance.
 For example, a movie theater has 500 seats. The theater can issue 500 units of a *mission-impossible-10-premiere* asset representing a ticket to the premiere of the new blockbuster in town. During the buy process of a ticket on the theater's website a client selects a seating position. Each single unit of the *mission-impossible-10-premiere* asset sent to a client's colored coin wallet already contains the metadata of the selected seat.
 
 <a><img src="http://the72project.files.wordpress.com/2014/02/cinema20ticket.jpg" align="center" height="200" ></a><br/>
+
+## Support for smart contracts
+Colu's protocol supports adding rules in the metadata that can be used for creating smart contracts on top of Bitcoin
+TODO: expand 
+
+# Usability
 
 ## Process zero confirmation transactions
 Bitcoin transaction are confirmed every 10 minutes (on average). Waiting for confirmations gives a poor user experience, especially considering current standards of responsiveness expected from web and mobile applications.
@@ -50,10 +58,6 @@ In order to allow colored coin wallets to run on mobile devices, the protocol mu
 
 
 TODO: write more
-
-## Support for smart contracts
-Colu's protocol supports adding rules in the metadata that can be used for creating smart contracts on top of Bitcoin
-TODO: expand 
 
 ## Number of assets in a transaction
 Colu's protocol supports more than 3 assets in a transaction
