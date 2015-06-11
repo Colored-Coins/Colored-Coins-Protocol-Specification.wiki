@@ -55,7 +55,8 @@ The issuer of the asset would be able to add more permissions (addresses) to the
 
 Determines if there should be a fee when an Asset is transferred and what address should receive the fee,
 there could be multiple fee rules for one asset.By default the fees rule is empty and the rule is Open. 
-Creating a decentralised marketplace for specific assets  
+Creating a decentralised seconderiy marketplace for specific assets like ticketing has a problematic business model for ticketing companies. When creating an asset and selling it in the market the issuer loose control over the market receiving zero fees when asset is being transferred between users. 
+This rule will allow companies to use the security mechanism of the blockchain to eliminate fraud while still gaining from each transaction    
 
 
 # Usability
