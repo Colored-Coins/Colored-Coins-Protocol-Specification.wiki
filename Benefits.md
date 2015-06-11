@@ -1,4 +1,4 @@
-## Advantages of Colu's Coloring scheme
+# Advantages of our Coloring scheme
 
 ## Use of Torrent files
 some colored coins implementations store asset metadata on their servers and embed a link to that data on the Bitcoin blockchain. Colu's implementation stores asset metadata in torrent files.
@@ -23,11 +23,16 @@ An example of of a locked asset is an asset that represents ownership of a compa
 Issuers of unlocked assets can keep issuing more units of their asset.
 
 For example, a coffee shop brand issues each month 1000 units of a free-cup-of-coffee asset, each redeemable in it's stores for a free cup of coffee. Each month, 1000 extra units are issued. 
- 
-![Free coffee coupon as an example of an unlocked asset](http://www.icravefreebies.com/wp-content/uploads/2014/02/racetrac-free-coffee.jpg)  
+
+<a><img src="http://www.icravefreebies.com/wp-content/uploads/2014/02/racetrac-free-coffee.jpg" align="middle" height="100" ></a><br/>
 
 ## Metadata on every colored transaction
-We can attach metadata to any colored transaction. Not only when the asset is issued.
+Some colored coins protocols allow for adding metadata to an asset only at issuance. Using our protocol metadata can be attached to any colored transaction. 
+This property of our protocol is extremely useful when not all the relevant data is present at the moment of issuance.
+For example, a movie theater has 500 seats. The theater can issue an asset representing a ticket to the sell 100 seats to a screening and 
+
+<a><img src="http://the72project.files.wordpress.com/2014/02/cinema20ticket.jpg" align="center" height="200" ></a><br/>
+
 
 ## Process zero confirmation transactions
 why?
