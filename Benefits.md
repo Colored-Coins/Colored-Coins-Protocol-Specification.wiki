@@ -15,7 +15,7 @@ Locked assets are an asset with a fixed amount set at the moment of issuance.
 
 Some colored coins implementations tie an asset to an issuance address. This design choice enables anyone who holds the private key to the issuance address to issue more units of the asset. In Colu's protocol even the asset issuer cannot issue more units of his own locked asset because locked asset IDs are attached to a specific UTXO, not to an address. Thus, even if the issuers still hold the private key of the issuing address they cannot issue more assets.
 
-An example of of a locked asset is an asset that represents ownership of a company. For example, a Venture Capital firm is interested in investing 2.5 million dollars in a startup, provided that it receives 25% control, even in face of future dilution of shares. The company can issue a locked asset with an amount of, say, 1 million units and send 25% to the VC firm upon receiving the investment. The VC can be completely confident that no dilution of it's shares is possible.
+An example of of a locked asset is an asset that represents ownership of a company. For example, a Venture Capital firm is interested in investing 2.5 million dollars in a startup, provided that it receives 25% control, even in face of future dilution of shares. The company can issue a locked *startup-x-to-the-moon* asset with an amount of, say, 1 million units and send 25% of the issued units to the VC firm upon receiving their investment. The VC can be completely confident that no dilution of it's shares is possible.
 
 <a><img src="http://tommytoy.typepad.com/.a/6a0133f3a4072c970b014e8c304a9a970d-400wi" align="middle" height="200" ></a><br/>
 
@@ -36,7 +36,11 @@ For example, a movie theater has 500 seats. The theater can issue 500 units of a
 <a><img src="http://the72project.files.wordpress.com/2014/02/cinema20ticket.jpg" align="center" height="200" ></a><br/>
 
 ## Support for smart contracts
-Colu's protocol supports adding rules in the metadata that can be used for creating smart contracts on top of Bitcoin
+### Colu's Rule Engine
+Colu's protocol includes a **Rule Engine** that operates on rules that can be added in the metadata of an asset.
+
+There are 
+
 TODO: expand 
 
 # Usability
