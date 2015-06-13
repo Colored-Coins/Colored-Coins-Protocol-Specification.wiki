@@ -3,6 +3,7 @@ Colored Coins is a concept that allows creating digital assets by attaching meta
 Digital asset on top of Bitcoin's Blockchain can be used to issue Financial assets (securities like shares, commodities like Gold or new currencies), Prove of ownership (A digital key to a house or a car, a concert ticket) or to store information (Documents, Certificates, Contracts)
 
 This Document is divided to 2 parts:
+
 1. The coloring scheme
 The coloring scheme describes the encoding used to compress the metadata that is stored in the OP_RETURN operator. This coloring scheme is optimized to allow the most functionality by inserting the most data within the limits of the Blockchain (40 Bytes)
 
