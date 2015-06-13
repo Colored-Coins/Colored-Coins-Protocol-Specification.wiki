@@ -1,5 +1,5 @@
 This document describes Colored Coins protocol specification for issuing and transacting digital asset on top of the Bitcoin Blockchain.
-Colored Coins is a concept that allows creating digital assets by attaching metadata to Bitcoin transactions and by that leverages the Bitcoin infrastructure for trading immutable digital assets that can represent real world value and have Bitcoin-like properties.
+Colored Coins is a concept that allows attaching metadata to Bitcoin transactions and leveraging the Bitcoin infrastructure for issuing and trading immutable digital assets that can represent real world value.
 Digital asset on top of Bitcoin's Blockchain can be used to issue Financial assets (securities like shares, commodities like Gold or new currencies), Prove of ownership (A digital key to a house or a car, a concert ticket) or to store information (Documents, Certificates, Contracts)
 
 This Document is divided to 2 parts:
