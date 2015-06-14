@@ -1,0 +1,50 @@
+# Colu's protocol metadata
+Colu's protocol records asset metadata with OP_RETURN, and possibly with *1 of 2* or *1 of 3* multisig in case [more space is needed](encoding-scheme). 
+
+An asset metadata is an optional JSON object that can be added to an asset transaction:
+
+```
+{
+  data: {
+    Asset_ID: String,
+    Asset_name: String,
+    Asset_Genesis: {block, tx},
+    Issuer: String,
+    Description: String,
+    URLs: [{name,url,data_hash}],
+    user_data: {}
+	}
+  rules: {
+    fees: [{}],
+    expiration: {},
+    minters: [{}],
+    holders: [{}]	
+        }
+}
+```
+
+The metadata consists of two parts:
+### Data
+This is static data including:
+#### The Asset ID
+**TODO** Add technical spec of Asset ID
+#### Asset Name
+A free string 
+#### Asset Genesis
+This field is required only upon re-issuance of an asset by a [minter](Metadata#minters), regardless of whether the asset is [locked or unlocked](Benefits#coherent-issuance-policy). 
+The genesis field stores the block and transaction id of the issuance transaction.
+#### Issuer
+A free string describing the Asset's issuer
+#### Description
+A free string describing the Asset
+#### URLs
+An array of JSON objects, each containing a link to a torrent file that contain data about the asset.
+The link includes on top of the [torrent file](Benefits#use-of-torrent-files) URL also the hash of the data, thus allowing to prove that the stored data is in fact immutable.
+
+For example, a data field tied to an asset might be the legal contract describing the issuer's promise to redeem each unit for goods or services in the real world. Both issuers and holders of an asset can refer unambiguously to the original contract against which the asset was issued.
+
+#### User data
+A free data field to be used by the issuer
+
+### Rules
+This part of the metadata is one of novel features of Colu's metadata scheme which opens up the possibility of creating [smart contracts](http://www.fastcolabs.com/3035723/app-economy/smart-contracts-could-be-cryptocurrencys-killer-app) with colored coins.
