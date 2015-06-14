@@ -17,12 +17,9 @@ There are cases where we need **more than 40 bytes of data**. In those cases we 
 In general Bitcoin allows **m out of N** multisignature addresses with `m<N` such that `m` signatures are needed in order to redeem the script.
 
 Multisignature addresses are not meant to be used for encoding data on the blockchain and have several [disadvantages](Data Storage#1-of-n-multisig-address) in that regard. 
-Since we do not want to put a permanent burden on the memory of nodes in the Bitcoin network we use multisig addresses of the form **1** out of N. This way we can quickly spend that single UTXO and use the remaining `N-1` public key slots (32 bytes each) to encode data. 
-
+Since we do not want to put a permanent burden on the memory of nodes in the Bitcoin network we use multisig addresses of the form **1** out of N. This way we can quickly spend that single UTXO (so that miners can remove it from the list of UTXOs) and use the remaining `N-1` public key slots (32 bytes each) to encode data. 
 
 # Issuance OP_RETURN
-
-
 
 | Bytes required|Description                  |Comments|
 | :----: |-------------------------------------|------------------|
@@ -37,6 +34,12 @@ Since we do not want to put a permanent burden on the memory of nodes in the Bit
 
 ## Amount
 A signed integer ranging from `1..10,000,000,000,000,000 (10^16)` encoded with our [Precision Encoding Scheme](#Encoding Scheme).
+
+## OP_CODES
+One bytes is used for designation a colored coins OP_CODE. This set of OP_CODES are only recognized by colored coins wallets and should not be confused with [Bitcoin OP_CODES](https://en.bitcoin.it/wiki/Script) (such as OP_RETURN).
+
+
+ 
 
 ## Transfer
 
