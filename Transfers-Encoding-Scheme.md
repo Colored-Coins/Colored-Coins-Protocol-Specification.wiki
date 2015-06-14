@@ -22,15 +22,18 @@ Decides whether the [Output](#output) integer specifies the actual index of an o
 Decides whether the [Amount](#amount) integer should be understood as a number of units to be transferred (percent = 0) or as a percent of existing units to be transferred (percent = 1).
 
 ### Output
-Specifies the index (or range) of outputs to as the target for the transfer instruction. 
+Specifies the index (or range) of outputs to as the target for the transfer instruction.
+
+* Range = 0: uses 5 bits, thus allowing to specify any output index between 0 and 31. 
+* Range = 1: uses 13 bits, thus allowing to specify output ranges as big as 0-8191. Useful for Mass activities such as dividend payout to shareholders.  
 
 ### Amount
 Specifies the amount of units (or percentage of units if percent = 1) to be transferred. 
+* Percent = 0: Amount is a signed integer encoded in our [precision encoding scheme](Encoding Scheme) and requiring 1-7 bytes of memory, depending on the number.
+* Percent = 1: An integer between 1 and 100, requiring 1 byte of memory.
 
 #### Note on Memory Consumption
 Note that the total memory requirement for encoding the Skip+Range+Percent+Output of each transfer instruction is exactly 1 or 2 bytes (depending on whether Range is 0 or 1). Therefore, each transfer instruction requires between 2 to 9 bytes, depending on the transfer amount.
-
-
 
 ## Rules
 
@@ -57,4 +60,3 @@ means:
 1. `0 0 1 1 50` Transfer 6 units of asset `B` to second output. 6 units because 6 is 50% of 12 and we are now processing asset `B` because the previous instructions exhausted asset `A` in the first input. **Stay** on first input.
 1. `1 0 0 2 3` Transfer 3 units of asset `B` to the third output (index 2). **Skip** to second input.
 1. `0 1 0 49 2` Transfer 2 units of asset `C` from the second input to all outputs, starting from the first output all the way to the 50th output (index 49).
-
