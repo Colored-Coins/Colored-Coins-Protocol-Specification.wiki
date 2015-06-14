@@ -27,7 +27,7 @@ Since we do not want to put a permanent burden on the memory of nodes in the Bit
 | 1      | Version Number                      | Currently `0x01`
 | 1      | Colored Coins [OP_CODEs](#op-codes) |  
 | 20     | SHA1 Torrent Hash (*optional*)           | Only when metadata is included
-| 32     | SHA256 of [metadata](Metadata) (*optional*)     | Allows for torrent metadata verification
+| 32     | SHA256 of [metadata](Metadata) (*optional*)| Allows for torrent metadata verification
 | 1-7    | [Amount](#amount) of issued units   | Encoded with the [Precision Encoding Scheme](Encoding Scheme)
 | 2-10   | [Transfer](#transfer)               | Describing assets flow from inputs to outputs in the transaction
 | 1      | [Issuance Flag](#issuance-flag)     | In fact only 4 bits are used
@@ -46,10 +46,15 @@ In particular
 
 The list of Colored Coins OP_CODES currently consists of the following commands:
 
-| Hex Representation|Meaning|Issuacne/Transfer|
-| :---------------: |-------|-----------------|
+| Hex   |Meaning|I/T|Metadata?|Multisig?|
+| :---: |-------|---|--------|--------|
 | `0x00`            | Undefined
-| `0x01`            | All data is in OP_RETURN (no overflow to multitig)| Issuance|
+| `0x01`            | All metadata in OP_RETURN (no overflow to multitig)| Issuance|Yes|No
+| `0x02`            | SHA256 of metadata in (*1 of 2*) multisig| Issuance|Yes|Yes
+| `0x03`            | All data is in OP_RETURN (no overflow to multitig)| Issuance|Yes
+| `0x04`            | All data is in OP_RETURN (no overflow to multitig)| Issuance|
+| `0x05`            | All data is in OP_RETURN (no overflow to multitig)| Issuance|
+| `0x06`            | All data is in OP_RETURN (no overflow to multitig)| Issuance|
 
 
 
