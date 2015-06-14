@@ -36,10 +36,11 @@ Since we do not want to put a permanent burden on the memory of nodes in the Bit
 A signed integer ranging from `1..10,000,000,000,000,000 (10^16)` encoded with our [Precision Encoding Scheme](#Encoding Scheme).
 
 ## OP_CODES
-One bytes is used for designation a colored coins OP_CODE. This set of OP_CODES are only recognized by colored coins wallets and should not be confused with [Bitcoin OP_CODES](https://en.bitcoin.it/wiki/Script) (such as OP_RETURN).
-
-
- 
+One bytes is used for designation a colored coins OP_CODE. This set of OP_CODES are only recognized by colored coins software and should not be confused with [Bitcoin OP_CODES](https://en.bitcoin.it/wiki/Script) (such as OP_RETURN).
+Half of that byte is reserved for Colored Coins OP_CODES, the other half left open for custom OP_CODES that may be added by users (e.g. in forks of colored coins opensource software).
+In particular
+** The first 128 bits 0x00-0x7F are Colored Coins OP_CODES
+** The last 128 bits 0x80-0xFF are custom OP_CODES
 
 ## Transfer
 
