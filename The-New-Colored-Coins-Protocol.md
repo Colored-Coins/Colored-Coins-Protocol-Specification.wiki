@@ -45,10 +45,12 @@ Since we do not want to put a permanent burden on the memory of nodes in the Bit
 
 ## Amount
 *Relevant only in the case of an issuance transaction*
+
 The number of issued units. A signed integer ranging from `1..10,000,000,000,000,000 (10^16)` encoded with our [Precision Encoding Scheme](#Encoding Scheme).
 
 ## Issuance Flag
 *Relevant only in the case of an issuance transaction*
+
 This flag specifies some extra information about a newly issued asset (Only 4 bits are actually used at the moment)
 * The first 3 bits describe the divisibility of the asset
 * The last bit designates whether the asset is [locked](Benefits#locked-assets) or [unlocked](Benefits#unlocked-assets)
