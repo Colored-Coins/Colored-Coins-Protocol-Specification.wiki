@@ -47,8 +47,10 @@ The rules by which the colored coins software transfers assets between inputs an
  * **0** move the specified amount of the currently processed asset to the output in the index specified in *Output*. The maximal index is 31.
  * **1** move the specified amount of the currently processed asset to all outputs in the range of indices from 0 all the way to the index specified in *Output*. The maximal index is 8191.
 * Process each asset type (a.k.a color) until it is exhausted
+* All inputs in the transaction must be encoded for (even if has no assets)
 
 **TODO** What happens with unaccounted assets
+**TODO** What determines the order of assets in an input? 
 
 
 ## Examples
