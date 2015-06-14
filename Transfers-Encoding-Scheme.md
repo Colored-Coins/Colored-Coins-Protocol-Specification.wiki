@@ -8,4 +8,4 @@ Each Transfers "program" is built out of 5 pieces of data
 |[Range](#range)    |Boolean|1 bit   |0 => **Output** size is 5 bits and understood literally<br/>1 => **Output** size is 13 bits and understood as specifying a range|
 |[Percent](#percent)|Boolean|1 bit   |0 => **Amount** is understood literally<br/>1 => **Amount** is understood as percent (1 byte)
 |[Output](#output)  |Integer|5 bits<hr/>13 bits|(**Range**=0) Specifies an output index between 0..31<hr/>(**Range**=1) Apply the same action to all outputs up to the specified index (maximum 8191)
-|[Amount](#amount)|Integer|[1-7](Encoding Scheme) bytes<hr/>1 Byte| Number of units that are being transferred   
+|[Amount](#amount)|Integer|[1-7](Encoding Scheme) bytes<hr/>1 Byte| Number of units that are being transferred <br/> Percent of units that are being transferred
