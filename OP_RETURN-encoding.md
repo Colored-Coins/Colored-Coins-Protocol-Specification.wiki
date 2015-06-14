@@ -17,7 +17,7 @@ The output of the form
 | 1      | [Issuance Flag](#issuance-flag)     | In fact only 4 bits are used
 
 ## Amount
-A signed integer encoded with the [Precision Encoding Scheme](#Encoding Scheme).
+A signed integer ranging from `1..10,000,000,000,000,000 (10^16)` encoded with our [Precision Encoding Scheme](#Encoding Scheme).
 
 ## Transfer
 
