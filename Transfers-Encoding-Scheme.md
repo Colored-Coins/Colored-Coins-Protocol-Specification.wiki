@@ -11,7 +11,7 @@ Each Transfers command "program" is built out of 5 pieces of data (3 booleans an
 |[Output](#output)  |Integer|5 bits (Range=0)<hr/>13 bits (Range=1)| Specific Output index between 0..31<hr/>(**Range**=1) Range of outputs between index 0 and the specified index (maximum 8191)
 |[Amount](#amount)|Integer|[1-7](Encoding Scheme) bytes (Percent=0)<hr/>1 Byte (Percent=1)| Number of units to be transferred <hr/> Percent of units to be transferred
 
-Note that each Transfers' Skip+Range+Percent+Output requires exactly 1 or 2 bytes depending on whether Range is 0 or 1. Therefore, each Transfers require between 2 to 9 bytes, depending on the amount.
+Note that the total memory requirement for encoding the Skip+Range+Percent+Output of each transfer instruction is exactly 1 or 2 bytes (depending on whether Range is 0 or 1). Therefore, each transfer instruction requires between 2 to 9 bytes, depending on the transfer amount.
 
 ## Rules
 
