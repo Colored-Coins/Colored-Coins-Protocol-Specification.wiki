@@ -25,7 +25,7 @@ Since we do not want to put a permanent burden on the memory of nodes in the Bit
 | :----: |-------------------------------------|------------------|
 | 2      | Protocol Identifier                 | `0x4343` ASCII representation of the string CC ("Colored Coins")
 | 1      | Version Number                      | Currently `0x01`
-| 1      | Colored Coins [OP_CODEs](#op-codes) |  
+| 1      | Colored Coins Issuance [OP_CODEs](#op-codes) |  
 | 20     | SHA1 Torrent Hash (*optional*)           | Only when metadata is included
 | 32     | SHA256 of [metadata](Metadata) (*optional*)| Allows for torrent metadata verification
 | 1-7    | [Amount](#amount) of **issued units**   | Encoded with the [Precision Encoding Scheme](Encoding Scheme)
@@ -54,7 +54,7 @@ Only 4 bites are actually used at the moment.
 | :----: |-------------------------------------|------------------|
 | 2      | Protocol Identifier                 | `0x4343` ASCII representation of the string CC ("Colored Coins")
 | 1      | Version Number                      | Currently `0x01`
-| 1      | Colored Coins [OP_CODEs](#op-codes) |  
+| 1      | Colored Coins Transfer [OP_CODEs](#op-codes) |  
 | 20     | SHA1 Torrent Hash (*optional*)      | Only when metadata is included
 | 32     | SHA256 of [metadata](Metadata) (*optional*)| Allows for torrent metadata verification
 | 1-7    | [Amount](#amount) of issued units   | Encoded with the [Precision Encoding Scheme](Encoding Scheme)
