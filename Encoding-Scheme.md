@@ -39,4 +39,12 @@ Number=2^(Mantis bits) X 10^(2^(Exponent bits))
 
 The derivation of the data in this table is straightforward (you can use [these few lines of ruby code](https://gist.github.com/assafshomer/88053ae92db4446f23a1) to reproduce it)
 
-Given
+Basically the logic is the following. Given a number of bytes
+* 3 bits are reserved for encoding the number of available bytes
+* With 1 byte we only use the mantis so we can express all numbers in the range `0..2^5`
+* For bigger number of bytes we ask what is the maximal number of significant digits that the remaining bits can encode in the mantis
+* The remaining bits go to the exponent
+* When the mantis exhaust our desired precision we leave nothing for the exponent
+
+For example, let's derive the second line of the table. We have 2 bytes which are 16 bits. 3 are reserved for the bytes flag so we have 13 bits left. Now we look for the smallest number `n` such that `2^n` can still be expressed with at most 16 digits of precision but `2*(n+1)` cannot. This number turns out to be 9. Let's see why. with 9 bits for the Manits we have 4 bits left for the exponent. This means that the maximal number we can reach in this form is `2^9 X 10^(2^(13-9))=`516 X 10^16` **>** `10^16`. But if we increase `n=10` we get `2^10 X 10^(2^(13-10))=`1024 X 10^8` **<** `10^16`
+ 
