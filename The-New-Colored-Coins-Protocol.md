@@ -35,38 +35,6 @@ Since we do not want to put a permanent burden on the memory of nodes in the Bit
 ## Amount
 A signed integer ranging from `1..10,000,000,000,000,000 (10^16)` encoded with our [Precision Encoding Scheme](#Encoding Scheme).
 
-## OP_CODES
-1 byte is used for designation a colored coins OP_CODE. This set of OP_CODES are only recognized by colored coins software and should not be confused with [Bitcoin OP_CODES](https://en.bitcoin.it/wiki/Script) (such as OP_RETURN).
-Half of that byte is reserved for Colored Coins OP_CODES, the other half left open for custom OP_CODES that may be added by users (e.g. in forks of colored coins opensource software).
-In particular
-* The first 128 bits `0x00-0x7F` are Colored Coins OP_CODES
- * 0x01-0x0F represent **Issuance** OP_CODES
- * 0x10-0x1F represent **Transfer** OP_CODES
-* The last 128 bits `0x80-0xFF` are custom OP_CODES
-
-The table below lists the (currently available) Colored Coins OP_CODES 
-* The **I**/**T** column refers to whether this is an **Issuance** or a **Transfer** OP_CODE)
-* The **D** column designates whether any metadata was stored at all 
-* The **M** column designates whether a multisignature address was used in addition to OP_RETURN
-
-| Hex   |Meaning|I/T|D|M|Comment|
-| :---: |-------|---|---------|---------|-------|
-| `0x00`            | Undefined
-| `0x01`            | All metadata in OP_RETURN| I | &#10004; | &#10005; |
-| `0x02`            | SHA256 of metadata in 1 of **2** multisig| I| &#10004; | &#10004; |
-| `0x03`            | Both SHA1 Torrent Hash + SHA256 of metadata in 1 of **3** multisig |I|&#10004; |&#10004;|
-| `0x04`            | SHA1 Torrent Hash in OP_RETURN<br/>No SHA256 of metadata|I|&#10004;|&#10004;|Low Security
-| `0x05`            | No Metadata, cannot add [rules](Metadata#rules)| I|&#10005;|&#10005;|Locked
-| `0x06`            | No Metadata, can add [rules](Metadata#rules)| I|&#10005;|&#10005;|Unlocked
-| `0x10`            | All metadata in OP_RETURN|T| &#10004; | &#10005; |
-| `0x11`            | SHA256 of metadata in 1 of **2** multisig|T| &#10004; | &#10004; |
-| `0x12`            | Both SHA1 Torrent Hash + SHA256 of metadata in 1 of **3** multisig |T|&#10004; |&#10004;|
-| `0x13`            | SHA1 Torrent Hash in OP_RETURN<br/>No SHA256 of metadata|T|&#10004;|&#10004;|Low Security
-| `0x14`            | SHA1 Torrent Hash in OP_RETURN<br/>No SHA256 of metadata<br/>No rules in metadata|T|&#10004;|&#10004;|Low Security, Ignore rules if exist
-| `0x15`            | No Metadata|T|&#10005;|&#10005;|
-
-
-
 
 ## Transfer
 
