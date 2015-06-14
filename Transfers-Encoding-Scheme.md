@@ -2,8 +2,9 @@ The new colored coins protocol uses defines a mini scripting language that effic
 
 Each Transfers "program" is built out of 5 pieces of data
 
-|Command|Bits |Meaning|
-|:-----:|:---:|-------|
-|Skip   |1    |0 => Stay on input after processing<br/>1 => skip to next input after processing|
-|range  |1    |0 => Output size is 5 bits and understood literally<br/>1 => Output size is 13 bits and understood as specifying a range|
+|Command            |Type   |Bits |Meaning|
+|:-----------------:|-------|:---:|-------|
+|[Skip](#skip)      |Boolean|1    |0 => Stay on input after processing<br/>1 => skip to next input after processing|
+|[Range](#range)    |Boolean|1    |0 => **Output** size is 5 bits and understood literally<br/>1 => **Output** size is 13 bits and understood as specifying a range|
+|[Percent](#percent)|Boolean|1    |0 => **Amount** is understood literally ([1-7 bytes](Encoding Scheme))<br/>1 => **Amount** is understood as percent (1 byte)
 
