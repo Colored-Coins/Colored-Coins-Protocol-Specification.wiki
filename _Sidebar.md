@@ -5,6 +5,6 @@
  1. [Colored Coins Metadata](Metadata)
  1. [Colored Coins OP_CODEs](Colored Coins OP_CODEs)
  1. [Encoding Scheme](Encoding Scheme)
- 1. [OP_RETURN encoding](OP_RETURN encoding)
+
 
 
