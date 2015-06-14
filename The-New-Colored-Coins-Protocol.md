@@ -36,12 +36,12 @@ Since we do not want to put a permanent burden on the memory of nodes in the Bit
 
 | Bytes required|Description                   |Comments|Stored in|
 | :----: |-------------------------------------|--------|:-------:|
-| 2      | Protocol Identifier                 | `0x4343` ASCII representation of the string CC ("Colored Coins")|OP_RETURN|
-| 1      | Version Number                      | Currently `0x01`|OP_RETURN|
-| 1      | Colored Coins **Transfer** [OP_CODEs](Colored Coins OP_CODEs) |OP_RETURN|
-| 20     | SHA1 Torrent Hash (*optional*)      | Only when metadata is included |OP_RETURN<br/>or Torrent|
-| 32     | SHA256 of [metadata](Metadata) (*optional*)| Only when metadata is included<br/>Allows for torrent metadata verification|Torrent|
-| 2-9   | [Transfers](Transfers Encoding Scheme) | Describing assets flow from inputs to outputs in the transaction|OP_RETURN|
+| 2      | Protocol Identifier                 | `0x4343` ASCII representation of the string CC ("Colored Coins")| OP_RETURN |
+| 1      | Version Number                      | Currently `0x01`| OP_RETURN |
+| 1      | **Transfer** [OP_CODEs](Colored Coins OP_CODEs)| | OP_RETURN |
+| 20     | SHA1 Torrent Hash | (*optional*), only when metadata is included| OP_RETURN<br/> or Torrent |
+| 32     | SHA256 of [metadata](Metadata) |(*optional*), only when metadata is included<br/>Allows for torrent metadata verification| Torrent|
+| 2-10   | Transaction [Transfers](Transfers Encoding Scheme)| Encoding the flow of assets from inputs to outputs |OP_RETURN|
 
 ## Amount
 
