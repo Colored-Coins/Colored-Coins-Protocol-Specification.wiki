@@ -5,7 +5,7 @@ The new colored coins protocol uses 2 types of Bitcoin OP_CODES to manipulate as
 * [Multisignature](#multisignature-addresses-multisig) addresses *(optional)*
 
 ### OP_RETURN
-In general, the Bitcoin network accepts transactions with at most one OP_RETURN output of the form
+In general, the Bitcoin network accepts transactions with *at most one* OP_RETURN output of the form
 ```
  OP_RETURN <data>
 ```
@@ -29,7 +29,7 @@ Since we do not want to put a permanent burden on the memory of nodes in the Bit
 | 20     | SHA1 Torrent Hash (*optional*)           | Only when metadata is included
 | 32     | SHA256 of [metadata](Metadata) (*optional*)| Allows for torrent metadata verification
 | 1-7    | [Amount](#amount) of **issued units**   | Encoded with the [Precision Encoding Scheme](Encoding Scheme)
-| 2-10   | [Transfers](#transfers)               | Describing assets flow from inputs to outputs in the transaction
+| 2-10   | [Transfers](Transfers Encoding Scheme)| Describing assets flow from inputs to outputs in the transaction
 | 1      | [Issuance Flag](#issuance-flag)     | In fact only 4 bits are used
 
 # Transfer OP_RETURN
@@ -41,7 +41,7 @@ Since we do not want to put a permanent burden on the memory of nodes in the Bit
 | 1      | Colored Coins **Transfer** [OP_CODEs](#op-codes) |  
 | 20     | SHA1 Torrent Hash (*optional*)      | Only when metadata is included
 | 32     | SHA256 of [metadata](Metadata) (*optional*)| Allows for torrent metadata verification
-| 2-9   | [Transfers](#transfers)               | Describing assets flow from inputs to outputs in the transaction
+| 2-9   | [Transfers](Transfers Encoding Scheme) | Describing assets flow from inputs to outputs in the transaction
 
 ## Amount
 
@@ -59,5 +59,3 @@ This flag specifies some extra information about a newly issued asset (Only 4 bi
 
 ## OP_CODE
 The [Issuance](#issuance_op_return) or [Transfer](#transfer_op_return) [OP_CODE](Colored Coins OP_CODEs)
-
-## SHA1
