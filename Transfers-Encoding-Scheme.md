@@ -27,13 +27,15 @@ The rules of the the Transfers program are as follows:
 * The first input in our transaction has **10** units of asset `A` and **12** units of asset `B`
 * The second input has **100** units of asset `C`
 
-The following set of instructions
+The following chain of instructions
 ```
- 0 0 0 0 3   0 0 0 1 7   1 0 1 1 50    1 0 0 2 3    0 1 0 6 2
+ 0 0 0 0 3    0 0 0 1 7    0 0 1 1 50    1 0 0 2 3    0 1 0 6 2
 ```
-means: 
-1. Transfer 4 units of asset `A` from the first input to the first output (index 0). Stay on first input.
-1. Transfer the remaining 7 units of asset `A` from the first input to the second output (index 1). Stay on first input.
-1. Transfer 6 units of asset `B` to second output. 6 units because 6 is 50% of 12 and we are now processing asset `B` because the previous instructions exhausted asset `A` in the first input.
-
+means:
+ 
+1. `0 0 0 0 3` Transfer 4 units of asset `A` from the first input to the first output (index 0). **Stay** on first input.
+1. `0 0 0 1 7` Transfer the remaining 7 units of asset `A` from the first input to the second output (index 1). **Stay** on first input.
+1. `0 0 1 1 50` Transfer 6 units of asset `B` to second output. 6 units because 6 is 50% of 12 and we are now processing asset `B` because the previous instructions exhausted asset `A` in the first input. **Stay** on first input.
+1. `1 0 0 2 3` Transfer 3 units of asset `B` to the third output (index 2). **Skip** to second input.
+1. `0 1 0 49 2` Transfer 2 units of asset `C` from the second input to all outputs, starting from the first output all the way to the 50th output (index 49).
 
