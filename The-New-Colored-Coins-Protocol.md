@@ -44,17 +44,17 @@ In particular
  * 0x10-0x1F represent **Transfer** OP_CODES
 * The last 128 bits `0x80-0xFF` are custom OP_CODES
 
-The list of Colored Coins OP_CODES currently consists of the following commands:
+The list of Colored Coins OP_CODES currently consists of the following commands (The **I**/**T** column refers to whether this is an **Issuance** or a **Transfer** OP_CODE)  :
 
-| Hex   |Meaning|I/T|Metadata?|Multisig?|Comment|
+| Hex   |Meaning|I/T|data?|Multisig?|Comment|
 | :---: |-------|---|---------|---------|-------|
 | `0x00`            | Undefined
-| `0x01`            | All metadata in OP_RETURN| Issuance | Yes | No |
-| `0x02`            | SHA256 of metadata in 1 of **2** multisig| Issuance | Yes | Yes |
-| `0x03`            | Both SHA1 Torrent Hash + SHA256 of metadata in 1 of **3** multisig |Issuance|Yes|Yes|
-| `0x04`            | SHA1 Torrent Hash in OP_RETURN<br/>No SHA256 of metadata|Issuance|Yes|Yes|Low Security
-| `0x05`            | No Metadata, Not possible to add [rules](Metadata#rules)| Issuance|No|No|Locked
-| `0x06`            | No Metadata, Possible to add [rules](Metadata#rules)| Issuance|No|No|Unlocked
+| `0x01`            | All metadata in OP_RETURN| I | &#10004; | &#10006; |
+| `0x02`            | SHA256 of metadata in 1 of **2** multisig| I| &#10004; | &#10004; |
+| `0x03`            | Both SHA1 Torrent Hash + SHA256 of metadata in 1 of **3** multisig |I|Yes|Yes|
+| `0x04`            | SHA1 Torrent Hash in OP_RETURN<br/>No SHA256 of metadata|I|&#10004;|&#10004;|Low Security
+| `0x05`            | No Metadata, Not possible to add [rules](Metadata#rules)| I|&#10006;|&#10006;|Locked
+| `0x06`            | No Metadata, Possible to add [rules](Metadata#rules)| I|&#10006;|&#10006;|Unlocked
 
 
 
