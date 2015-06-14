@@ -46,15 +46,15 @@ In particular
 
 The list of Colored Coins OP_CODES currently consists of the following commands:
 
-| Hex   |Meaning|I/T|Metadata?|Multisig?|
-| :---: |-------|---|--------|--------|
+| Hex   |Meaning|I/T|Metadata?|Multisig?|Comment|
+| :---: |-------|---|---------|---------|-------|
 | `0x00`            | Undefined
-| `0x01`            | All metadata in OP_RETURN (no overflow to multitig)| Issuance|Yes|No
-| `0x02`            | SHA256 of metadata in (*1 of 2*) multisig| Issuance|Yes|Yes
-| `0x03`            | All data is in OP_RETURN (no overflow to multitig)| Issuance|Yes
-| `0x04`            | All data is in OP_RETURN (no overflow to multitig)| Issuance|
-| `0x05`            | All data is in OP_RETURN (no overflow to multitig)| Issuance|
-| `0x06`            | All data is in OP_RETURN (no overflow to multitig)| Issuance|
+| `0x01`            | All metadata in OP_RETURN| Issuance | Yes | No |
+| `0x02`            | SHA256 of metadata in 1 of **2** multisig| Issuance | Yes | Yes |
+| `0x03`            | Both SHA1 Torrent Hash + SHA256 of metadata in 1 of **3** multisig |Issuance|Yes|Yes|
+| `0x04`            | SHA1 Torrent Hash in OP_RETURN<br/>No SHA256 of metadata|Issuance|Yes|Yes|Low Security
+| `0x05`            | No Metadata, Not possible to add [rules](Metadata#rules)| Issuance|No|No|Locked
+| `0x06`            | No Metadata, Possible to add [rules](Metadata#rules)| Issuance|No|No|Unlocked
 
 
 
