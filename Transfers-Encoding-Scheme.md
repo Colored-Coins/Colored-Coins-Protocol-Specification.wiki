@@ -35,7 +35,7 @@ Specifies the amount of units (or percentage of units if percent = 1) to be tran
 #### Note on Memory Consumption
 Note that the total memory requirement for encoding the Skip+Range+Percent+Output of each transfer instruction is exactly 1 or 2 bytes (depending on whether Range is 0 or 1). Therefore, each transfer instruction requires between 2 to 9 bytes, depending on the Amount.
 
-## Rules
+## Transfer Rules
 
 The rules of the the Transfers program are as follows:
 * Begin with the first asset of the first input in the transaction
