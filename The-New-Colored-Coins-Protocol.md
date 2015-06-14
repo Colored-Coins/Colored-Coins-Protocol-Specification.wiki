@@ -56,3 +56,6 @@ This flag specifies some extra information about a newly issued asset (Only 4 bi
 * The last bit designates whether the asset is [locked](Benefits#locked-assets) or [unlocked](Benefits#unlocked-assets)
 
 `Relevant only in the case of an issuance transaction`
+
+## OP_CODE
+The [Issuance](#issuance_op_return) or [Transfer](#transfer_op_return) [OP_CODE]()
