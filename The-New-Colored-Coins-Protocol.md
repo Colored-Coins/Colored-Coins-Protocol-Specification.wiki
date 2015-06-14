@@ -19,7 +19,7 @@ In general Bitcoin allows **m out of N** multisignature addresses with `m<N` suc
 Multisignature addresses are not meant to be used for encoding data on the blockchain and have several [disadvantages](Data Storage#1-of-n-multisig-address) in that regard. 
 Since we do not want to put a permanent burden on the memory of nodes in the Bitcoin network we use multisig addresses of the form **1** out of N. This way we can quickly spend that single UTXO (so that miners can remove it from the list of UTXOs) and use the remaining `N-1` public key slots (32 bytes each) to encode data. 
 
-# Issuance OP_RETURN
+# Issuance Transaction Encoding
 
 | Bytes required|Description                  |Comments|
 | :----: |-------------------------------------|------------------|
@@ -32,7 +32,7 @@ Since we do not want to put a permanent burden on the memory of nodes in the Bit
 | 2-10   | [Transfers](Transfers Encoding Scheme)| Describing assets flow from inputs to outputs in the transaction
 | 1      | [Issuance Flag](#issuance-flag)     | In fact only 4 bits are used
 
-# Transfer OP_RETURN
+# Transfer Transaction Encoding
 
 | Bytes required|Description                  |Comments|
 | :----: |-------------------------------------|------------------|
