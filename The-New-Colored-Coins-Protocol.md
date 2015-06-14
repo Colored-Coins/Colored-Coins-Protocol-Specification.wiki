@@ -21,7 +21,7 @@ Since we do not want to put a permanent burden on the memory of nodes in the Bit
 
 # Issuance Transaction Encoding
 
-| Bytes|Descriptionxxxxxxxxxxxxxxxxxxxx                |Commentsxxxxxxxxxxx|Stored in|
+| Bytes|Description              |Comments|Stored in|
 | :----: |-------------------------------------|--------|-------|
 | 2      | Protocol Identifier                 | `0x4343` ASCII representation of the string CC ("Colored Coins")| OP_RETURN |
 | 1      | Version Number                      | Currently `0x01`| OP_RETURN |
