@@ -33,7 +33,7 @@ Specifies the amount of units (or percentage of units if percent = 1) to be tran
 * Percent = 1: An integer between 1 and 100, requiring 1 byte of memory.
 
 #### Note on Memory Consumption
-Note that the total memory requirement for encoding the Skip+Range+Percent+Output of each transfer instruction is exactly 1 or 2 bytes (depending on whether Range is 0 or 1). Therefore, each transfer instruction requires between 2 to 9 bytes, depending on the transfer amount.
+Note that the total memory requirement for encoding the Skip+Range+Percent+Output of each transfer instruction is exactly 1 or 2 bytes (depending on whether Range is 0 or 1). Therefore, each transfer instruction requires between 2 to 9 bytes, depending on the Amount.
 
 ## Rules
 
