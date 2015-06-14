@@ -41,10 +41,10 @@ The derivation of the data in this table is straightforward (you can use [these 
 
 Basically the logic is the following. Given a number of bytes
 * 3 bits are reserved for encoding the number of available bytes
-* With **1 byte** only use the mantis (no exponent) so we can express all numbers in the range `0..2^5`
+* With **1 byte** only use the mantis (no exponent) so we can express all numbers in the range `0..2^5-1`
 * For bigger number of bytes we increment the number of bits in the mantis until we can no longer express numbers with the desired precision
 * The remaining bits go to the exponent
 * When the mantis exhaust our desired precision we leave nothing for the exponent
 
-For example, let's derive the second line of the table. We have 2 bytes which are 16 bits. 3 are reserved for the bytes flag so we have 13 bits left. Now we look for the smallest number `n` such that `2^n` can still be expressed with at most 16 digits of precision but `2*(n+1)` cannot. This number turns out to be 9. Let's see why. with 9 bits for the Manits we have 4 bits left for the exponent. This means that the maximal number we can reach in this form is `2^9 X 10^(2^(13-9))=516 X 10^16` **>** `10^16`. But if we increase by one to `n=10` we get `2^10 X 10^(2^(13-10))=1024 X 10^8` **<** `10^16`
+For example, let's derive the second line of the table. We have 2 bytes which are 16 bits. 3 are reserved for the bytes flag so we have 13 bits left. Now we look for the smallest number `n` such that `2^n` can still be expressed with at most 16 digits of precision but `2*(n+1)` cannot. This number turns out to be 9, because with **9** bits for the Mantis we have 4 bits left for the exponent. This means that the maximal number we can reach in this form is `2^9 X 10^(2^(13-9))=516 X 10^16` which is **bigger** than `10^16` (our desired precision). But if we try to add one more bit to the mantis we have 10 bits for the mantis and only 3 left for the exponent and so the maximal number that can be represented is `2^10 X 10^(2^(13-10))=1024 X 10^8` which is **smaller** than `10^16`, and hence doesn't support our desired precision.
  
