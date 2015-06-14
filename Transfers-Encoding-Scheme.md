@@ -19,7 +19,7 @@ Decides whether the **next** instruction will be processed against that same inp
 Decides whether the [Output](#output) integer specifies the actual index of an output or the maximal index in a range of outputs (starting from index 0) as the target for the transfer instruction.
 
 ### Percent
-Decides whether the [Amount](#Amount) integer should be understood as a number of units to be transferred (percent = 0) or as a percent of existing units to be transferred (percent = 1).
+Decides whether the [Amount](#amount) integer should be understood as a number of units to be transferred (percent = 0) or as a percent of existing units to be transferred (percent = 1).
 
 ### Output
 Specifies the index (or range) of outputs to as the target for the transfer instruction. 
