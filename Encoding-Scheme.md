@@ -2,7 +2,7 @@
 
 ## Introduction
 The new colored coins implementation uses a precision encoding scheme for encoding the integral amount of an asset's units during issuance and transfer.
-This scheme supports numbers with up to **16 significant digits* and favors **round** and **small** numbers, since it is anticipated that in most use cases an asset will be issued (or reissued) in with either small or round number amounts.
+This scheme supports numbers with up to **16 significant digits** and favors **round** and **small** numbers, since it is anticipated that in most use cases an asset will be issued (or reissued) in with either small or round number amounts.
 
 
 ## Technical Details
