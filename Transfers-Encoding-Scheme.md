@@ -22,10 +22,12 @@ Decides whether the [Output](#output) integer specifies the actual index of an o
 Decides whether the [Amount](#amount) integer should be understood as a number of units to be transferred (percent = 0) or as a percent of existing units to be transferred (percent = 1).
 
 ### Output
-Specifies the index (or range) of outputs to as the target for the transfer instruction.
+Specify the target output (or range of outputs) of the transfer.
 
-* Range = 0: uses 5 bits, thus allowing to specify any output index between 0 and 31. 
-* Range = 1: uses 13 bits, thus allowing to specify output ranges as big as 0-8191. Useful for Mass activities such as dividend payout to shareholders.  
+* Range = 0: Make the transfer to the output of the specified index. 
+Uses 5 bits, thus allowing to specify any output index between 0 and 31. 
+* Range = 1: Make the **same transfer** to **all outputs** up to the specified index.
+Uses 13 bits, thus allowing to specify output ranges as big as 0-8191. Useful for Mass activities such as dividend payout to shareholders.  
 
 ### Amount
 Specifies the amount of units (or percentage of units if percent = 1) to be transferred. 
