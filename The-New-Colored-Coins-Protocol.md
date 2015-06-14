@@ -32,22 +32,6 @@ Since we do not want to put a permanent burden on the memory of nodes in the Bit
 | 2-10   | [Transfer](#transfer)               | Describing assets flow from inputs to outputs in the transaction
 | 1      | [Issuance Flag](#issuance-flag)     | In fact only 4 bits are used
 
-
-
-## Amount
-A signed integer ranging from `1..10,000,000,000,000,000 (10^16)` encoded with our [Precision Encoding Scheme](#Encoding Scheme).
-
-## OP_CODEs
-1 byte is used for designating a [colored coins OP_CODE](#Colored Coins OP_CODEs).
-
-## Transfer
-
-
-## Issuance Flag
-Only 4 bites are actually used at the moment.
-* The first 3 bits describe the divisibility of the asset
-* The last bit designates whether the asset is [locked](Benefits#locked-assets) or [unlocked](Benefits#unlocked-assets)
-
 # Transfer OP_RETURN
 
 | Bytes required|Description                  |Comments|
@@ -58,3 +42,11 @@ Only 4 bites are actually used at the moment.
 | 20     | SHA1 Torrent Hash (*optional*)      | Only when metadata is included
 | 32     | SHA256 of [metadata](Metadata) (*optional*)| Allows for torrent metadata verification
 | 2-9   | [Transfer](#transfer)               | Describing assets flow from inputs to outputs in the transaction
+
+## Amount
+A signed integer ranging from `1..10,000,000,000,000,000 (10^16)` encoded with our [Precision Encoding Scheme](#Encoding Scheme).
+
+## Issuance Flag
+Only 4 bits are actually used at the moment
+* The first 3 bits describe the divisibility of the asset
+* The last bit designates whether the asset is [locked](Benefits#locked-assets) or [unlocked](Benefits#unlocked-assets)
