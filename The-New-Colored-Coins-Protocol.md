@@ -59,3 +59,5 @@ This flag specifies some extra information about a newly issued asset (Only 4 bi
 
 ## OP_CODE
 The [Issuance](#issuance_op_return) or [Transfer](#transfer_op_return) [OP_CODE](Colored Coins OP_CODEs)
+
+## SHA1
