@@ -1,7 +1,7 @@
 The new colored coins protocol uses defines a mini scripting language that efficiently encodes the parsing of a valid colored transaction to extract the exact flow of assets from inputs to outputs.
-Each Transfers command "program" is built out of 5 pieces of data (3 booleans and two integers):
+Each Transfers instruction is built out of 5 pieces of data (3 booleans and two integers):
 
-## Commands
+## Transfer Instructions
 
 |Command            |Type   |Memory |Meaning|
 |:-----------------:|-------|:---:|-------|
@@ -11,7 +11,26 @@ Each Transfers command "program" is built out of 5 pieces of data (3 booleans an
 |[Output](#output)  |Integer|5 bits (Range=0)<hr/>13 bits (Range=1)| Specific Output index between 0..31<hr/>(**Range**=1) Range of outputs between index 0 and the specified index (maximum 8191)
 |[Amount](#amount)|Integer|[1-7](Encoding Scheme) bytes (Percent=0)<hr/>1 Byte (Percent=1)| Number of units to be transferred <hr/> Percent of units to be transferred
 
+
+### Skip
+Decides whether the **next** instruction will be processed against that same input (skip = 0) or against the next input (skip = 1).
+
+### Range
+Decides whether the [Output](#output) integer specifies the actual index of an output or the maximal index in a range of outputs (starting from index 0) as the target for the transfer instruction.
+
+### Percent
+Decides whether the [Amount](#Amount) integer should be understood as a number of units to be transferred (percent = 0) or as a percent of existing units to be transferred (percent = 1).
+
+### Output
+Specifies the index (or range) of outputs to as the target for the transfer instruction. 
+
+### Amount
+Specifies the amount of units (or percentage of units if percent = 1) to be transferred. 
+
+#### Note on Memory Consumption
 Note that the total memory requirement for encoding the Skip+Range+Percent+Output of each transfer instruction is exactly 1 or 2 bytes (depending on whether Range is 0 or 1). Therefore, each transfer instruction requires between 2 to 9 bytes, depending on the transfer amount.
+
+
 
 ## Rules
 
