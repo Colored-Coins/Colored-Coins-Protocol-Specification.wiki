@@ -29,7 +29,7 @@ Since we do not want to put a permanent burden on the memory of nodes in the Bit
 | 20     | SHA1 Torrent Hash (*optional*)           | Only when metadata is included
 | 32     | SHA256 of [metadata](Metadata) (*optional*)| Allows for torrent metadata verification
 | 1-7    | [Amount](#amount) of **issued units**   | Encoded with the [Precision Encoding Scheme](Encoding Scheme)
-| 2-10   | [Transfer](#transfer)               | Describing assets flow from inputs to outputs in the transaction
+| 2-10   | [Transfers](#transfers)               | Describing assets flow from inputs to outputs in the transaction
 | 1      | [Issuance Flag](#issuance-flag)     | In fact only 4 bits are used
 
 # Transfer OP_RETURN
@@ -41,16 +41,18 @@ Since we do not want to put a permanent burden on the memory of nodes in the Bit
 | 1      | Colored Coins **Transfer** [OP_CODEs](#op-codes) |  
 | 20     | SHA1 Torrent Hash (*optional*)      | Only when metadata is included
 | 32     | SHA256 of [metadata](Metadata) (*optional*)| Allows for torrent metadata verification
-| 2-9   | [Transfer](#transfer)               | Describing assets flow from inputs to outputs in the transaction
+| 2-9   | [Transfers](#transfers)               | Describing assets flow from inputs to outputs in the transaction
 
 ## Amount
-*Relevant only in the case of an issuance transaction*
 
 The number of issued units. A signed integer ranging from `1..10,000,000,000,000,000 (10^16)` encoded with our [Precision Encoding Scheme](#Encoding Scheme).
 
+`Relevant only in the case of an issuance transaction`
+
 ## Issuance Flag
-*Relevant only in the case of an issuance transaction*
 
 This flag specifies some extra information about a newly issued asset (Only 4 bits are actually used at the moment)
 * The first 3 bits describe the divisibility of the asset
 * The last bit designates whether the asset is [locked](Benefits#locked-assets) or [unlocked](Benefits#unlocked-assets)
+
+`Relevant only in the case of an issuance transaction`
