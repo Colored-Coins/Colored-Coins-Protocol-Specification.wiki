@@ -23,19 +23,19 @@ Since we do not want to put a permanent burden on the memory of nodes in the Bit
 
 | Bytes required|Description                   |Comments|OP_RETURN|
 | :----: |-------------------------------------|--------|:-------:|
-| 2      | Protocol Identifier                 | `0x4343` ASCII representation of the string CC ("Colored Coins")
-| 1      | Version Number                      | Currently `0x01`
-| 1      | Colored Coins **Issuance** [OP_CODEs](Colored Coins OP_CODEs) |  
-| 20     | SHA1 Torrent Hash (*optional*)           | Only when metadata is included
-| 32     | SHA256 of [metadata](Metadata) (*optional*)| Allows for torrent metadata verification
-| 1-7    | [Amount](#amount) of **issued units**   | Encoded with the [Precision Encoding Scheme](Encoding Scheme)
-| 2-10   | [Transfers](Transfers Encoding Scheme)| Describing assets flow from inputs to outputs in the transaction
-| 1      | [Issuance Flag](#issuance-flag)     | In fact only 4 bits are used
+| 2      | Protocol Identifier                 | `0x4343` ASCII representation of the string CC ("Colored Coins")| &#10004; |
+| 1      | Version Number                      | Currently `0x01`| &#10004; |
+| 1      | Colored Coins **Issuance** [OP_CODEs](Colored Coins OP_CODEs) | &#10004; | 
+| 20     | SHA1 Torrent Hash (*optional*)           | Only when metadata is included| &#10005; |
+| 32     | SHA256 of [metadata](Metadata) (*optional*)| Allows for torrent metadata verification| &#10005; |
+| 1-7    | [Amount](#amount) of **issued units**   | Encoded with the [Precision Encoding Scheme](Encoding Scheme)| &#10004; |
+| 2-10   | [Transfers](Transfers Encoding Scheme)| Describing assets flow from inputs to outputs in the transaction| &#10004; |
+| 1      | [Issuance Flag](#issuance-flag)     | In fact only 4 bits are used| &#10004; |
 
 # Transfer Transaction Encoding
 
-| Bytes required|Description                  |Comments|
-| :----: |-------------------------------------|------------------|
+| Bytes required|Description                   |Comments|OP_RETURN
+| :----: |-------------------------------------|--------|:------:|
 | 2      | Protocol Identifier                 | `0x4343` ASCII representation of the string CC ("Colored Coins")| &#10004;|
 | 1      | Version Number                      | Currently `0x01`|&#10004;|
 | 1      | Colored Coins **Transfer** [OP_CODEs](Colored Coins OP_CODEs) |&#10004;|
