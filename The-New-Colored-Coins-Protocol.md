@@ -9,7 +9,7 @@ In general, the Bitcoin network accepts transactions with at most one OP_RETURN 
 ```
  OP_RETURN <data>
 ```
-where the data is currently limited to 40 bytes (but it is quiet possible that the in the near future 80 bytes will be allowed).
+where the data is currently limited to 40 bytes (but it is quiet possible that in the near future 80 bytes will be allowed).
 
 There are cases where we need **more than 40 bytes of data**. In those cases we use an extra multisig output to encode the remaining data.
 
