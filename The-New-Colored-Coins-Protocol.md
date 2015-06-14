@@ -16,7 +16,7 @@ There are cases where we need **more than 40 bytes of data**. In those cases we 
 ### Multisignature Addresses (multisig)
 In general Bitcoin allows **m out of N** multisignature addresses with `m<N` such that `m` signatures are needed in order to redeem the script.
 
-Multisignature addresses were not devised to be a way for encoding data on the blockchain, and have several [disadvantages](Data Storage#1-of-n-multisig-address) in that regard. 
+Multisignature addresses are not meant to be used for encoding data on the blockchain and have several [disadvantages](Data Storage#1-of-n-multisig-address) in that regard. 
 Since we do not want to put a permanent burden on the memory of nodes in the Bitcoin network we use multisig addresses of the form **1** out of N. This way we can quickly spend that single UTXO and use the remaining `N-1` public key slots (32 bytes each) to encode data. 
 
 
