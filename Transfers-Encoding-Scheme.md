@@ -1,6 +1,4 @@
-The new colored coins protocol uses the following encoding scheme assets transfer
-
-This encoding defines a mini scripting language that efficiently encodes the process of parsing a valid colored transaction to extract the exact flow of assets from inputs to outputs.
+The new colored coins protocol uses defines a mini scripting language that efficiently encodes the parsing a valid colored transaction to extract the exact flow of assets from inputs to outputs.
 
 Each Transfers "program" is built out of 5 pieces of data
 
