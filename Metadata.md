@@ -46,4 +46,4 @@ For example, a data field tied to an asset might be the legal contract describin
 A free data field to be used by the issuer
 
 ### Rules
-This part of the metadata is one of novel features of Colu's metadata scheme which opens up the possibility of creating [smart contracts](http://www.fastcolabs.com/3035723/app-economy/smart-contracts-could-be-cryptocurrencys-killer-app) with colored coins.
+This part of the metadata is one of novel features of the new colored coins protocol which opens up the possibility of creating [smart contracts](http://www.fastcolabs.com/3035723/app-economy/smart-contracts-could-be-cryptocurrencys-killer-app) with colored coins.
