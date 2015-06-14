@@ -21,3 +21,6 @@ The rules of the the Transfers program are as follows:
 * Process each asset type (a.k.a color) until it is exhausted
 
 ## Examples
+* We have 3 assets of types `A, B, C`
+* The first input in our transaction has **10** units of asset `A` and **12** units of asset `B`
+* The second input has **100** units of asset `C`
