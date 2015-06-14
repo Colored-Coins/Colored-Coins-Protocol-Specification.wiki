@@ -1,11 +1,10 @@
 In this section we describe how the new colored coins protocol encodes asset issuance and transfer.
 # Generalities
 The new colored coins protocol uses 2 types of Bitcoin OP_CODES to manipulate assets on top of the Bitcoin blockchain.
-* **OP_RETURN** outputs
-* **Multisignature** addresses *(optional)*
+* [OP_RETURN](#op_return) outputs
+* [Multisignature](#) addresses *(optional)*
 
-
-## OP_RETURN
+### OP_RETURN
 In general, the Bitcoin network accepts transactions with at most one OP_RETURN output of the form
 ```
  OP_RETURN <data>
@@ -14,7 +13,7 @@ where the data is currently limited to 40 bytes (but it is quiet possible that t
 
 There are cases where we need **more than 40 bytes of data**. In those cases we use an extra multisig output to encode the remaining data.
 
-## Multisignature Address (multisig)
+### Multisignature Addresses (multisig)
 In general Bitcoin allows **m out of N** multisignature addresses with `m<N` such that `m` signatures are needed in order to redeem the script.
 
 Multisignature addresses were not devised to be a way for encoding data on the blockchain, and have several [disadvantages](Data Storage#1-of-n-multisig-address) in that regard. 
