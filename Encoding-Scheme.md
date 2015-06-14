@@ -29,7 +29,7 @@ Number=2^(Mantis bits) X 10^(2^(Exponent bits))
 
 | Bytes  | Max Precision Digits |Mantis Bits|Exponent Bits| 
 | :----: |:--------------------:|:---------:|:-----------:|
-| 1      | 1-31 (actual numbers)| 5         | 0           | 
+| 1      | 0-31 (actual numbers)| 5         | 0           | 
 | 2      | 2                    | 9         | 4           |
 | 3      | 5                    | 17        | 4           |
 | 4      | 7                    | 25        | 4           |
