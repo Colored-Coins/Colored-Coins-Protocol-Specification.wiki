@@ -2,7 +2,7 @@
 
 ## Introduction
 The new colored coins implementation uses a precision encoding scheme for encoding the integral amount of an asset's units during issuance and transfer.
-This scheme supports numbers with up to **16 significant digits** and favors **round** and **small** numbers, since it is anticipated that in most use cases an asset will be issued (or reissued) in with either small or round number amounts.
+This scheme supports numbers with up to **16 significant digits** and favors **round** and **small** numbers, since it is anticipated that in most use cases an asset will be issued (or reissued) in either small or round number amounts.
 
 
 ## Technical Details
@@ -27,7 +27,7 @@ The number is represented using a Mantis and an Exponent
 Number=2^(Mantis bits) X 10^(2^(Exponent bits))
 ```
 
-| Bytes  | Max Precision Digits|Mantis Bits|Exponent Bits| 
+| Bytes  | Max Precision Digits |Mantis Bits|Exponent Bits| 
 | :----: |:--------------------:|:---------:|:-----------:|
 | 1      | 1-31 (actual numbers)| 5         | 0           | 
 | 2      | 2                    | 9         | 4           |
@@ -37,3 +37,6 @@ Number=2^(Mantis bits) X 10^(2^(Exponent bits))
 | 6      | 12                   | 42        | 3           | 
 | 7      | 16                   | 54        | 0           |
 
+The derivation of the data in this table is straightforward (you can use [these few lines of ruby code](https://gist.github.com/assafshomer/88053ae92db4446f23a1) to reproduce it)
+
+Given
