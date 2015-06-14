@@ -36,11 +36,24 @@ Since we do not want to put a permanent burden on the memory of nodes in the Bit
 A signed integer ranging from `1..10,000,000,000,000,000 (10^16)` encoded with our [Precision Encoding Scheme](#Encoding Scheme).
 
 ## OP_CODES
-One bytes is used for designation a colored coins OP_CODE. This set of OP_CODES are only recognized by colored coins software and should not be confused with [Bitcoin OP_CODES](https://en.bitcoin.it/wiki/Script) (such as OP_RETURN).
+1 byte is used for designation a colored coins OP_CODE. This set of OP_CODES are only recognized by colored coins software and should not be confused with [Bitcoin OP_CODES](https://en.bitcoin.it/wiki/Script) (such as OP_RETURN).
 Half of that byte is reserved for Colored Coins OP_CODES, the other half left open for custom OP_CODES that may be added by users (e.g. in forks of colored coins opensource software).
 In particular
-** The first 128 bits 0x00-0x7F are Colored Coins OP_CODES
-** The last 128 bits 0x80-0xFF are custom OP_CODES
+* The first 128 bits `0x00-0x7F` are Colored Coins OP_CODES
+ * 0x01-0x0F represent **Issuance** OP_CODES
+ * 0x10-0x1F represent **Transfer** OP_CODES
+* The last 128 bits `0x80-0xFF` are custom OP_CODES
+
+The list of Colored Coins OP_CODES currently consists of the following commands:
+
+| Hex Representation|Meaning|Issuacne/Transfer|
+| :---------------: |-------|-----------------|
+| `0x00`            | Undefined
+| `0x01`            | All data is in OP_RETURN (no overflow to multitig)| Issuance|
+
+
+
+
 
 ## Transfer
 
