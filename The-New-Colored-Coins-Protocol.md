@@ -44,17 +44,20 @@ In particular
  * 0x10-0x1F represent **Transfer** OP_CODES
 * The last 128 bits `0x80-0xFF` are custom OP_CODES
 
-The list of Colored Coins OP_CODES currently consists of the following commands (The **I**/**T** column refers to whether this is an **Issuance** or a **Transfer** OP_CODE)  :
+The table below lists the (currently available) Colored Coins OP_CODES 
+* The **I**/**T** column refers to whether this is an **Issuance** or a **Transfer** OP_CODE)
+* The **D** column designates whether any metadata was stored at all 
+* The **M** column designates whether a multisignature address was used in addition to OP_RETURN
 
-| Hex   |Meaning|I/T|data?|Multisig?|Comment|
+| Hex   |Meaning|I/T|D|M|Comment|
 | :---: |-------|---|---------|---------|-------|
 | `0x00`            | Undefined
 | `0x01`            | All metadata in OP_RETURN| I | &#10004; | &#10005; |
 | `0x02`            | SHA256 of metadata in 1 of **2** multisig| I| &#10004; | &#10004; |
 | `0x03`            | Both SHA1 Torrent Hash + SHA256 of metadata in 1 of **3** multisig |I|&#10004; |&#10004;|
 | `0x04`            | SHA1 Torrent Hash in OP_RETURN<br/>No SHA256 of metadata|I|&#10004;|&#10004;|Low Security
-| `0x05`            | No Metadata, Not possible to add [rules](Metadata#rules)| I|&#10005;|&#10005;|Locked
-| `0x06`            | No Metadata, Possible to add [rules](Metadata#rules)| I|&#10005;|&#10005;|Unlocked
+| `0x05`            | No Metadata, cannot add [rules](Metadata#rules)| I|&#10005;|&#10005;|Locked
+| `0x06`            | No Metadata, can add [rules](Metadata#rules)| I|&#10005;|&#10005;|Unlocked
 
 
 
