@@ -49,9 +49,9 @@ The rules by which the colored coins software transfers assets between inputs an
 * Process each asset type (a.k.a color) until it is exhausted
 * All inputs in the transaction must be encoded for (even if has no assets)
 
-**TODO** 
-* What happens with unaccounted assets
-* TODO What determines the order of assets in an input? 
+
+* **TODO** What happens with unaccounted assets
+* **TODO** What determines the order of assets in an input? 
 
 
 ## Examples
