@@ -29,7 +29,7 @@ The rules of the the Transfers program are as follows:
 
 The following chain of instructions
 ```
- 0 0 0 0 3    0 0 0 1 7    0 0 1 1 50    1 0 0 2 3    0 1 0 6 2
+ 0 0 0 0 3    0 0 0 1 7    0 0 1 1 50    1 0 0 2 3    0 1 0 49 2
 ```
 means:
  
