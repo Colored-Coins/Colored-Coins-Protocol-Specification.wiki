@@ -57,5 +57,4 @@ Only 4 bites are actually used at the moment.
 | 1      | Colored Coins **Transfer** [OP_CODEs](#op-codes) |  
 | 20     | SHA1 Torrent Hash (*optional*)      | Only when metadata is included
 | 32     | SHA256 of [metadata](Metadata) (*optional*)| Allows for torrent metadata verification
-| 1-7    | [Amount](#amount) of issued units   | Encoded with the [Precision Encoding Scheme](Encoding Scheme)
 | 2-9   | [Transfer](#transfer)               | Describing assets flow from inputs to outputs in the transaction
