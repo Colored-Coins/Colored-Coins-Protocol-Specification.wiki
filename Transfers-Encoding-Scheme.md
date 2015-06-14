@@ -1,6 +1,8 @@
 The new colored coins protocol uses defines a mini scripting language that efficiently encodes the parsing of a valid colored transaction to extract the exact flow of assets from inputs to outputs.
 Each Transfers command "program" is built out of 5 pieces of data (3 booleans and two integers):
 
+## Commands
+
 |Command            |Type   |Memory |Meaning|
 |:-----------------:|-------|:---:|-------|
 |[Skip](#skip)      |Boolean|1 bit  |0 => Stay on input after processing<br/>1 => skip to next input after processing|
@@ -9,9 +11,13 @@ Each Transfers command "program" is built out of 5 pieces of data (3 booleans an
 |[Output](#output)  |Integer|5 bits (Range=0)<hr/>13 bits (Range=1)| Specific Output index between 0..31<hr/>(**Range**=1) Range of outputs between index 0 and the specified index (maximum 8191)
 |[Amount](#amount)|Integer|[1-7](Encoding Scheme) bytes (Percent=0)<hr/>1 Byte (Percent=1)| Number of units to be transferred <hr/> Percent of units to be transferred
 
+## Rules
+
 The rules of the the Transfers program are as follows:
-* Begin with the first input in the transaction
-* Process each asset type (or color) until it is exhausted
+* Begin with the first asset of the first input in the transaction
 * Range
  * **0** move the specified amount of the currently processed asset to the output in the index specified in *Output*. The maximal index is 31.
  * **1** move the specified amount of the currently processed asset to all outputs in the range of indices from 0 all the way to the index specified in *Output*. The maximal index is 8191.
+* Process each asset type (a.k.a color) until it is exhausted
+
+## Examples
