@@ -1,9 +1,11 @@
 # Issuance OP_RETURN
 
-The output of the form 
+In this section we describe how the new colored coins protocol uses the OP_RETURN Bitcoin OP_CODE to encode asset issuance and transfer.
+In general, the Bitcoin network accepts transactions with at most one OP_RETURN output of the form
 ```
  OP_RETURN <data>
 ```
+where the data is currently limited to 40 bytes (but it is quiet possible that the in the near future 80 bytes will be allowed).
 
 | Bytes required|Description                  |Comments|
 | :----: |-------------------------------------|------------------|
