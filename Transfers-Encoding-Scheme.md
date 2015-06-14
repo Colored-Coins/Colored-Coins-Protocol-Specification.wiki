@@ -33,18 +33,21 @@ Uses 13 bits, thus allowing to specify output ranges as big as 0-8191. Useful fo
 Specifies the amount of units (or percentage of units if percent = 1) to be transferred. 
 * Percent = 0: Amount is a signed integer encoded in our [precision encoding scheme](Encoding Scheme) and requiring 1-7 bytes of memory, depending on the number.
 * Percent = 1: An integer between 1 and 100, requiring 1 byte of memory.
+**TODO** are percents integral or can we specify fractional percents?
 
 #### Note on Memory Consumption
 Note that the total memory requirement for encoding the Skip+Range+Percent+Output of each transfer instruction is exactly 1 or 2 bytes (depending on whether Range is 0 or 1). Therefore, each transfer instruction requires between 2 to 9 bytes, depending on the Amount.
 
 ## Transfer Rules
 
-The rules of the the Transfers program are as follows:
+The rules by which the colored coins software transfers assets between inputs and output when parsing a valid asset transfer transaction are as follows:
 * Begin with the first asset of the first input in the transaction
 * Range
  * **0** move the specified amount of the currently processed asset to the output in the index specified in *Output*. The maximal index is 31.
  * **1** move the specified amount of the currently processed asset to all outputs in the range of indices from 0 all the way to the index specified in *Output*. The maximal index is 8191.
 * Process each asset type (a.k.a color) until it is exhausted
+**TODO** What happens with unaccounted assets
+
 
 ## Examples
 * We have 3 assets of types `A, B, C`
