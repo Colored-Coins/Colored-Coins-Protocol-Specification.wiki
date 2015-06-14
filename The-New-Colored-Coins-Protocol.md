@@ -36,7 +36,7 @@ Since we do not want to put a permanent burden on the memory of nodes in the Bit
 A signed integer ranging from `1..10,000,000,000,000,000 (10^16)` encoded with our [Precision Encoding Scheme](#Encoding Scheme).
 
 ## OP_CODEs
-1 byte is used for designation a [colored coins OP_CODE](#Colored Coins OP_CODEs).
+1 byte is used for designating a [colored coins OP_CODE](#Colored Coins OP_CODEs).
 
 ## Transfer
 
