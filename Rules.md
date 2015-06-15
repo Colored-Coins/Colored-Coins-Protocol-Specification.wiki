@@ -12,7 +12,11 @@ Each one of the above 4 rule types accepts a JSON object (or objects) with two k
 * Inheritance: Specifying how this rule is inherited upon transferring the asset
 
 # Fees
+This rules specifies a fee and and a Bitcoin address to which we must pay the fee on every transfer of the asset.
+
+**TODO** are we talking about satoshis or about asset units? is the address a Bitcoin address
+
 The Fees rule can accept an array of JSON objects each specifying the following parameters:
-## amount
-The amount of units of the relevant asset that must be payed to the address
-## address
+## params
+* **amount**: The amount of units of the relevant asset that must be payed to the address
+* **address**: The Bitcoin address to which the amount must be transfered
