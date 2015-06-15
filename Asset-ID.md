@@ -1,0 +1,1 @@
+The new colored coins protocol supports two types of assets, [locked]() and [unlocked]().
