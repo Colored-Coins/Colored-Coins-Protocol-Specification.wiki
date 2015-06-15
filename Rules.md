@@ -60,3 +60,15 @@ The Minter rule can accept a list of JSON object with a single parameter:
 * **1** : The new recipient of the asset can add minters, but only of inheritance level 0
 * **2** : The new recipient of the asset can add minters without restriction
 
+# Holders
+Restricting the set of Bitcoin addresses that the asset can be sent to.
+
+The Holders rule can accept a list of JSON object with a single parameter:
+## params
+* **address**: A Bitcoin address. The asset can only be sent to one of those addresses, so only the limited group that controls this list of addresses can hold the asset.
+
+## Inheritance
+
+* **0** : The new recipient of the asset cannot add holders
+* **1** : The new recipient of the asset can add holders, but only of inheritance level 0
+* **2** : The new recipient of the asset can add holders without restriction
