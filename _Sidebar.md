@@ -1,6 +1,7 @@
-1. [Introduction](Introduction)
+1. General
+ 1. [Introduction](Introduction)
  1. [Benefits](Benefits)
-1. [Protocol](Protocol)
+1. Colored Coins Protocol
  1. [Coloring](Coloring)
  1. [Metadata](Metadata)
  1. [OP_CODEs](OP_CODEs)
