@@ -8,8 +8,6 @@ There are important advantages to this approach:
  * **Ownership**: No third party *owns* your data
 * **Provable immutability**: A SHA-256 hash of your metadata is (*optionally*) [stored on the blockchain](Protocol#data-storage). This allows our code to verify that the data received from the torrent file is indeed your data.
 
-
-
 # Coherent issuance policy
 Colu's protocol supports two types of Assets, locked and unlocked. 
 ### Locked Assets
@@ -26,8 +24,6 @@ Issuers of unlocked assets can keep issuing more units of their asset.
 
 For example, a coffee shop brand issues each month 1000 units of a free-cup-of-coffee asset, each redeemable in it's stores for a free cup of coffee. Each month, 1000 extra units are issued from the same asset. 
 
-
-
 # Flexibility
 
 ## Metadata on every colored transaction
@@ -38,15 +34,12 @@ Another example would be adding temporary data for stocks when there some kind o
 
 # Usability
 
-## Process zero confirmation transactions
+## Support for zero confirmation transactions
 Bitcoin transaction are confirmed every 10 minutes (on average). Waiting for confirmations gives a poor user experience, especially considering current standards of responsiveness expected from web and mobile applications.
 While it is true that each confirmation of a Bitcoin transaction increases our confidence in that transaction, for many real world cases that involve small amounts of money (a cup of coffee, a movie ticket, etc..) most users and merchants accept zero confirmation transactions.
 
-Supporting zero confirmations is thus a big boon for user experience.
+The fact that the new colored coins protocol implementations lends support to [manipulating assets in zero confirmation](Asset%20ID#asset-ids-and-bitcoin-confirmations) is thus a big boon for user experience.
 
-
-
-**TODO**: explain why
 
 ## Support light wallets
 In order to allow colored coin wallets to run on mobile devices, the protocol must be able to verify colored transactions without needing a full node. Colu's protocol supports thin (a.k.a SPV) Bitcoin wallets and can thus run on mobile devices.
