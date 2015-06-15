@@ -10,4 +10,4 @@ The coloring scheme describes the encoding used to compress the metadata that is
 2. Rule engine  
 This document introduces the first specification for handling metadata for digital assets.
 Because of the 40 Bytes limit of the OP_RETURN field, any metadata that is attached to a transaction is hashed and stored in torrents to allows decentralized access to the information.
-By hashing the metadata for every transaction, Colored Coins actually expands dramatically the basic Bitcoin functionality by allowing to insert rules that exist outside the blockchain and can be publically accessed via torrents and verified against a specific transaction thus creating a rule engine with basic smart contract functionality.
+By hashing the metadata for every transaction, Colored Coins actually expands dramatically the basic Bitcoin functionality by allowing to insert rules that exist outside the blockchain and can be publicly accessed via torrents and verified against a specific transaction thus creating a rule engine with basic smart contract functionality.
