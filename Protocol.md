@@ -9,7 +9,7 @@ Soon after the advent of Bitcoin, users started to look for [ways to embed data 
 
 At the moment of writing, the Bitcoin network accepts transactions with *at most one* OP_RETURN output of the form
 ```
- OP_RETURN <data of up to 40 bytes>
+ OP_RETURN <up to 40 bytes of arbitrary data>
 ```
 where the data is currently limited to 40 bytes (but it is quiet possible that in the near future 80 bytes will be allowed).
 
