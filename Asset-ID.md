@@ -1,2 +1,33 @@
-The new colored coins protocol supports two types of assets, [locked](Benefits#locked-assets) and [unlocked](Benefits#unlocked-assets).
-The type of asset is set at issuance using the [issuance flag](Protocol#issuance-flag)
+The asset ID is an immutable identifier of an asset that is created at issuance and is derived from the issuance transaction.
+
+There are two types of Asset IDs corresponding to the two types of assets supported by  the new colored coins protocol supports: [locked](Benefits#locked-assets) and [unlocked](Benefits#unlocked-assets).
+
+## Unlocked Asset IDs
+Unlocked asset IDs look similar to Bitcoin addresses, except instead of starting with the number **1** start with the capital letter **U**.
+
+An unlocked Asset ID is derived from the **public key** of the **first input in the issuance transaction** similar to the way that a [Bitcoin address is derived from a public key](https://en.bitcoin.it/wiki/Technical_background_of_version_1_Bitcoin_addresses).
+The difference is that instead of padding the network version `0x00` which gives the prefix 1 to standard Bitcoin addresses, we pad with `0x44` which ensures the asset ID has the prefix `U`.
+
+In detail, the process is
+```
+pk = public key of first UTXO in issuance transaction
+extended_ripemd = `0x44`+RIPEMD-160(SHA-256(pk))
+checksum = first 4 bytes of SHA-256(SHA-256(extended_ripemd))
+Asset ID = Base58check(extended_ripemd+checksum)
+```
+where `+` means concatenation.
+
+## Locked Asset IDs
+Locked asset IDs look similar to Bitcoin addresses, except instead of starting with the number **1** start with the capital letter **L**.
+
+A Locked Asset ID is derived in a similar way, except we use the **transaction ID** and **index** of the **first input in the issuance transaction** instead of the public key.
+Instead of padding with `0x44` we pad with `0x30` which ensures the asset ID has the prefix `L`.
+
+In detail, the process is
+```
+pk = transaction_id+index of first UTXO in issuance transaction
+extended_ripemd = `0x44`+RIPEMD-160(SHA-256(pk))
+checksum = first 4 bytes of SHA-256(SHA-256(extended_ripemd))
+Asset ID = Base58check(extended_ripemd+checksum)
+```
+where as before `+` means concatenation.
