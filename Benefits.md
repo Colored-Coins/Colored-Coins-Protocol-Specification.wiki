@@ -55,7 +55,7 @@ The new colored coins [protocol implementation](Coloring#asset-manipulating-tras
 The new colored coins protocol implementation achieves a high level of data compression using the way [asset transfer instructions](Transfers) and [transfer and issuance amounts](Number Encoding) are encoded. This leads to lowering the price in bitcoins needed to support each asset manipulating transaction as well as reducing blockchain bloat.
 
 
-# Support for smart contracts using a Rule Engine
+# Smart Contracts
 
 **TODO**
 Mark - Give an overview on why we added it etc... and we will give a link to the "how it works" that assaf is writing.
