@@ -11,7 +11,11 @@ Each one of the above 4 rule types accepts a JSON object (or objects) with two k
 ### params
 Specifying relevant parameters to be discussed below
 ### Inheritance
-Specifying how this rule is inherited upon transferring the asset. The inheritance flag can accept the numbers `1`, `2` or `3`. Basically, the inheritance rules are less strict (giving more freedom to the new recipient of the asset) as the number increases.
+Specifying how this rule is inherited upon transferring the asset. The inheritance flag can accept the numbers `0`, `1` or `2`. The inheritance rules are less strict (giving more freedom to the new recipient of the asset) as the number increases.
+Roughly you should think of those numbers as designating:
+* `0` : Low privilege (Locked)
+* `1` : Limited privilege
+* `2` : Admin (Unlocked)
 
 # Fees
 Specifies a list of amount and addresses to which the amounts must be payed on each transfer of the asset.
