@@ -1,6 +1,6 @@
 In this section we describe how the new colored coins protocol encodes asset issuance and transfer.
 # &#10075;Coloring&#10076; Bitcoin Transactions
-The new colored coins protocol uses 2 types of Bitcoin OP_CODES to manipulate assets on top of the Bitcoin blockchain.
+The new colored coins protocol uses 2 types of Bitcoin OP_CODES to store asset manipulation instructions  on top of the Bitcoin blockchain.
 * [OP_RETURN](#op_return) outputs
 * [Multisignature](#multisignature-addresses-multisig) addresses *(optional)*
 
