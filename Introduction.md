@@ -5,7 +5,7 @@ Digital asset on top of the Bitcoin's Blockchain can be used to issue Financial 
 This Document is divided to 2 parts:
 
 ##### 1. The coloring scheme  
-The coloring scheme describes the encoding used to compress the metadata that is stored in the OP_RETURN operator. This coloring scheme is optimized to allow robust functionality by inserting the most data within constraints of the Blockchain (40 Bytes)
+The coloring scheme describes the encoding used to encode/decode the Colored Coins data that is stored in a bitcoin transaction after the OP_RETURN operator. This coloring scheme is optimized to allow robust functionality by inserting the most data within the current size constraints of the OP_RETURN operator (40 Bytes)
 
 ##### 2. Rule engine  
 This document introduces the first specification for handling metadata for digital assets.
