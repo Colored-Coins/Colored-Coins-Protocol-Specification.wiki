@@ -42,3 +42,22 @@ The Expiration rule can accept JSON object with the following parameters:
 * **2** : The new recipient of the asset can add an expiration without restriction
 
 **TODO** what does it mean to add an expiration if one exists?
+
+# Minters
+Allowing certain Bitcoin addresses to issue more units of the asset (regardless of the [asset type](Benefits#coherent-issuance-policy)).
+
+**TODO** can we mint more in an address only if we first have that asset in the address ?
+
+The Minter rule can accept a list of JSON object with a single parameter:
+## params
+* **address**: A Bitcoin address that if sent to .
+designating that anyone with the private key for the designated address can issue more units of the asset, even if it is
+ * [locked](Benefits#locked-assets)
+ * [unlocked](Benefits#unlocked-assets) but the minter doesn't have the private key for the address where it was originally issued . 
+
+## Inheritance
+
+* **0** : The new recipient of the asset cannot add minters (asset is locked as far as the rules engine is concerned)
+* **1** : The new recipient of the asset can add minters, but only of inheritance level 0
+* **2** : The new recipient of the asset can add minters without restriction
+
