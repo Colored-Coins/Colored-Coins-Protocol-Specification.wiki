@@ -26,8 +26,4 @@ The following JSON keys are recognized by the new colored coins protocol:
 All the above keys are optional.
 Moreover, even though the basic colored coins code will ignore other keys, any one can fork the colored coins [opensource code](https://github.com/colored-coins) and add supporting logic for more keys.
 
-The metadata consists of two parts: [Data](#data) and [Rules](#rules).
-
-# Rules
-This part of the metadata is one of novel features of the new colored coins protocol which opens up the possibility of creating [smart contracts](http://www.fastcolabs.com/3035723/app-economy/smart-contracts-could-be-cryptocurrencys-killer-app) with colored coins.
-
+The metadata consists of two parts: [Data](Data) and [Rules](Rules).
