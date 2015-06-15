@@ -6,3 +6,4 @@
  1. [OP_CODEs](OP_CODEs)
  1. [Number Encoding](Encoding Scheme)
  1. [Transfers](Transfers)
+ 1. [Asset IDs](Asset ID)
