@@ -1,12 +1,14 @@
 # Decentralization
 
 ## Use of Torrent files
-some colored coins implementations store asset metadata on their servers and embed a link to that data on the Bitcoin blockchain. Colu's implementation stores asset metadata in torrent files.
-There are several important advantages to this approach:
-* **Decentralization**: even if our servers go down, the data is not lost & no one 'owns' your data
-* **Provable immutability**: the torrent link is the hash of the metadata itself
+The new colored coins protocol implementation stores asset metadata in torrent files.
+There are important advantages to this approach:
+* **Decentralization**
+ * **Robustness**: Even if our servers go down, the data is not lost 
+ * **Ownership**: No third party *owns* your data
+* **Provable immutability**: A SHA-256 hash of your metadata is (*optionally*) [stored on the blockchain](Protocol#data-storage). This allows our code to verify that the data received from the torrent file is indeed your data.
 
-![Using torrent files to keep metadata allows decentralization and provable immutability]
+
 
 # Coherent issuance policy
 Colu's protocol supports two types of Assets, locked and unlocked. 
