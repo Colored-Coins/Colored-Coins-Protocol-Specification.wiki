@@ -25,8 +25,9 @@ Instead of padding with `0x44` we pad with `0x30` which ensures the asset ID has
 
 In detail, the process is
 ```
-data = TRANSACTION_ID+'-'+INDEX of first UTXO in issuance transaction
-extended_ripemd = `0x30`+RIPEMD-160(SHA-256(data))
+txid = issuance TRANSACTION_ID
+idx = index of first UTXO in the issuance transaction
+extended_ripemd = `0x30`+RIPEMD-160(SHA-256(txid+'-'+idx))
 checksum = first 4 bytes of SHA-256(SHA-256(extended_ripemd))
 Locked Asset ID = Base58check(extended_ripemd+checksum)
 ```
