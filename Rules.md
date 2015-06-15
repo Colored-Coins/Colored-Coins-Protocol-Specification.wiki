@@ -33,7 +33,9 @@ Setting an expiration time for the asset using blocks.
 ### params
 The Expiration rule can accept JSON object with two parameters:
 * **blocks**: [encoded](Number Encoding) integer specifying a block-height or a range.
-* **range**: A boolean specifying whether the block parameter is the height of a specific block or designating that the asset will expire within so many blocks after the block where the issuance transaction was included. 
+* **range**: A boolean specifying whether 
+ * range = 0 : The block parameter is the height of a specific block that when reached the asset expires, or
+ * range = 1 : The block parameter designates range `N`. The asset will expire within `N` blocks after the block of the issuance transaction. 
 
 ### Inheritance
 
