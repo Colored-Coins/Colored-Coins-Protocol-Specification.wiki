@@ -4,7 +4,7 @@
  1. [Data Storage overview](Data Storage)
  1. [Metadata](Metadata)
  1. [OP_CODEs](OP_CODEs)
- 1. [Number Encoding Scheme](Encoding Scheme)
+ 1. [Number Encoding](Encoding Scheme)
  1. [Transfers](Transfers)
 
 
