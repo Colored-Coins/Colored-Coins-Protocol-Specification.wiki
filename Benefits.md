@@ -88,7 +88,7 @@ locked (boolean): Name of the category
 
 ```
 
-##1. Valid/Confirmed adresses
+##1. [Valid/Confirmed addresses](Rules#holders)
 
 Issuing an asset with a set of rules on what addresses are allowed to hold this Asset. by default the holders rule is empty and Open.
 
@@ -99,7 +99,7 @@ Example - A private equity market issuing an asset that only accredited investor
 Sending or selling the asset to an un confirmed address will end in loosing the asset (the asset will become invalid in an un registered address). 
 The issuer of the asset would be able to add more permissions (addresses) to the list of confirmed addresses the asset will be valid in if the flag locked is false.
 
-##2. Asset Affiliation 
+##2. [Asset Affiliation](Rules#fees)
 
 Determines if there should be a fee when an Asset is transferred and what address should receive the fee,
 there could be multiple fee rules for one asset.By default the fees rule is empty and the rule is Open. 
@@ -108,7 +108,7 @@ Creating a decentralised seconderiy marketplace for specific assets like ticketi
 This rule will allow companies to use the security mechanism of the blockchain to eliminate fraud while still gaining from each transaction being made outside of the companies centralised database. 
 
 
-##3.Asset Expiration
+##3.[Asset Expiration](Rules#expiration)
 
 Determines the lifespan of an Asset, when expiration time is reached the asset returns to the last valid Output that has a valid expiration.by default the expiration rule is empty and Open.  
 Time based assets could be used for loans, limited time access assets like a key, a coupon valid for X amount of time and many other use cases where an asset have a life time. 
@@ -117,7 +117,7 @@ Example - A time sharing platform like Airbnb issuing a "key" asset that opens a
  
 
 
-##4.Minters 
+##4.[Minters](Rules#minters)
 
 Addresses that are allowed to re-Issue an Asset. by default the minters rule is empty and Locked
 Give "Admin" permission to pre defined addresses like issue more of the same assets or add meta data. 
