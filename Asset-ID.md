@@ -10,10 +10,10 @@ The difference is that instead of padding the network version `0x00` which gives
 
 In detail, the process is
 ```
-pk = public key of first UTXO in issuance transaction
+pk = PUBLIC KEY of first UTXO in issuance transaction
 extended_ripemd = `0x44`+RIPEMD-160(SHA-256(pk))
 checksum = first 4 bytes of SHA-256(SHA-256(extended_ripemd))
-Asset ID = Base58check(extended_ripemd+checksum)
+Unlocked Asset ID = Base58check(extended_ripemd+checksum)
 ```
 where `+` means concatenation.
 
@@ -25,9 +25,9 @@ Instead of padding with `0x44` we pad with `0x30` which ensures the asset ID has
 
 In detail, the process is
 ```
-pk = transaction_id+index of first UTXO in issuance transaction
-extended_ripemd = `0x44`+RIPEMD-160(SHA-256(pk))
+data = TRANSACTION_ID+'-'+INDEX of first UTXO in issuance transaction
+extended_ripemd = `0x30`+RIPEMD-160(SHA-256(data))
 checksum = first 4 bytes of SHA-256(SHA-256(extended_ripemd))
-Asset ID = Base58check(extended_ripemd+checksum)
+Locked Asset ID = Base58check(extended_ripemd+checksum)
 ```
 where as before `+` means concatenation.
