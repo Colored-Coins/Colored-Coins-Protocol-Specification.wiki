@@ -1,4 +1,5 @@
 An asset metadata is an **optional** JSON object that can be added to an asset transaction.
+All asset metadata are stored in [Torrent files](Benefits#use-of-torrent-files).
 
 The following JSON keys are recognized by the new colored coins protocol:
 
@@ -22,7 +23,7 @@ The following JSON keys are recognized by the new colored coins protocol:
 }
 ```
 All the above keys are optional.
-Moreover, even though the basic colored coins code will ignore other keys, any one can fork the colored coins opensource code and add supporting logic for more keys.
+Moreover, even though the basic colored coins code will ignore other keys, any one can fork the colored coins [opensource code](https://github.com/colored-coins) and add supporting logic for more keys.
 
 The metadata consists of two parts:
 ### Data
@@ -40,7 +41,10 @@ A free string describing the Asset's issuer
 A free string describing the Asset
 #### URLs
 An array of JSON objects, each containing a link to a torrent file that contain data about the asset.
-The link includes on top of the [torrent file](Benefits#use-of-torrent-files) URL also the hash of the data, thus allowing to prove that the stored data is in fact immutable.
+The link includes 
+* Name
+* [Torrent file](Benefits#use-of-torrent-files) URL 
+* SHA-256 hash of the metadata (verifying that the torrent data is correct).
 
 For example, a data field tied to an asset might be the legal contract describing the issuer's promise to redeem each unit for goods or services in the real world. Both issuers and holders of an asset can refer unambiguously to the original contract against which the asset was issued.
 
