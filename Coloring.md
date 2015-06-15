@@ -37,8 +37,8 @@ A transaction where only asset transfer occurs, no issuance.
 | 2      | Protocol Identifier                 | `0x4343` ASCII representation of the string CC ("Colored Coins")| OP_RETURN |
 | 1      | Version Number                      | Currently `0x01`| OP_RETURN |
 | 1      | **Issuance** [OP_CODEs](OP_CODEs)| | OP_RETURN |
-| 20     | SHA1 Torrent Hash | (*optional*), only when metadata is included| OP_RETURN<br/> or Torrent |
-| 32     | SHA256 of [metadata](Metadata) |(*optional*), only when metadata is included<br/>Allows for torrent metadata verification| Torrent|
+| 20     | SHA1 Torrent Hash | (*optional*), only when metadata is included| OP_RETURN<br/> or (1\|3) Multisig |
+| 32     | SHA256 of [metadata](Metadata) |(*optional*), only when metadata is included<br/>Allows for torrent metadata verification| (1\|2) or (1\|3) Multisig|
 | 1-7    | [Amount](#amount) of **issued units**   | Encoded with the [Precision Encoding Scheme](Encoding Scheme)|OP_RETURN|
 |2-9 (per<br/>instruction)| [Transfer](Transfers) instruction| Encoding the flow of assets from inputs to outputs |OP_RETURN|
 | 1      | [Issuance Flag](#issuance-flag)     | In fact only 4 bits are used| OP_RETURN|
@@ -50,8 +50,8 @@ A transaction where only asset transfer occurs, no issuance.
 | 2      | Protocol Identifier                 | `0x4343` ASCII representation of the string CC ("Colored Coins")| OP_RETURN |
 | 1      | Version Number                      | Currently `0x01`| OP_RETURN |
 | 1      | **Transfer** [OP_CODEs](OP_CODEs)| | OP_RETURN |
-| 20     | SHA1 Torrent Hash | (*optional*), only when metadata is included| OP_RETURN<br/> or Torrent |
-| 32     | SHA256 of [metadata](Metadata) |(*optional*), only when metadata is included<br/>Allows for torrent metadata verification| Torrent|
+| 20     | SHA1 Torrent Hash | (*optional*), only when metadata is included| OP_RETURN<br/> or (1\|3) Multisig  |
+| 32     | SHA256 of [metadata](Metadata) |(*optional*), only when metadata is included<br/>Allows for torrent metadata verification| (1\|2) or (1\|3) Multisig|
 | 2-9 (per<br/>instruction)| [Transfer](Transfers) instruction| Encoding the flow of assets from inputs to outputs |OP_RETURN|
 
 #### Amount
