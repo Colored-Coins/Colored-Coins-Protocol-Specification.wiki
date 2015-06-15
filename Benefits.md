@@ -46,11 +46,12 @@ In order to allow colored coin wallets to run on mobile devices, the protocol mu
 
 TODO: write more
 
+# Efficiency
+
 ## Processing many assets in one transaction
 The new colored coins [protocol implementation](Coloring#asset-manipulating-trasnactions) uses a novel encoding for [asset transfer](Transfers). This encoding allows us to process many assets together in a single transaction (in some cases we can accommodate as many as 8 colors).
 
-
-## Low Prices and miminal blockchain bloat
+## Low Prices & minimal bloat
 The new colored coins protocol implementation achieves a high level of data compression using the way [asset transfer instructions](Transfers) and [transfer and issuance amounts](Number Encoding) are encoded. This leads to lowering the price in bitcoins needed to support each asset manipulating transaction as well as reducing blockchain bloat.
 
 
