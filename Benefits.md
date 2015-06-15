@@ -1,3 +1,5 @@
+In this document we list some of the benefits of the new implementation of the colored coins protocol.
+
 # Decentralization
 
 ## Use of Torrent files
