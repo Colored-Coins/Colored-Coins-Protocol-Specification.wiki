@@ -37,7 +37,7 @@ where as before `+` means concatenation.
 
 ### Asset IDs and Bitcoin Confirmations
 Note that both asset ID types make no reference to a Bitcoin block and hence are meaningful even at zero confirmations.
-Thanks to that we can perform [issuance and transfer](Protocol#issuance-transaction-encoding) of an asset in the same transaction.
+Thanks to that we can perform [issuance and transfer](Coloring#issuance-transaction-encoding) of an asset in the same transaction.
 
 ### Unlocked
 Since an unlocked asset ID points to a Bitcoin Address (via the underlying public key), all assets that originate from that Bitcoin address are considered the same. We can thus perform more than one issuance transactions (provided we own the corresponding private key) and issue more units of that asset, which is why it is unlocked.
