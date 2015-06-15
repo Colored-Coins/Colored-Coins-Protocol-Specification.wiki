@@ -21,7 +21,15 @@ In general Bitcoin allows **m out of N** multisignature addresses with `m<N` suc
 Multisignature addresses are not meant to be used for encoding data on the blockchain and have several [disadvantages](Data Storage#1-of-n-multisig-address) in that regard. 
 Since we do not want to put a permanent burden on the memory of nodes in the Bitcoin network we use multisig addresses of the form **1** out of N. This way we can quickly spend that single UTXO (so that miners can remove it from the list of UTXOs) and use the remaining `N-1` public key slots (32 bytes each) to encode data. 
 
-# Issuance Transaction Encoding
+# Asset Manipulating Trasnactions
+The new colored coins protocol implementation uses two types of asset manipulation transactions:
+### Issuance (and transfer) transactions
+In an issuance transaction a new asset is created and many of the asset's attributes are being determined.
+Optionally, we can also transfer assets during an issuance transaction (even assets created in that very transaction).
+### Transfer only transactions
+A transaction where only asset transfer occurs, no issuance.
+
+## Issuance Transaction Encoding
 
 | Bytes|Description              |Comments|Stored in|
 | :----: |-------------------------------------|--------|-------|
@@ -34,7 +42,7 @@ Since we do not want to put a permanent burden on the memory of nodes in the Bit
 |2-9 (per<br/>instruction)| [Transfer](Transfers) instruction| Encoding the flow of assets from inputs to outputs |OP_RETURN|
 | 1      | [Issuance Flag](#issuance-flag)     | In fact only 4 bits are used| OP_RETURN|
 
-# Transfer Transaction Encoding
+## Transfer Transaction Encoding
 
 | Bytes |Description                   |Comments|Stored in|
 | :----: |-------------------------------------|--------|:-------:|
@@ -45,13 +53,13 @@ Since we do not want to put a permanent burden on the memory of nodes in the Bit
 | 32     | SHA256 of [metadata](Metadata) |(*optional*), only when metadata is included<br/>Allows for torrent metadata verification| Torrent|
 | 2-9 (per<br/>instruction)| [Transfer](Transfers) instruction| Encoding the flow of assets from inputs to outputs |OP_RETURN|
 
-## Amount
+#### Amount
 
 The number of issued units. A signed integer ranging from `1..10,000,000,000,000,000 (10^16)` encoded with our [Precision Encoding Scheme](#Encoding Scheme).
 
 `Relevant only in the case of an issuance transaction`
 
-## Issuance Flag
+#### Issuance Flag
 
 This flag specifies some extra information about a newly issued asset (Only 4 bits are actually used at the moment)
 * The first 3 bits describe the divisibility of the asset
@@ -59,5 +67,5 @@ This flag specifies some extra information about a newly issued asset (Only 4 bi
 
 `Relevant only in the case of an issuance transaction`
 
-## OP_CODE
-The [Issuance](#issuance_op_return) or [Transfer](#transfer_op_return) [OP_CODE](OP_CODEs)
+#### OP_CODE
+The [Issuance](#issuance_op_return) or [Transfer](#transfer_op_return) [OP_CODE](OP_CODEs)s to be executed during the processing of the transaction.
