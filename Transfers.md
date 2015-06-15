@@ -9,7 +9,7 @@ Each Transfers instruction is built out of 5 pieces of data (3 booleans and two 
 |[Range](#range)    |Boolean|1 bit   |0 => **Output** size is 5 bits and understood literally<br/>1 => **Output** size is 13 bits and understood as specifying a range|
 |[Percent](#percent)|Boolean|1 bit   |0 => **Amount** is understood literally<br/>1 => **Amount** is understood as percent (1 byte)
 |[Output](#output)  |Integer|5 bits (Range=0)<hr/>13 bits (Range=1)| Specific Output index between 0..31<hr/>(**Range**=1) Range of outputs between index 0 and the specified index (maximum 8191)
-|[Amount](#amount)|Integer|[1-7](Encoding Scheme) bytes (Percent=0)<hr/>1 Byte (Percent=1)| Number of units to be transferred <hr/> Percent of units to be transferred
+|[Amount](#amount)|Integer|[1-7](Number Encoding) bytes (Percent=0)<hr/>1 Byte (Percent=1)| Number of units to be transferred <hr/> Percent of units to be transferred
 
 
 ### Skip
@@ -31,7 +31,7 @@ Uses 13 bits, thus allowing to specify output ranges as big as 0-8191. Useful fo
 
 ### Amount
 Specifies the amount of units (or percentage of units if percent = 1) to be transferred. 
-* Percent = 0: Amount is a signed integer encoded in our [precision encoding scheme](Encoding Scheme) and requiring 1-7 bytes of memory, depending on the number.
+* Percent = 0: Amount is a signed integer encoded in our [precision encoding scheme](Number Encoding) and requiring 1-7 bytes of memory, depending on the number.
 * Percent = 1: An integer between 1 and 100, requiring 1 byte of memory.
 
 **TODO** are percents integral or can we specify fractional percents?

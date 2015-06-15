@@ -51,7 +51,7 @@ The new colored coins [protocol implementation](Protocol#asset-manipulating-tras
 
 
 ## Low Prices and miminal blockchain bloat
-The new colored coins protocol implementation achieves a high level of data compression using the way [asset transfer instructions](Transfers) and [transfer and issuance amounts](Encoding%20Scheme) are encoded. This leads to lowering the price in bitcoins needed to support each asset manipulating transaction as well as reducing blockchain bloat.
+The new colored coins protocol implementation achieves a high level of data compression using the way [asset transfer instructions](Transfers) and [transfer and issuance amounts](Number Encoding) are encoded. This leads to lowering the price in bitcoins needed to support each asset manipulating transaction as well as reducing blockchain bloat.
 
 
 # Support for smart contracts using a Rule Engine

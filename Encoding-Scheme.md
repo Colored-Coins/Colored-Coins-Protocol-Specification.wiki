@@ -1,4 +1,4 @@
-# Colored Coins Encoding Scheme
+# Number Encoding Scheme
 
 ## Introduction
 The new colored coins implementation uses a precision encoding scheme for encoding the integral amount of an asset's units during issuance and transfer.
