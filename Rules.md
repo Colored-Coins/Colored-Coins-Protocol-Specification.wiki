@@ -27,6 +27,6 @@ The Fees rule can accept an array of JSON objects each specifying the following 
 
 ## Inheritance
 
-* **0**: The new recipient of the asset cannot add fees
-* **1**: The new recipient of the asset can add more fees, but only of inheritance level 0
-* **2**: The new recipient of the asset can add more fees without restriction
+* **0** : The new recipient of the asset cannot add fees
+* **1** : The new recipient of the asset can add more fees, but only of inheritance level 0
+* **2** : The new recipient of the asset can add more fees without restriction
