@@ -4,6 +4,8 @@
 1. Colored Coins Protocol
  1. [Coloring](Coloring)
  1. [Metadata](Metadata)
+  1. [Data](Data)
+  1. [Rules](Rules)
  1. [OP_CODEs](OP_CODEs)
  1. [Number Encoding](Number Encoding)
  1. [Transfers](Transfers)
