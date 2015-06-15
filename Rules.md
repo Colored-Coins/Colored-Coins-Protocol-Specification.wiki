@@ -8,8 +8,10 @@ The current implementation of the colored coins protocol supports 4 kinds of rul
 * [Holders](#holders): Only certain Bitcoin addresses can receive this asset
 
 Each one of the above 4 rule types accepts a JSON object (or objects) with two keys
-* **params**: Specifying relevant parameters to be discussed below
-* **Inheritance**: Specifying how this rule is inherited upon transferring the asset. The inheritance flag can accept the numbers `1`, `2` or `3`. Basically, the inheritance rules are less strict (giving more freedom to the new recipient of the asset) as the number increases.
+### params
+Specifying relevant parameters to be discussed below
+### Inheritance
+Specifying how this rule is inherited upon transferring the asset. The inheritance flag can accept the numbers `1`, `2` or `3`. Basically, the inheritance rules are less strict (giving more freedom to the new recipient of the asset) as the number increases.
 
 # Fees
 Specifies a list of amount and addresses to which the amounts must be payed on each transfer of the asset.
