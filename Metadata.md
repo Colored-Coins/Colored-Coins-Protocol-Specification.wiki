@@ -1,4 +1,6 @@
-An asset metadata is an optional JSON object that can be added to an asset transaction:
+An asset metadata is an **optional** JSON object that can be added to an asset transaction.
+
+The following JSON keys are recognized by the new colored coins protocol:
 
 ```
 {
@@ -19,12 +21,14 @@ An asset metadata is an optional JSON object that can be added to an asset trans
         }
 }
 ```
+All the above keys are optional.
+Moreover, even though the basic colored coins code will ignore other keys, any one can fork the colored coins opensource code and add supporting logic for more keys.
 
 The metadata consists of two parts:
 ### Data
 This is static data including:
 #### The Asset ID
-**TODO** Add technical spec of Asset ID
+The []
 #### Asset Name
 A free string 
 #### Asset Genesis
