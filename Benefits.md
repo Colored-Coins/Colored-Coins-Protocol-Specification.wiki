@@ -9,11 +9,11 @@ There are important advantages to this approach:
 * **Provable immutability**: A SHA-256 hash of your metadata is (*optionally*) [stored on the blockchain](Protocol#data-storage). This allows our code to verify that the data received from the torrent file is indeed your data.
 
 # Coherent issuance policy
-Colu's protocol supports two types of Assets, locked and unlocked. 
+The new colored coins protocol implementation supports two types of Assets, locked and unlocked. 
 ### Locked Assets
 Locked assets are an asset with a fixed amount set at the moment of issuance.
 
-Some colored coins implementations tie an asset to an issuance address. This design choice enables anyone who holds the private key to the issuance address to issue more units of the asset. In Colu's protocol even the asset issuer cannot issue more units of his own locked asset because locked asset IDs are attached to a specific UTXO, not to an address. Thus, even if the issuers still hold the private key of the issuing address they cannot issue more assets.
+Some colored coins implementations tie an asset to an issuance address. This design choice enables anyone who holds the private key to the issuance address to issue more units of the asset. In The new colored coins protocol implementation even the asset issuer cannot issue more units of his own locked asset because locked asset IDs are attached to a specific UTXO, not to an address. Thus, even if the issuers still hold the private key of the issuing address they cannot issue more assets.
 
 An example of of a locked asset is an asset that represents ownership of a company. For example, a Venture Capital firm is interested in investing 2.5 million dollars in a startup, provided that it receives 25% control, even in face of future dilution of shares. The company can issue a locked *startup-x-to-the-moon* asset with an amount of, say, 1 million units and send 25% of the issued units to the VC firm upon receiving their investment. The VC can be completely confident that no dilution of it's shares is possible.
 
@@ -42,7 +42,7 @@ The fact that the new colored coins protocol implementations lends support to [m
 
 
 ## Support light wallets
-In order to allow colored coin wallets to run on mobile devices, the protocol must be able to verify colored transactions without needing a full node. Colu's protocol supports thin (a.k.a SPV) Bitcoin wallets and can thus run on mobile devices.
+In order to allow colored coin wallets to run on mobile devices, the protocol must be able to verify colored transactions without needing a full node. The new colored coins protocol implementation supports thin (a.k.a SPV) Bitcoin wallets and can thus run on mobile devices.
 
 
 
@@ -50,13 +50,13 @@ In order to allow colored coin wallets to run on mobile devices, the protocol mu
 TODO: write more
 
 ## Number of assets in a transaction
-Colu's protocol supports more than 3 assets in a transaction
+The new colored coins protocol implementation supports more than 3 assets in a transaction
 This makes transactions cheaper
 
 Why?
 
 ## Price
-Colu's protocol is cheaper for big transactions
+The new colored coins protocol implementation is cheaper for big transactions
 
 Why exactly..
 
@@ -65,7 +65,7 @@ Why exactly..
 **TODO**
 Mark - Give an overview on why we added it etc... and we will give a link to the "how it works" that assaf is writing.
 
-Colu's protocol includes a **Rule Engine** that operates on rules that can be added in the metadata of an asset.
+The new colored coins protocol implementation includes a **Rule Engine** that operates on rules that can be added in the metadata of an asset.
 Rules may be Open or Locked, when Open any Issuer or Transfer-er may add to the rule-set, when Locked the Rule becomes Immutable.
 
 Asset_Genesis is required when reissuing an asset that is done by a minter no matter if the asset is locked or not, and must point to the transaction and block of the first issuance.
