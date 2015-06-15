@@ -17,11 +17,11 @@ Specifies a list of amount and addresses to which the amounts must be payed on e
 **TODO** are we talking about satoshis or about asset units? is the address a Bitcoin address
 
 The Fees rule can accept an array of JSON objects each specifying the following parameters:
-## params
+### params
 * **amount**: The amount of units of the relevant asset that must be payed to the address
 * **address**: The Bitcoin address to which the amount must be transfered
 
-## Inheritance
+### Inheritance
 
 * **0** : The new recipient of the asset cannot add fees
 * **1** : The new recipient of the asset can add more fees, but only of inheritance level 0
@@ -31,11 +31,11 @@ The Fees rule can accept an array of JSON objects each specifying the following 
 Setting an expiration time for the asset using blocks.
 
 The Expiration rule can accept JSON object with the following parameters:
-## params
+### params
 * **blocks**: [encoded](Number Encoding) integer specifying a block-height or a range.
 * **range**: A boolean specifying whether the block parameter is the height of a specific block or designating that the asset will expire within so many blocks after the block where the issuance transaction was included. 
 
-## Inheritance
+### Inheritance
 
 * **0** : The new recipient of the asset cannot add an expiration
 * **1** : The new recipient of the asset can add an expiration, but only of inheritance level 0
@@ -49,12 +49,12 @@ Allowing issuance of more units of the asset from certain Bitcoin addresses, reg
 **TODO** can we mint more in an address only if we first have that asset in the address ?
 
 The Minter rule can accept a list of JSON object with a single parameter:
-## params
+### params
 * **address**: A Bitcoin address. Anyone with the private key to this address can issue more units of the asset, even if it is
  * [locked](Benefits#locked-assets)
  * [unlocked](Benefits#unlocked-assets) but the minter doesn't have the private key for the address where it was originally issued . 
 
-## Inheritance
+### Inheritance
 
 * **0** : The new recipient of the asset cannot add minters (asset is locked as far as the rules engine is concerned)
 * **1** : The new recipient of the asset can add minters, but only of inheritance level 0
@@ -64,10 +64,10 @@ The Minter rule can accept a list of JSON object with a single parameter:
 Restricting the set of Bitcoin addresses that the asset can be sent to.
 
 The Holders rule can accept a list of JSON object with a single parameter:
-## params
+### params
 * **address**: A Bitcoin address. The asset can only be sent to one of those addresses, so only the limited group that controls this list of addresses can hold the asset.
 
-## Inheritance
+### Inheritance
 
 * **0** : The new recipient of the asset cannot add holders
 * **1** : The new recipient of the asset can add holders, but only of inheritance level 0
