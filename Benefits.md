@@ -9,26 +9,23 @@ There are important advantages to this approach:
 * **Provable immutability**: A SHA-256 hash of your metadata is (*optionally*) [stored on the blockchain](Protocol#data-storage). This allows our code to verify that the data received from the torrent file is indeed your data.
 
 # Coherent issuance policy
-The new colored coins protocol implementation supports two types of Assets, locked and unlocked. 
-### Locked Assets
-Locked assets are an asset with a fixed amount set at the moment of issuance.
-
-Some colored coins implementations tie an asset to an issuance address. This design choice enables anyone who holds the private key to the issuance address to issue more units of the asset. In The new colored coins protocol implementation even the asset issuer cannot issue more units of his own locked asset because locked asset IDs are attached to a specific UTXO, not to an address. Thus, even if the issuers still hold the private key of the issuing address they cannot issue more assets.
-
-An example of of a locked asset is an asset that represents ownership of a company. For example, a Venture Capital firm is interested in investing 2.5 million dollars in a startup, provided that it receives 25% control, even in face of future dilution of shares. The company can issue a locked *startup-x-to-the-moon* asset with an amount of, say, 1 million units and send 25% of the issued units to the VC firm upon receiving their investment. The VC can be completely confident that no dilution of it's shares is possible.
-
-
-
+The new colored coins protocol implementation enforces a coherent issuance policy by supporting two types of Assets, locked and unlocked.
 ### Unlocked Assets
-Issuers of unlocked assets can keep issuing more units of their asset.
+Issuers of unlocked assets can [keep issuing](Asset%20ID#unlocked) more units of their asset.
 
 For example, a coffee shop brand issues each month 1000 units of a free-cup-of-coffee asset, each redeemable in it's stores for a free cup of coffee. Each month, 1000 extra units are issued from the same asset. 
+
+### Locked Assets
+
+Locked assets are an asset with a fixed amount set at the moment of issuance. Even the asset issuer [cannot issue more units](Asset%20ID#locked) of his own locked asset.
+
+For example, owning a fixed percentage of a company can be represented with locked assets. For example, a Venture Capital firm is interested in investing 2.5 million dollars in a startup, provided that it receives 25% control, even in face of future dilution of shares. The company can issue a locked *startup-x-to-the-moon* asset with an amount of, say, 1 million units and send 25% of the issued units to the VC firm upon receiving their investment. The VC can be completely confident that no dilution of it's shares is possible.
 
 # Flexibility
 
 ## Metadata on every colored transaction
-Some colored coins protocols allow for adding metadata to an asset only at issuance. Using our protocol metadata can be attached to any colored transaction. 
-This property of our protocol is extremely useful when not all the relevant data is present at the moment of issuance.
+The new colored coins protocol implementation allows for adding asset metadata on every transaction, not only during issuance,  which is very useful when not all the relevant data is present at the moment of issuance.
+
 For example, a movie theater has 500 seats. The theater can issue 500 units of a *mission-impossible-10-premiere* asset representing a ticket to the premiere of the new blockbuster in town. During the buy process of a ticket on the theater's website a client selects a seating position. Each single unit of the *mission-impossible-10-premiere* asset sent to a client's colored coin wallet already contains the metadata of the selected seat.
 Another example would be adding temporary data for stocks when there some kind of an event, like restrictions, stock splits etc. 
 
@@ -36,29 +33,26 @@ Another example would be adding temporary data for stocks when there some kind o
 
 ## Support for zero confirmation transactions
 Bitcoin transaction are confirmed every 10 minutes (on average). Waiting for confirmations gives a poor user experience, especially considering current standards of responsiveness expected from web and mobile applications.
-While it is true that each confirmation of a Bitcoin transaction increases our confidence in that transaction, for many real world cases that involve small amounts of money (a cup of coffee, a movie ticket, etc..) most users and merchants accept zero confirmation transactions.
 
-The fact that the new colored coins protocol implementations lends support to [manipulating assets in zero confirmation](Asset%20ID#asset-ids-and-bitcoin-confirmations) is thus a big boon for user experience.
+The architecture of the new colored coins protocol implementation allows us to support asset issuance and transfer in **zero confirmations** (and in fact even within the [same transaction](Protocol#issuance-transaction-encoding)).
 
+While it is true that each confirmation of a Bitcoin transaction increases our confidence in it, for many real world cases involving small amounts of money (a cup of coffee, a movie ticket, etc..) most users and merchants accept zero confirmation transactions.
 
-## Support light wallets
-In order to allow colored coin wallets to run on mobile devices, the protocol must be able to verify colored transactions without needing a full node. The new colored coins protocol implementation supports thin (a.k.a SPV) Bitcoin wallets and can thus run on mobile devices.
-
+The fact that the new colored coins protocol implementations lends support to [manipulating assets in zero confirmation](Asset%20ID#asset-ids-and-bitcoin-confirmations) is a big boon for user experience.
 
 
+## Support for light wallets
+In order to allow colored coin wallets to run on mobile devices, the protocol must be able to verify colored transactions without the need to run a full Bitcoin node. The new colored coins protocol implementation supports thin (a.k.a SPV) Bitcoin wallets and can run on mobile devices.
 
 TODO: write more
 
-## Number of assets in a transaction
-The new colored coins protocol implementation supports more than 3 assets in a transaction
-This makes transactions cheaper
+## Processing many assets in one transaction
+The new colored coins [protocol implementation](Protocol#asset-manipulating-trasnactions) uses a novel encoding for [asset transfer](Transfers). This encoding allows us to process many assets together in a single transaction (in some cases we can accommodate as many as 8 colors).
 
-Why?
 
-## Price
-The new colored coins protocol implementation is cheaper for big transactions
+## Low Prices and miminal blockchain bloat
+The new colored coins protocol implementation achieves a high level of data compression using the way [asset transfer instructions](Transfers) and [transfer and issuance amounts](Encoding%20Scheme) are encoded. This leads to lowering the price in bitcoins needed to support each asset manipulating transaction as well as reducing blockchain bloat.
 
-Why exactly..
 
 # Support for smart contracts using a Rule Engine
 
@@ -128,4 +122,3 @@ Give "Admin" permission to pre defined addresses like issue more of the same ass
 Example - Headquarters of a bank issuing a USD coin backed by the bank and want to give permission to other branches of the same bank or other bank to issue more of the same USD coins.   
 
    
-
