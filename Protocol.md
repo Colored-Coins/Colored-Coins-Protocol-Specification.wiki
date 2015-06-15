@@ -5,18 +5,18 @@ The new colored coins protocol uses 2 types of Bitcoin OP_CODES to manipulate as
 * [Multisignature](#multisignature-addresses-multisig) addresses *(optional)*
 
 ### OP_RETURN
-Soon after the advent of Bitcoin, users started to look for [ways to embed data on the Bitcoin Blockchain](Data Storage), some of which were less than ideal from the Bitcoin network's perspective. To accommodate that need, the Bitcoin code added support for a new OP_CODE called [OP_RETURN](http://bitzuma.com/posts/op-return-and-the-future-of-bitcoin/), especially designed for storing small amounts of arbitrary data on the Bitcoin blockchain.
+Soon after the advent of Bitcoin, users started to look for [ways to embed data on the Bitcoin Blockchain](Data Storage), some of which were less than ideal from the Bitcoin network's perspective. To accommodate that need, support for a new OP_CODE was added. This OP_CODE called [OP_RETURN](http://bitzuma.com/posts/op-return-and-the-future-of-bitcoin/) was especially designed for storing **small** amounts of arbitrary data on the Bitcoin blockchain.
 
-The Bitcoin network accepts transactions with *at most one* OP_RETURN output of the form
+At the moment of writing, the Bitcoin network accepts transactions with *at most one* OP_RETURN output of the form
 ```
- OP_RETURN <data>
+ OP_RETURN <data of up to 40 bytes>
 ```
 where the data is currently limited to 40 bytes (but it is quiet possible that in the near future 80 bytes will be allowed).
 
-There are cases where we need **more than 40 bytes of data**. In those cases we use an extra multisig output to encode the remaining data.
+In cases where we need **more than 40 bytes of data** for encoding an asset manipulation transaction we encode the remaining data in an extra multisig output.
 
 ### Multisignature Addresses (multisig)
-In general Bitcoin allows **m out of N** multisignature addresses with `m<N` such that `m` signatures are needed in order to redeem the script.
+In general Bitcoin allows [**m out of N** multisignature addresses](http://bitcoin.stackexchange.com/questions/3718/what-are-multi-signature-transactions) with `m<N` such that `m` signatures are needed in order to redeem the script.
 
 Multisignature addresses are not meant to be used for encoding data on the blockchain and have several [disadvantages](Data Storage#1-of-n-multisig-address) in that regard. 
 Since we do not want to put a permanent burden on the memory of nodes in the Bitcoin network we use multisig addresses of the form **1** out of N. This way we can quickly spend that single UTXO (so that miners can remove it from the list of UTXOs) and use the remaining `N-1` public key slots (32 bytes each) to encode data. 
