@@ -5,7 +5,9 @@ The new colored coins protocol uses 2 types of Bitcoin OP_CODES to manipulate as
 * [Multisignature](#multisignature-addresses-multisig) addresses *(optional)*
 
 ### OP_RETURN
-In general, the Bitcoin network accepts transactions with *at most one* OP_RETURN output of the form
+Soon after the advent of Bitcoin, users started to look for [ways to embed data on the Bitcoin Blockchain](Data Storage), some of which were less than ideal from the Bitcoin network's perspective. To accommodate that need, the Bitcoin code added support for a new OP_CODE called [OP_RETURN](http://bitzuma.com/posts/op-return-and-the-future-of-bitcoin/), especially designed for storing small amounts of arbitrary data on the Bitcoin blockchain.
+
+The Bitcoin network accepts transactions with *at most one* OP_RETURN output of the form
 ```
  OP_RETURN <data>
 ```
