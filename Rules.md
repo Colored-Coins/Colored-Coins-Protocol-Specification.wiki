@@ -57,9 +57,11 @@ The Expiration rule can accept JSON object with two parameters:
 
 ### Inheritance
 
-* **0** : The new recipient of the asset cannot add an expiration
-* **1** : The new recipient of the asset can add an expiration, but only of inheritance level 0
-* **2** : The new recipient of the asset can add an expiration without restriction
+* **0** : The new recipient of the asset cannot change the expiration
+* **1** : The new recipient of the asset can change the expiration, but only of inheritance level 0
+* **2** : The new recipient of the asset can change the expiration without restriction
+
+Note that changing the expiration can only be done subject to the original expiration. For example, if an asset with expiration time of 10 blocks and inheritance flag 2 is transferred, a new expiration time of 15 cannot make the asset live longer than dictated by the original setting of 10 blocks. Thus, changing an expiration can be only used meaningfully to shorten the expiration time.
 
 ### Use case
 Time based assets could be used for loans, limited time access assets like a key, a coupon valid for X amount of time and many other use cases where an asset has a life time. 
