@@ -8,8 +8,9 @@
     1. [Rules](Rules)
  1. [OP_CODEs](OP_CODEs)
  1. [Number Encoding](Number Encoding)
- 1. [Transfers](Transfers)
+ 1. [Transfer Encoding](Transfer Encoding)
  1. [Asset IDs](Asset ID)
+ 1. [Colored Addresses](Colored Addresses)
 1. Misc
  1. [Overview](Overview)
  1. [Data Storage Methods](Data Storage Methods)
