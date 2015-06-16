@@ -9,7 +9,7 @@ In particular
 * The last 128 bits `0x80-0xFF` are custom OP_CODES
 
 The table below lists the (currently available) Colored Coins OP_CODES 
-* The **I**/**T** column refers to whether this is an **Issuance** or a **Transfer** OP_CODE)
+* The **I**/**T** column refers to whether this is an [Issuance](Coloring%20Scheme#issuance-transaction-encoding) or a [Transfer](Coloring%20Scheme#transfer-transaction-encoding) OP_CODE)
 * The **M** column designates whether any [Metadata](Metadata) was stored at all 
 * The **1(2)** column designates whether a (1\|**2**) multisignature address was used in addition to OP_RETURN
 * The **1(3)** column designates whether a (1\|**3**) multisignature address was used in addition to OP_RETURN
