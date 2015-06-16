@@ -68,12 +68,16 @@ Thin Bitcoin wallets, a.k.a [SPV clinets](https://en.bitcoin.it/wiki/Scalability
 Full data (and Merkle branch linking to blocks) are only requested for transactions relevant to the addresses in the wallet, thus using the Merkle tree structure to prove inclusion in a block without needing the full contents of the block.
 In particular, the thin client does not *verify* transaction validity but instead *deduces* that validity from the inclusion in valid blocks of the longest chain.
 
-This general type of SPV clients **cannot**, in principle, support the colored coins protocol. The reason is that Bitcoin miners are *color blind* and thus treat color transaction as a standard Bitcoin transaction and ignore the entire asset meta structure that can only be parsed and understood by nodes running the colored coins software. In particular, miners **do not verify the colored aspects of transactions**. Therefore, any colored coins client **must verify colored transactions on its own**, and for that the client must keep the full data about all the relevant history of transactions.
+This general type of SPV clients **cannot**, in principle, support the colored coins protocol. The reason is that Bitcoin miners are *color blind* and thus treat color transaction as a standard Bitcoin transaction and ignore the entire asset meta structure that can only be parsed and understood by nodes running the colored coins software.
 
-Thus the question of SPV support for colored coins is more subtle and the difference between different colored coins SPV clients boils down to the how much extra data must be kept by the client, as well as how it is handeled by the software in order to process and verify colored transactions. 
+In particular, miners **do not verify the colored aspects of transactions**. Therefore, any colored coins client **must verify colored transactions on its own**, and to that effect must keep extra relevant data about the history of transactions.
 
+The question of SPV support for colored coins is more subtle and the difference between different colored coins SPV clients boils down to the how much extra data must be kept, and how it is handled by the client, in order to process and verify colored transactions. 
 
-TODO: write more
+There are a few possibilities:
+* The worst case scenario is keeping the full history of all the transaction supported by the colored coin protocol
+* Next is the option of keeping all data about the blocks that are relevant to all the assets that you happen to own in your wallet
+* The least expensive option, and the one used by the new colored coin implementation is that of keeping only all data about blocks relevant to colored transactions that your wallet takes part in. The thin client will then backtrack through blocks all the way to asset issuance and keep only that data.
 
 # Efficiency
 
