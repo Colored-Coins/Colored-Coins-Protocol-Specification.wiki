@@ -64,9 +64,6 @@ The new colored coins protocol implementation achieves a high level of data comp
 
 # Smart Contracts
 
-**TODO**
-Mark - Give an overview on why we added it etc... and we will give a link to the "how it works" that assaf is writing.
-
 The new colored coins protocol implementation includes a **[Rule Engine](Rules)** that operates on rules that can be added in the metadata of an asset.
 Rules may be [Open or Locked](Rules#inheritance), when Open any Issuer or Transfer-er may add to the rule-set, when Locked the Rule becomes Immutable.
 
