@@ -84,7 +84,7 @@ The Holders rule can accept a list of JSON object with a single parameter:
 * **2** : The new recipient of the asset can add holders without restriction
 
 ### Use case
-One of the biggest debates for using a permissionless blockchain (like Bitcoin's) as a backbone for financial institution is the ability to control the assets in a manner that will comply with regulations like AML and KYC. 
+One of the biggest debates for using a permissionless blockchain (like Bitcoin's) as a backbone for financial institutions is the ability to control the assets in a manner that will comply with regulations like [AML](http://www.investopedia.com/terms/a/aml.asp) and [KYC](http://www.investopedia.com/terms/k/knowyourclient.asp). 
 Using this rule one would be able to issue an asset that is valid only when stored in predefined confirmed addresses, thus effectively creating a permission layer inside a permissionless blockchain. 
 
 #### Example 
