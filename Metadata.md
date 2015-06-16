@@ -7,13 +7,17 @@ When metadata is included it is not stored directly on the blockchain but rather
 In order to account for the (somewhat theoretical) contingency that somehow the torrent data has changed, we added the possibility of recording on the blockchain also a SHA-256 hash of the metadata itself which can be checked against the data loaded from the torrent file thus verifying the metadata integrity.
 
 The torrent 20 byte SHA1 info_hash referencing the metadata in a colored transaction is currently recorded on the blockchain using a single [OP_RETURN](Coloring Scheme#op_return) output (if 40 bytes are enough) or potentially with one additional [(1|**3**) multisignature address](Coloring Scheme#multisignature-addresses-multisig) when also the SHA-256 metadata hash is included. 
-In case the Bitcoin network starts accepting **80** of data after the OP_RETURN command, we may also include both the SHA1 torrent info_hash and the SHA-256 metadata hash using a single OP_RETURN.
 
-
-
+In the future when the Bitcoin network starts accepting **80** bytes OP_RETURN, we may also include both the SHA1 torrent info_hash and the SHA-256 metadata hash with a single OP_RETURN.
 
 # Metadata Structure
-The following JSON keys are recognized by the new colored coins protocol:
+Metadata support is one of the new novelties introduced by the new colored coins protocol.
+There are two basic parts: [Data](Data) and [Rules](Rules), each discussed in detail in the linked sections.
+Generally, the data section consists of various static data fields while the rules section encodes an extra layer of logic supported by our [rule engine](Rules).
+
+## Syntax
+
+Currently only the following keys are recognized by the colored coins software:
 
 ```
 {
@@ -37,5 +41,3 @@ The following JSON keys are recognized by the new colored coins protocol:
 All the above keys are optional (except for `Asset_Genesis` in case of [re-issuance by minters](Rules#Minters)).
 
 Moreover, even though the basic colored coins code will ignore other keys, any one can fork the colored coins [opensource code](https://github.com/colored-coins) and add supporting logic for more keys.
-
-The metadata consists of two parts: [Data](Data) and [Rules](Rules).
