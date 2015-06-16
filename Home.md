@@ -10,7 +10,7 @@
      1. [Transfer Encoding](Transfer Encoding)
      1. [Asset IDs](Asset IDs)
      1. [Colored Addresses](Colored Addresses)
- 1. [Asset Metadata](Asset Metadata)
+ 1. [Asset Metadata](Metadata)
     1. [Data](Data)
     1. [Rules](Rules)
 1. Miscellaneous
