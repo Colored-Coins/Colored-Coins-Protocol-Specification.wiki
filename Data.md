@@ -6,7 +6,7 @@ Including the [Asset ID](Asset ID) is optional but can expedite processing.
 ## Asset Name
 A free string 
 ## Asset Genesis
-This field is required only upon re-issuance of an asset by a [minter](Metadata#minters), regardless of whether the asset is [locked or unlocked](Benefits#coherent-issuance-policy). 
+This field is required only upon re-issuance of an asset by a [minter](Rules#minters), regardless of whether the asset is [locked or unlocked](Benefits#coherent-issuance-policy). 
 The genesis field stores the block and transaction ids of the issuance transaction.
 ## Issuer
 A free string describing the Asset's issuer
