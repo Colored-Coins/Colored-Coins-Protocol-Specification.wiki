@@ -9,7 +9,7 @@
     1. [Number Encoding](Number Encoding)
     1. [Asset IDs](Asset ID)
     1. [Colored Addresses](Colored Addresses)
- 1. [Asset Metadata](Asset Metadata)
+ 1. [Metadata Handling](Metadata)
     1. [Data](Data)
     1. [Rules](Rules)
 1. Miscellaneous
