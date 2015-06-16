@@ -82,3 +82,12 @@ The Holders rule can accept a list of JSON object with a single parameter:
 * **0** : The new recipient of the asset cannot add holders
 * **1** : The new recipient of the asset can add holders, but only of inheritance level 0
 * **2** : The new recipient of the asset can add holders without restriction
+
+### Use case
+One of the biggest debates for using a permissionless blockchain (like Bitcoin's) as a backbone for financial institution is the ability to control the assets in a manner that will comply with regulations like AML and KYC. 
+Using this rule one would be able to issue an asset that is valid only when stored in predefined confirmed addresses, thus effectively creating a permission layer inside a permissionless blockchain. 
+
+#### Example 
+A private equity market issuing an asset that only accredited investor are allowed to buy and hold a specific address after a full KYC. In that case the exchange/ crowdfunding platform will verify the identity and the address by signing a transaction and match between the person and the address.
+Sending or selling the asset to an unconfirmed address will end in loosing the asset (the asset will become invalid in an unregistered address). 
+The issuer of the asset would be able to add more permissions (addresses) to the list of confirmed addresses the asset will be valid in if the flag locked is false.
