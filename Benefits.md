@@ -29,7 +29,7 @@ The new colored coins protocol implementation allows for adding asset metadata o
 For example, a movie theater has 500 seats. The theater can issue 500 units of a *mission-impossible-10-premiere* asset representing a ticket to the premiere of the new blockbuster in town. During the buy process of a ticket on the theater's website a client selects a seating position. Each single unit of the *mission-impossible-10-premiere* asset sent to a client's colored coin wallet already contains the metadata of the selected seat.
 Another example would be adding temporary data for stocks when there some kind of an event, like restrictions, stock splits etc. 
 
-## Coherent issuance policy
+# Coherent issuance policy
 The new colored coins protocol implementation enforces a coherent issuance policy by supporting two types of Assets, locked and unlocked.
 
 ### Locked Assets
