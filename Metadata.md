@@ -22,7 +22,8 @@ The following JSON keys are recognized by the new colored coins protocol:
         }
 }
 ```
-All the above keys are optional (except for `Asset_Genesis` in case of [re-issuance by minters](Rules#Minters))
+All the above keys are optional (except for `Asset_Genesis` in case of [re-issuance by minters](Rules#Minters)).
+
 Moreover, even though the basic colored coins code will ignore other keys, any one can fork the colored coins [opensource code](https://github.com/colored-coins) and add supporting logic for more keys.
 
 The metadata consists of two parts: [Data](Data) and [Rules](Rules).
