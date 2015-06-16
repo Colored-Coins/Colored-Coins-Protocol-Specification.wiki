@@ -15,7 +15,7 @@ Specifying how this rule is inherited upon transferring the asset. The inheritan
 Roughly you should think of those numbers as designating:
 * `0` : Low privilege (Locked)
 * `1` : Limited privilege
-* `2` : Admin (Unlocked)
+* `2` : Admin (Open)
 
 # Fees
 
@@ -25,9 +25,9 @@ Determines if there should be a fee when an Asset is transferred and what addres
 there could be multiple fee rules for one asset. 
 
 ### Default
-By default the fees rule is empty and the rule is Open. 
+By default the fees rule is empty and the rule is [open](#inheritance). 
 
-### params
+### Params
 The Fees rule can accept an array of JSON objects each specifying the following parameters:
 * **amount**: The amount of units of the relevant asset that must be payed to the address
 * **address**: The Bitcoin address to which the amount must be transfered
@@ -43,7 +43,10 @@ Creating a decentralized secondary marketplace for some assets (e.g. ticketing) 
 This rule will allow companies to use the security mechanism of the blockchain to eliminate fraud while still gaining from each transaction being made outside of the companies centralized database. 
 
 # Expiration
-Setting an expiration time for the asset using blocks.
+### Description
+Determines the lifespan of an Asset. When expiration time is reached the asset returns to the last valid Output with a valid expiration.
+### Default
+By default the expiration rule is empty and [open](#inheritance).  
 
 ### params
 The Expiration rule can accept JSON object with two parameters:
@@ -58,12 +61,18 @@ The Expiration rule can accept JSON object with two parameters:
 * **1** : The new recipient of the asset can add an expiration, but only of inheritance level 0
 * **2** : The new recipient of the asset can add an expiration without restriction
 
-**TODO** what does it mean to add an expiration if one exists?
+### Use case
+Time based assets could be used for loans, limited time access assets like a key, a coupon valid for X amount of time and many other use cases where an asset has a life time. 
+
+### Example
+A time sharing platform like Airbnb issuing a "key" asset that opens a specific apartment door for X amount of time.  
 
 # Minters
-Allowing issuance of more units of the asset from certain Bitcoin addresses, regardless of the [asset type](Benefits#coherent-issuance-policy).
+### Description
+Addresses that are allowed to re-Issue an Asset, regardless of the [asset type](Benefits#coherent-issuance-policy).
 
-**TODO** can we mint more in an address only if we first have that asset in the address ?
+### Default
+By default the minters rule is empty and [Locked](#inheritance).
 
 ### params
 The Minter rule can accept a list of JSON object with a single parameter:
@@ -78,6 +87,13 @@ The Minter rule can accept a list of JSON object with a single parameter:
 * **2** : The new recipient of the asset can add minters without restriction
 
 Note that, for the sake of performance optimization, in case of reissuing an asset by a minter (regardless if the asset is [locked](Benefits#locked-assets) or not) the [Asset_Genesis](Asset Metadata)  pointing to the transaction and block of the first issuance, must be provided in the metadata. 
+
+### Use case
+Give "Admin" permission to predefined addresses to issue more of the same assets or add meta data. 
+
+### Example
+Headquarters of a bank issuing a *USD coin* backed by the bank and want to give permission to other branches of the same bank (or other banks) to issue more USD coins.   
+
 
 # Holders
 
