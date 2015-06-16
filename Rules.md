@@ -17,7 +17,7 @@ Roughly you should think of those numbers as designating:
 * `1` : Limited privilege
 * `2` : Admin (Open)
 
-# Fees
+# Fees "Asset Affiliation"
 
 ### Description
 
