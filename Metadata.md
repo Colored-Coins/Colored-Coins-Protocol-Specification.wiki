@@ -13,7 +13,7 @@ In the future when the Bitcoin network starts accepting **80** bytes OP_RETURN, 
 # Metadata Structure
 Metadata support is one of the new novelties introduced by the new colored coins protocol.
 There are two basic parts: [Data](Data) and [Rules](Rules), each discussed in detail in the linked sections.
-Generally, the data section consists of various static data fields while the rules section encodes an extra layer of logic supported by our [rule engine](Rules).
+Generally, the data section consists of various static data fields while the rules section encodes an extra layer of logic supported by our [rule engine](Rules) that unlocks smart contracts functionality to colored coins.
 
 ## Syntax
 
