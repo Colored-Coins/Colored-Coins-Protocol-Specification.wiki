@@ -9,7 +9,7 @@ The Colored Coins protocol will only use numbers with up to 15 significant digit
 
 ## Technical Details
 
-Specifically, the amount of bytes required to store an integer depends on the Mantis and the Exponent, i.e. a number without trailing zeros (Mantis) and exponent required to express this number in "scientific form"
+Specifically, the amount of bytes required to store an integer depends on the Mantis and the Exponent, i.e. a number without trailing zeros (Mantis) and exponent required to express this number in [scientific Notation](https://en.wikipedia.org/wiki/Scientific_notation)
 ```
 Number = Mantis X 10^(Exponent)
 ```
