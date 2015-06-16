@@ -10,7 +10,7 @@ By design, bitcoins have several highly desired technical attributes
 
 On top of that, Bitcoin is decentralized. Decentralization adds an extra layer of robustness because the Bitcoin network has no single point of failure.
 
-Any and all Bitcoin transactions are publicly available on the a ledger a.k.a “The Blockchain”, and are  [immutable](notes-and-glossary#immutability).
+All Bitcoin transactions are immutable and publicly available on a ledger known as “The Blockchain”.
 
 ## Colored Coins
 
