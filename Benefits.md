@@ -1,9 +1,9 @@
 In this section we list some of the benefits of the new implementation of the colored coins protocol proposed by Colu.
 
-* [Better metadata handling](#better metadata handling)
-* [Coherent issuance policy](#Coherent issuance policy)
-* [Better Performance & efficiency](#Better Performance & efficiency)
-* [Smart Contracts capabilities](#Smart Contracts capabilities)
+* [Better metadata handling](#better-metadata-handling)
+* [Coherent issuance policy](#coherent-issuance-policy)
+* [Better Performance & efficiency](#better-performance--efficiency)
+* [Smart Contracts capabilities](#smart-contracts-capabilities)
 
 
 
