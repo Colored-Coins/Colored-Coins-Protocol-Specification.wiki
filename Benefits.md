@@ -8,7 +8,7 @@ There are important advantages to this approach:
 * **Decentralization**
  * **Robustness**: Even if our servers go down, the data is not lost 
  * **Ownership**: No one *owns* the data
-* **Provable immutability**: A SHA-256 hash of the metadata is (*optionally*) [stored on the blockchain](Coloring#data-storage). This allows our code to verify that the data received from the torrent file is indeed the correct data.
+* **Provable immutability**: A SHA-256 hash of the metadata is (*optionally*) [stored on the blockchain](Coloring-Scheme#data-storage). This allows our code to verify that the data received from the torrent file is indeed the correct data.
 
 # Coherent issuance policy
 The new colored coins protocol implementation enforces a coherent issuance policy by supporting two types of Assets, locked and unlocked.
@@ -41,7 +41,7 @@ Another example would be adding temporary data for stocks when there some kind o
 ## Support for zero confirmation transactions
 Bitcoin transaction are confirmed every 10 minutes (on average). Waiting for confirmations gives a poor user experience, especially considering current standards of responsiveness expected from web and mobile applications.
 
-The architecture of the new colored coins protocol implementation allows us to support asset issuance and transfer in **zero confirmations** (and in fact even within the [same transaction](Coloring#issuance-transaction-encoding)).
+The architecture of the new colored coins protocol implementation allows us to support asset issuance and transfer in **zero confirmations** (and in fact even within the [same transaction](Coloring-Scheme#issuance-transaction-encoding)).
 
 While it is true that each confirmation of a Bitcoin transaction increases our confidence in it, for many real world cases involving small amounts of money (a cup of coffee, a movie ticket, etc..) most users and merchants accept zero confirmation transactions.
 
@@ -56,7 +56,7 @@ TODO: write more
 # Efficiency
 
 ## Processing many assets in one transaction
-The new colored coins [protocol implementation](Coloring#asset-manipulating-trasnactions) uses a novel encoding for [asset transfer](Transfer Encoding). This encoding allows us to process many assets together in a [single transaction](Coloring-Scheme#asset-processing-capacity-per-transaction) (in some cases up to 18 colors, or more).
+The new colored coins [protocol implementation](Coloring-Scheme#asset-manipulating-trasnactions) uses a novel encoding for [asset transfer](Transfer Encoding). This encoding allows us to process many assets together in a [single transaction](Coloring-Scheme#asset-processing-capacity-per-transaction) (in some cases up to 18 colors, or more).
 
 ## Low Prices & minimal bloat
 The new colored coins protocol implementation achieves a high level of data compression using the way [asset transfer instructions](Transfer Encoding) and [transfer and issuance amounts](Number Encoding) are encoded. This leads to lowering the price in bitcoins needed to support each asset manipulating transaction as well as reducing blockchain bloat.
