@@ -17,6 +17,10 @@ Unlocked Asset ID = Base58check(extended_ripemd+checksum)
 ```
 where `+` means concatenation.
 
+An example of such an address is 
+```
+UN5VtibjhzPBet9HVi8bJLAnZUvGDyP7bN
+```
 ## Locked Asset IDs
 Locked asset IDs look similar to Bitcoin addresses, except instead of starting with the number **1** start with the capital letter **L**.
 
@@ -33,6 +37,10 @@ Locked Asset ID = Base58check(extended_ripemd+checksum)
 ```
 where as before `+` means concatenation.
 
+An example of such an address is 
+```
+LKKSCYdyWP7fJDMZ1KUDbpj3yPmQ22MQrv
+```
 ## Comments
 
 ### Asset IDs and Bitcoin Confirmations
