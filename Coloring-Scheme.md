@@ -23,6 +23,11 @@ In general Bitcoin allows [**m out of N** multisignature addresses](http://bitco
 Multisignature addresses are not meant to be used for encoding data on the blockchain and have several [disadvantages](Data Storage Methods#1-of-n-multisig-address) in that regard. 
 Since we do not want to put a permanent burden on the memory of nodes in the Bitcoin network we use multisig addresses of the form **1** out of N. This way we can quickly spend that single UTXO (so that miners can remove it from the list of UTXOs) and use the remaining `N-1` public key slots (32 bytes each) to encode data. 
 
+In particular, we use
+* (1\|**2**) multisig address for storing the SHA-256 of the metadata when we can fit the SHA1 torrent info_hash into the OP_RETURN
+* (1\|**3**) multisig address for storing both SHA-256 of the metadata and SHA1 torrent info_hash when we **cannot** fit the SHA1 torrent info_hash into the OP_RETURN
+* In cases where no SHA-256 is required for verification, the SHA1 torrent info_hash is always inside the OP_RETURN
+
 # Asset Manipulating Transactions
 The new colored coins protocol implementation uses two types of asset manipulation transactions:
 ### Issuance (and transfer) transactions
@@ -38,8 +43,8 @@ A transaction where only asset transfer occurs, no issuance.
 | 2      | Protocol Identifier                 | `0x4343` ASCII representation of the string CC ("Colored Coins")| OP_RETURN |
 | 1      | Version Number                      | Currently `0x01`| OP_RETURN |
 | 1      | **Issuance** [OP_CODEs](OP_CODEs)| | OP_RETURN |
-| 20     | SHA1 Torrent Hash | (*optional*), only when metadata is included| OP_RETURN<br/> or (1\|3) Multisig |
-| 32     | SHA256 of [metadata](Asset Metadata) |(*optional*), only when metadata is included<br/>Allows for torrent metadata verification| (1\|2) or (1\|3) Multisig|
+| 20     | SHA1 Torrent Hash | (*optional*), only when metadata is included| OP_RETURN<br/> or (1\|**3**) Multisig |
+| 32     | SHA256 of [metadata](Asset Metadata) |(*optional*), only when metadata is included<br/>Allows for torrent metadata verification| (1\|**2**) or (1\|**3**) Multisig|
 | 1-7    | [Amount](#amount) of **issued units**   | Encoded with the [Precision Encoding Scheme](Encoding Scheme)|OP_RETURN|
 |2-9 (per<br/>instruction)| [Transfer](Transfer Encoding) instruction| Encoding the flow of assets from inputs to outputs |OP_RETURN|
 | 1      | [Issuance Flag](#issuance-flag)     | In fact only 4 bits are used| OP_RETURN|
@@ -51,8 +56,8 @@ A transaction where only asset transfer occurs, no issuance.
 | 2      | Protocol Identifier                 | `0x4343` ASCII representation of the string CC ("Colored Coins")| OP_RETURN |
 | 1      | Version Number                      | Currently `0x01`| OP_RETURN |
 | 1      | **Transfer** [OP_CODEs](OP_CODEs)| | OP_RETURN |
-| 20     | SHA1 Torrent Hash | (*optional*), only when metadata is included| OP_RETURN<br/> or (1\|3) Multisig  |
-| 32     | SHA256 of [metadata](Asset Metadata) |(*optional*), only when metadata is included<br/>Allows for torrent metadata verification| (1\|2) or (1\|3) Multisig|
+| 20     | SHA1 Torrent Hash | (*optional*), only when metadata is included| OP_RETURN<br/> or (1\|**3**) Multisig  |
+| 32     | SHA256 of [metadata](Asset Metadata) |(*optional*), only when metadata is included<br/>Allows for torrent metadata verification| (1\|**2**) or (1\|**3**) Multisig|
 | 2-9 (per<br/>instruction)| [Transfer](Transfer Encoding) instruction| Encoding the flow of assets from inputs to outputs |OP_RETURN|
 
 #### Amount
@@ -71,3 +76,8 @@ This flag specifies some extra information about a newly issued asset (Only 4 bi
 
 #### OP_CODE
 The [Issuance](#issuance_op_return) or [Transfer](#transfer_op_return) [OP_CODE](OP_CODEs)s to be executed during the processing of the transaction.
+
+### Asset processing capacity per transaction
+Note that the amount of assets that can be transferred in one transaction varies according to a number of parameters.
+For example, if we have no metadata and all transfers use the minimum of 2 bytes, we may process up to 18 transfer instructions in a transfer transaction and up to 17 in an issuance transaction (provided the amount issued can be encoded with 1 byte)
+
