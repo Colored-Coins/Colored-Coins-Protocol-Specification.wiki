@@ -1,7 +1,7 @@
 In this section we describe how the new colored coins protocol encodes asset issuance and transfer, loosely referred to as "coloring" bitcoins.
 
 # &#10075;Coloring&#10076; Bitcoin Transactions
-The new colored coins protocol uses 2 types of Bitcoin OP_CODES to store asset manipulation instructions  on top of the Bitcoin blockchain.
+The new colored coins protocol uses two types of Bitcoin OP_CODES to store asset manipulation instructions  on top of the Bitcoin blockchain.
 * [OP_RETURN](#op_return) outputs
 * [Multisignature](#multisignature-addresses-multisig) addresses *(optional)*
 
@@ -13,8 +13,8 @@ At the moment of writing, the Bitcoin network accepts transactions with *at most
  OP_RETURN <up to 40 bytes of arbitrary data>
 ```
 where the data is currently limited to 40 bytes (but it is quiet possible that in the near future 80 bytes will be allowed).
-
-In cases where we need **more than 40 bytes of data** for encoding an asset manipulation transaction we encode the remaining data in an extra multisig output.
+All asset manipulation data is [stored](#asset-manipulating-transactions) after the OP_RETURN command. However, since the protocol supports adding arbitrary amounts of [metadata](Metadata) stored in [Torrent files](Benefits#use-of-torrent-files) we may need extra room to store the SHA1 torrent info_hash and (optionally) the SHA-256 of the metadata itself to allow verification of the torrent data.
+In those cases we encode the remaining data in an extra multisig output.
 
 ### Multisignature Addresses (multisig)
 In general Bitcoin allows [**m out of N** multisignature addresses](http://bitcoin.stackexchange.com/questions/3718/what-are-multi-signature-transactions) with `m<N` such that `m` signatures are needed in order to redeem the script.
@@ -22,7 +22,7 @@ In general Bitcoin allows [**m out of N** multisignature addresses](http://bitco
 Multisignature addresses are not meant to be used for encoding data on the blockchain and have several [disadvantages](Data Storage Methods#1-of-n-multisig-address) in that regard. 
 Since we do not want to put a permanent burden on the memory of nodes in the Bitcoin network we use multisig addresses of the form **1** out of N. This way we can quickly spend that single UTXO (so that miners can remove it from the list of UTXOs) and use the remaining `N-1` public key slots (32 bytes each) to encode data. 
 
-# Asset Manipulating Trasnactions
+# Asset Manipulating Transactions
 The new colored coins protocol implementation uses two types of asset manipulation transactions:
 ### Issuance (and transfer) transactions
 In an issuance transaction a new asset is created and many of the asset's attributes are being determined.
