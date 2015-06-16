@@ -18,9 +18,14 @@ Roughly you should think of those numbers as designating:
 * `2` : Admin (Unlocked)
 
 # Fees
-Specifies a list of amount and addresses to which the amounts must be payed on each transfer of the asset.
 
-**TODO** are we talking about satoshis or about asset units? is the address a Bitcoin address
+### Description
+
+Determines if there should be a fee when an Asset is transferred and what address should receive the fee,
+there could be multiple fee rules for one asset. 
+
+### Default
+By default the fees rule is empty and the rule is Open. 
 
 ### params
 The Fees rule can accept an array of JSON objects each specifying the following parameters:
@@ -32,6 +37,10 @@ The Fees rule can accept an array of JSON objects each specifying the following 
 * **0** : The new recipient of the asset cannot add fees
 * **1** : The new recipient of the asset can add more fees, but only of inheritance level 0
 * **2** : The new recipient of the asset can add more fees without restriction
+
+### Use case
+Creating a decentralized secondary marketplace for some assets (e.g. ticketing) has a problematic business model. When creating an asset and selling it in the market the issuer looses control over the market and receives no fees when the asset is being transferred between users. 
+This rule will allow companies to use the security mechanism of the blockchain to eliminate fraud while still gaining from each transaction being made outside of the companies centralized database. 
 
 # Expiration
 Setting an expiration time for the asset using blocks.
@@ -71,7 +80,12 @@ The Minter rule can accept a list of JSON object with a single parameter:
 Note that, for the sake of performance optimization, in case of reissuing an asset by a minter (regardless if the asset is [locked](Benefits#locked-assets) or not) the [Asset_Genesis](Asset Metadata)  pointing to the transaction and block of the first issuance, must be provided in the metadata. 
 
 # Holders
-Restricting the set of Bitcoin addresses that the asset can be sent to.
+
+### Description
+Issuing an asset with a set of rules on what addresses are allowed to hold this Asset. 
+
+### Default
+by default the holders rule is empty and Open.
 
 ### params
 The Holders rule can accept a list of JSON object with a single parameter:
