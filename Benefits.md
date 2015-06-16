@@ -5,7 +5,11 @@ In this section we list some of the benefits of the new implementation of the co
 * [Flexibility](#Flexibility)
  * [Metadata on every colored transaction](#metadata-on-every-colored-transaction)
 * [Usability](#Usability)
+ * [Support for zero confirmation transactions](#support-for-zero-confirmation-transactions)
+ * [Support for thin wallets](#support-for-thin-wallets)
 * [Efficiency](#Efficiency)
+ * [Processing many assets in one transaction](#processing-many-assets-in-one-transaction)
+ * [Low Prices & minimal bloat](#low-prices-minimal-bloat)
 * [Smart Contracts](#Smart Contracts)
 
 
@@ -57,7 +61,7 @@ While it is true that each confirmation of a Bitcoin transaction increases our c
 The fact that the new colored coins protocol implementations lends support to [manipulating assets in zero confirmation](Asset%20ID#asset-ids-and-bitcoin-confirmations) is a big boon for user experience.
 
 
-## Support for light wallets
+## Support for thin wallets
 In order to allow colored coin wallets to run on mobile devices, the protocol must be able to verify colored transactions without the need to run a full Bitcoin node. 
 
 Thin Bitcoin wallets, a.k.a [SPV clinets](https://en.bitcoin.it/wiki/Scalability#Simplified_payment_verification) are nodes in the Bitcoin network that do not keep all the blockchain but instead keep only the block headers and verify that those connect correctly and that the difficulty is high enough so that the chain can be reasonably trusted.
