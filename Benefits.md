@@ -67,29 +67,6 @@ The new colored coins protocol implementation achieves a high level of data comp
 The new colored coins protocol implementation includes a **[Rule Engine](Rules)** that operates on rules that can be added in the metadata of an asset.
 Rules may be [Open or Locked](Rules#inheritance), when Open any Issuer or Transfer-er may add to the rule-set, when Locked the Rule becomes Immutable.
 
-Asset_Genesis is required when reissuing an asset that is done by a minter no matter if the asset is locked or not, and must point to the transaction and block of the first issuance.
-
-
-
-At first stage our rule engine will support 4 different rule that could be very powerful when combined: 
-
-```
-{
-version (int32): version of the rule system,
-fees (addressAssetValueList, optional): Array of fee itmes and 
-locking items,
-expiration (expirationItem, optional): Name of the category,
-minters (array[mintersList], optional): Name of the category,
-holders (array[holdersList], optional): Name of the category
-}
-
-holdersList {
-address (string): Array of fee itmes and locking items,
-locked (boolean): Name of the category
-}
-
-```
-
 ##1. [Valid/Confirmed addresses](Rules#holders)
 
 Issuing an asset with a set of rules on what addresses are allowed to hold this Asset. by default the holders rule is empty and Open.
