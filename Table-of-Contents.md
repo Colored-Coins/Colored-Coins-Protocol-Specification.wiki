@@ -1,4 +1,5 @@
 1. General
+ 1. [Table of Contents](Table of Contents)
  1. [Introduction](Introduction)
  1. [Benefits](Benefits)
 1. The new Colored Coins Protocol
@@ -12,5 +13,4 @@
  1. [Asset IDs](Asset IDs)
  1. [Colored Addresses](Colored Addresses)
 1. Miscellaneous
- 1. [Overview](Overview)
  1. [Data Storage Methods](Data Storage Methods)
