@@ -1,6 +1,4 @@
-
-***
-In this document we list some of the benefits of the new implementation of the colored coins protocol.
+In this section we list some of the benefits of the new implementation of the colored coins protocol.
 
 # Decentralization
 
@@ -125,6 +123,3 @@ Addresses that are allowed to re-Issue an Asset. by default the minters rule is 
 Give "Admin" permission to pre defined addresses like issue more of the same assets or add meta data. 
 
 Example - Headquarters of a bank issuing a USD coin backed by the bank and want to give permission to other branches of the same bank or other bank to issue more of the same USD coins.   
-
-   > * 
-***
