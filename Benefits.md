@@ -13,8 +13,8 @@ In this section we list some of the benefits of the new implementation of the co
 * [Smart Contracts](#Smart Contracts)
 
 
-# Decentralization
-
+# Better metadata handling
+This protocol specifies for the first time, a clear method of creating and storing the metadata for colored coins transaction:
 ## Use of Torrent files
 The new colored coins protocol implementation stores asset metadata in torrent files.
 There are important advantages to this approach:
@@ -22,6 +22,12 @@ There are important advantages to this approach:
  * **Robustness**: Even if our servers go down, the data is not lost 
  * **Ownership**: No one *owns* the data
 * **Provable immutability**: A SHA-256 hash of the metadata is (*optionally*) [stored on the blockchain](Coloring-Scheme#data-storage). This allows our code to verify that the data received from the torrent file is indeed the correct data.
+
+## Metadata on every colored transaction
+The new colored coins protocol implementation allows for adding asset metadata on every transaction, not only during issuance,  which is very useful when not all the relevant data is present at the moment of issuance.
+
+For example, a movie theater has 500 seats. The theater can issue 500 units of a *mission-impossible-10-premiere* asset representing a ticket to the premiere of the new blockbuster in town. During the buy process of a ticket on the theater's website a client selects a seating position. Each single unit of the *mission-impossible-10-premiere* asset sent to a client's colored coin wallet already contains the metadata of the selected seat.
+Another example would be adding temporary data for stocks when there some kind of an event, like restrictions, stock splits etc. 
 
 # Coherent issuance policy
 The new colored coins protocol implementation enforces a coherent issuance policy by supporting two types of Assets, locked and unlocked.
@@ -41,13 +47,7 @@ For example, let's return to the company from our [previous example](Benefits#ex
 
 As another example, a coffee shop brand issues each month 1000 units of a free-cup-of-coffee asset, each redeemable for a free cup of coffee. Each month, a 1000 new units of the same asset are issued. 
 
-# Flexibility
 
-## Metadata on every colored transaction
-The new colored coins protocol implementation allows for adding asset metadata on every transaction, not only during issuance,  which is very useful when not all the relevant data is present at the moment of issuance.
-
-For example, a movie theater has 500 seats. The theater can issue 500 units of a *mission-impossible-10-premiere* asset representing a ticket to the premiere of the new blockbuster in town. During the buy process of a ticket on the theater's website a client selects a seating position. Each single unit of the *mission-impossible-10-premiere* asset sent to a client's colored coin wallet already contains the metadata of the selected seat.
-Another example would be adding temporary data for stocks when there some kind of an event, like restrictions, stock splits etc. 
 
 # Usability
 
