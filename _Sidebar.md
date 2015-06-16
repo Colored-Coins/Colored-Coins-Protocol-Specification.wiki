@@ -1,7 +1,7 @@
 1. General
  1. [Introduction](Introduction)
  1. [Benefits](Benefits)
-1. Colored Coins Protocol
+1. Technical
  1. [Coloring](Coloring)
  1. [Metadata](Metadata)
     1. [Data](Data)
@@ -11,6 +11,6 @@
  1. [Transfer Encoding](Transfer Encoding)
  1. [Asset IDs](Asset ID)
  1. [Colored Addresses](Colored Addresses)
-1. Misc
+1. Miscellaneous
  1. [Overview](Overview)
  1. [Data Storage Methods](Data Storage Methods)
