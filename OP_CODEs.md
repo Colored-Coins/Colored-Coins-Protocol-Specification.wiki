@@ -3,10 +3,10 @@ This set of OP_CODES are only recognized by the colored coins software and shoul
 Colored coins OP_CODES are encoded using a single byte. Half of that byte is reserved for Core Colored Coins protocol OP_CODES, the other half is left open for custom OP_CODES that may be added by users (e.g. in forks of the colored coins opensource software).
 
 In particular
-* The first 128 bits `0x00-0x7F` are Colored Coins OP_CODES
+* The first 128 bits `0x00-0x7F` are reserved for Colored Coins OP_CODES
  * 0x01-0x0F represent **Issuance** OP_CODES
  * 0x10-0x1F represent **Transfer** OP_CODES
-* The last 128 bits `0x80-0xFF` are custom OP_CODES
+* The last 128 bits `0x80-0xFF` can be used for referring to new OP_CODES used by custom extensions (plugins) 
 
 The table below lists the (currently available) Colored Coins OP_CODES 
 * The **I**/**T** column refers to whether this is an [Issuance](Coloring%20Scheme#issuance-transaction-encoding) or a [Transfer](Coloring%20Scheme#transfer-transaction-encoding) OP_CODE)
