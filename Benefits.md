@@ -72,7 +72,7 @@ This general type of SPV clients **cannot**, in principle, support the colored c
 
 In particular, miners **do not verify the colored aspects of transactions**. Therefore, any colored coins client **must verify colored transactions on its own**, and to that effect must keep extra relevant data about the history of transactions.
 
-The question of SPV support for colored coins is more subtle and the difference between different colored coins SPV clients boils down to the how much extra data must be kept, and how it is handled by the client, in order to process and verify colored transactions. 
+Thus, SPV support for colored coins is subtle and the differences between color aware SPV clients depend on how much extra data must be kept, and how it is handled by the client in order to process and verify colored transactions. 
 
 There are a few possibilities:
 * The worst case scenario is keeping the full history of all the transaction supported by the colored coin protocol
