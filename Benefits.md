@@ -47,9 +47,15 @@ For example, let's return to the company from our [previous example](Benefits#ex
 
 As another example, a coffee shop brand issues each month 1000 units of a free-cup-of-coffee asset, each redeemable for a free cup of coffee. Each month, a 1000 new units of the same asset are issued. 
 
+# Better Performance & efficiency
+
+## Processing many assets in one transaction
+The new colored coins [protocol implementation](Coloring-Scheme#asset-manipulating-trasnactions) uses a novel encoding for [asset transfer](Transfer Encoding). This encoding allows us to process many assets together in a [single transaction](Coloring-Scheme#asset-processing-capacity-per-transaction) (in some cases up to 18 colors, or more).
+
+## Low Prices & minimal bloat
+The new colored coins protocol implementation achieves a high level of data compression using the way [asset transfer instructions](Transfer Encoding) and [transfer and issuance amounts](Number Encoding) are encoded. This leads to lowering the price in bitcoins needed to support each asset manipulating transaction as well as reducing blockchain bloat.
 
 
-# Usability
 
 ## Support for zero confirmation transactions
 Bitcoin transaction are confirmed every 10 minutes (on average). Waiting for confirmations gives a poor user experience, especially considering current standards of responsiveness expected from web and mobile applications.
@@ -78,14 +84,6 @@ There are a few possibilities:
 * The worst case scenario is keeping the full history of all the transaction supported by the colored coin protocol
 * Next is the option of keeping all data about the blocks that are relevant to all the assets that you happen to own in your wallet
 * The least expensive option, and the one used by the new colored coin implementation is that of keeping only all data about blocks relevant to colored transactions that your wallet takes part in. The thin client will then backtrack through blocks all the way to asset issuance and keep only that data.
-
-# Efficiency
-
-## Processing many assets in one transaction
-The new colored coins [protocol implementation](Coloring-Scheme#asset-manipulating-trasnactions) uses a novel encoding for [asset transfer](Transfer Encoding). This encoding allows us to process many assets together in a [single transaction](Coloring-Scheme#asset-processing-capacity-per-transaction) (in some cases up to 18 colors, or more).
-
-## Low Prices & minimal bloat
-The new colored coins protocol implementation achieves a high level of data compression using the way [asset transfer instructions](Transfer Encoding) and [transfer and issuance amounts](Number Encoding) are encoded. This leads to lowering the price in bitcoins needed to support each asset manipulating transaction as well as reducing blockchain bloat.
 
 
 # Smart Contracts
