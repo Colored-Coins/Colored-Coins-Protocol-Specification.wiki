@@ -10,23 +10,23 @@ In particular
 
 The table below lists the (currently available) Colored Coins OP_CODES 
 * The **I**/**T** column refers to whether this is an **Issuance** or a **Transfer** OP_CODE)
-* The **D** column designates whether any metadata was stored at all 
-* The **M** column designates whether a multisignature address was used in addition to OP_RETURN
+* The **M** column designates whether any [Metadata](Metadata) was stored at all 
+* The **1(2)** column designates whether a (1\|**2**) multisignature address was used in addition to OP_RETURN
+* The **1(3)** column designates whether a (1\|**3**) multisignature address was used in addition to OP_RETURN
 
-| Hex   |Meaning|I/T|D|M|Comment|
-| :---: |-------|---|---------|---------|-------|
+| Hex   |Meaning|I/T|M|1(2)|1(3)|Comment|
+| :---: |-------|---|:------:|:----:|:-----:|-------|
 | `0x00`            | Undefined
-| `0x01`            | All metadata in OP_RETURN| I | &#10004; | &#10005; |
+| `0x01`            | All metadata in OP_RETURN| I | &#10004; | &#10005; | |
 | `0x02`            | SHA256 of metadata in 1 of **2** multisig| I| &#10004; | &#10004; |
 | `0x03`            | Both SHA1 Torrent Hash + SHA256 of metadata in 1 of **3** multisig |I|&#10004; |&#10004;|
-| `0x04`            | SHA1 Torrent Hash in OP_RETURN<br/>No SHA256 of metadata|I|&#10004;|&#10004;|Low Security
-| `0x05`            | No Metadata, cannot add [rules](Rules)| I|&#10005;|&#10005;|Locked
-| `0x06`            | No Metadata, can add [rules](Rules)| I|&#10005;|&#10005;|Unlocked
-| `0x10`            | All metadata in OP_RETURN|T| &#10004; | &#10005; |
-| `0x11`            | SHA256 of metadata in 1 of **2** multisig|T| &#10004; | &#10004; |
-| `0x12`            | Both SHA1 Torrent Hash + SHA256 of metadata in 1 of **3** multisig |T|&#10004; |&#10004;|
-| `0x13`            | SHA1 Torrent Hash in OP_RETURN<br/>No SHA256 of metadata|T|&#10004;|&#10004;|Low Security
-| `0x14`            | SHA1 Torrent Hash in OP_RETURN<br/>No SHA256 of metadata<br/>No rules in metadata|T|&#10004;|&#10004;|Low Security, Ignore rules if exist
+| `0x04`            | SHA1 Torrent Hash in OP_RETURN<br/>No SHA256 of metadata|I|&#10004;|&#10004;||Low Security
+| `0x05`            | No Metadata, cannot add [rules](Rules)| I|&#10005;|&#10005;||Locked
+| `0x06`            | No Metadata, can add [rules](Rules)| I|&#10005;|&#10005;||Unlocked
+| `0x10`            | All metadata in OP_RETURN|T| &#10004; | &#10005; ||
+| `0x11`            | SHA256 of metadata in 1 of **2** multisig|T| &#10004; | &#10004; ||
+| `0x12`            | Both SHA1 Torrent Hash + SHA256 of metadata in 1 of **3** multisig |T|&#10004; |&#10004;||
+| `0x13`            | SHA1 Torrent Hash in OP_RETURN<br/>No SHA256 of metadata|T|&#10004;|&#10004;||Low Security
+| `0x14`            | SHA1 Torrent Hash in OP_RETURN<br/>No SHA256 of metadata<br/>No rules in metadata|T|&#10004;|&#10004;||Low Security, Ignore rules if exist
 | `0x15`            | No Metadata|T|&#10005;|&#10005;|
-
 
