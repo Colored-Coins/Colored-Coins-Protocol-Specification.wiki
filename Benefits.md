@@ -62,11 +62,11 @@ The fact that the new colored coins protocol implementations lends support to [m
 
 
 ## Support for thin wallets
-In order to allow colored coin wallets to run on mobile devices, the protocol must be able to verify colored transactions without the need to run a full Bitcoin node. 
+In order to allow colored coins wallets to run on mobile devices, the protocol must be able to verify colored transactions without the need to run a full Bitcoin node. 
 
-Thin Bitcoin wallets, a.k.a [SPV clinets](https://en.bitcoin.it/wiki/Scalability#Simplified_payment_verification) are nodes in the Bitcoin network that do not keep all the blockchain but instead keep only the block headers and verify that those connect correctly and that the difficulty is high enough so that the chain can be reasonably trusted.
-Full data (and Merkle branch linking them to the block in which they appeared) is only requested for transactions relevant to the addresses in the wallet, thus using the Merkle tree structure to prove inclusion in a block without needing the full contents of the block.
-In particular, the thin client does not verify the transactions validity but instead deduces that validity from the inclusion in valid blocks of the longest chain.
+Thin Bitcoin wallets, a.k.a [SPV clinets](https://en.bitcoin.it/wiki/Scalability#Simplified_payment_verification) are nodes in the Bitcoin network that do not keep all the blockchain data but instead keep only the block headers and verify that those connect correctly and that the difficulty is high enough so that the chain can be reasonably trusted.
+Full data (and Merkle branch linking to blocks) are only requested for transactions relevant to the addresses in the wallet, thus using the Merkle tree structure to prove inclusion in a block without needing the full contents of the block.
+In particular, the thin client does not *verify* transaction validity but instead *deduces* that validity from the inclusion in valid blocks of the longest chain.
 
 This general type of SPV clients **cannot**, in principle, support the colored coins protocol. The reason is that Bitcoin miners are *color blind* and thus only treat color transaction as a standard Bitcoin transaction. In particular, miners **do not verify colored transactions**. Therefore, any colored coins client **must verify colored transactions on its own**, and for that the client must keep the full data about all the relevant history of transactions.
 
