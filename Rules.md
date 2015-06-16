@@ -68,6 +68,8 @@ The Minter rule can accept a list of JSON object with a single parameter:
 * **1** : The new recipient of the asset can add minters, but only of inheritance level 0
 * **2** : The new recipient of the asset can add minters without restriction
 
+Note that, for the sake of performance optimization, in case of reissuing an asset by a minter (regardless if the asset is [locked](Benefits#locked-assets) or not) the [Asset_Genesis](Asset Metadata)  pointing to the transaction and block of the first issuance, must be provided in the metadata. 
+
 # Holders
 Restricting the set of Bitcoin addresses that the asset can be sent to.
 
