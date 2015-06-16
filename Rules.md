@@ -31,6 +31,9 @@ By default the fees rule is empty and the rule is [open](#inheritance).
 The Fees rule can accept an array of JSON objects each specifying the following parameters:
 * **amount**: The amount of units of the relevant asset that must be payed to the address
 * **address**: The Bitcoin address to which the amount must be transfered
+* **asset_id**: The [Asset ID](Asset ID) of the asset the fee should be payed with.
+
+Note: `asset_id = 1` will be reserved for the native token (e.g. bitcoins on the Bitcoin network). 
 
 ### Inheritance
 
