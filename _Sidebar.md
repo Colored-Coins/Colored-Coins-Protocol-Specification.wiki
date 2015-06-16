@@ -12,5 +12,4 @@
  1. [Asset IDs](Asset ID)
  1. [Colored Addresses](Colored Addresses)
 1. Miscellaneous
- 1. [Overview](Overview)
  1. [Data Storage Methods](Data Storage Methods)
