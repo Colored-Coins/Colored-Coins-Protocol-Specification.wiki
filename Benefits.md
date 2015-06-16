@@ -68,7 +68,10 @@ Thin Bitcoin wallets, a.k.a [SPV clinets](https://en.bitcoin.it/wiki/Scalability
 Full data (and Merkle branch linking to blocks) are only requested for transactions relevant to the addresses in the wallet, thus using the Merkle tree structure to prove inclusion in a block without needing the full contents of the block.
 In particular, the thin client does not *verify* transaction validity but instead *deduces* that validity from the inclusion in valid blocks of the longest chain.
 
-This general type of SPV clients **cannot**, in principle, support the colored coins protocol. The reason is that Bitcoin miners are *color blind* and thus only treat color transaction as a standard Bitcoin transaction. In particular, miners **do not verify colored transactions**. Therefore, any colored coins client **must verify colored transactions on its own**, and for that the client must keep the full data about all the relevant history of transactions.
+This general type of SPV clients **cannot**, in principle, support the colored coins protocol. The reason is that Bitcoin miners are *color blind* and thus treat color transaction as a standard Bitcoin transaction and ignore the entire asset meta structure that can only be parsed and understood by nodes running the colored coins software. In particular, miners **do not verify the colored aspects of transactions**. Therefore, any colored coins client **must verify colored transactions on its own**, and for that the client must keep the full data about all the relevant history of transactions.
+
+Thus the question of SPV support for colored coins is more subtle and the difference between different colored coins SPV clients boils down to the how much extra data must be kept by the client, as well as how it is handeled by the software in order to process and verify colored transactions. 
+
 
 TODO: write more
 
