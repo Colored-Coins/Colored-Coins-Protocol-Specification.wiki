@@ -3,6 +3,7 @@ In this section we list some of the benefits of the new implementation of the co
 * [Decentralization](#Decentralization)
 * [Coherent issuance policy](#Coherent issuance policy)
 * [Flexibility](#Flexibility)
+ * [Metadata on every colored transaction](#metadata-on-every-colored-transaction)
 * [Usability](#Usability)
 * [Efficiency](#Efficiency)
 * [Smart Contracts](#Smart Contracts)
