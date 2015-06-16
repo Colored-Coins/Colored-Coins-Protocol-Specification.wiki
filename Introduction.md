@@ -28,10 +28,10 @@ The advantage given by using the blockchain as the backbone for such asset manip
 
 ### Colored Coins Implementations
 Over the past few years we have seen several colored coins implementations (which are part of the larger [Bitcoin 2.0](http://techcrunch.com/2014/04/19/bitcoin-2-0-unleash-the-sidechains/) movement.
-* [colu](http://www.colu.co)
-* [openassets](https://www.coinprism.com/)
 * [chromawallet](http://chromawallet.com/)
 * [coinspark](http://coinspark.org/)
+* [colu](http://www.colu.co)
+* [openassets](https://www.coinprism.com/)
 
 # The Colored Coins Protocol
 This document describes the Colored Coins protocol specification for issuing and transacting digital asset on top of the Bitcoin Blockchain.
