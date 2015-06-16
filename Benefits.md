@@ -30,7 +30,7 @@ For example, a movie theater has 500 seats. The theater can issue 500 units of a
 Another example would be adding temporary data for stocks when there some kind of an event, like restrictions, stock splits etc. 
 
 # Coherent issuance policy
-The new colored coins protocol implementation enforces a coherent issuance policy by supporting two types of Assets, locked and unlocked.
+The new colored coins protocol implementation enforces a coherent issuance policy by supporting two types of Assets, locked and unlocked:
 
 ### Locked Assets
 
