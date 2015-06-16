@@ -1,5 +1,5 @@
 1. General
- 1. [Table of Contents](Table of Contents)
+ 1. [Home](Home)
  1. [Introduction](Introduction)
  1. [Benefits](Benefits)
 1. Technical
