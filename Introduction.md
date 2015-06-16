@@ -20,18 +20,7 @@ Digital asset on top of the Bitcoin Blockchain can be used to issue Financial as
 
 The advantage given by using the blockchain as the backbone for such asset manipulation is that one can rely on the blockchain’s transparency, immutability, ease of transfer and non-counterfeitability to transfer and trade such digital tokens with unprecedented security and ease.
 
-### Desired attributes of a colored coins protocol
-* Embed the maximal amount of data with minimal amount of load on the blockchain
-* Be decentralized
-* Allow for sending arbitrary amounts of metadata with every colored transaction
-* Allow for both [locked assets](Benefits#locked-assets) (can be reissued) and [unlocked assets](Benefits#unlocked-assets) (cannot be reissued)
 
-### Colored Coins Implementations
-Over the past few years we have seen several colored coins implementations other than the one we describe here developed by [Colu] (http://colu.co/) (all part of the larger [Bitcoin 2.0](http://Coloredcoins.org/) movement):
-
-* [chromawallet](http://chromawallet.com/)
-* [coinspark](http://coinspark.org/)
-* [openassets](https://www.coinprism.com/)
 
 # The Colored Coins Protocol
 This document describes the Colored Coins protocol specification for issuing and transacting digital asset on top of the Bitcoin Blockchain.
