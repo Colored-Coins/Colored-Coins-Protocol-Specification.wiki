@@ -79,7 +79,6 @@ The [Issuance](#issuance_op_return) or [Transfer](#transfer_op_return) [OP_CODE]
 
 ### Asset processing capacity per transaction
 Note that the amount of assets that can be transferred in one transaction varies according to a number of parameters.
-For example, if we have no metadata and all transfers use the minimum of 2 bytes, we may process up to 18 transfer instructions in a transfer transaction and up to 17 in an issuance transaction (provided the amount issued can be encoded with 1 byte). 
+For example, if we have no metadata and all transfers use the minimum of 2 bytes, we may process up to 18  transfer instructions in a single *transfer* transaction and up to 17 (provided the issued amount can be encoded with 1 byte) in a single *issuance* transaction. 
 
-In fact, the theoretical limit is much higher, due to our novel [encoding of transfer instructions](Transfer Encoding) which sends all unaccounted assets to the last output (similar to how miners fee work in Bitcoin). Using this encoding, special cases can *in principle* be construed where 1 transfer transaction processes as many as 8191+18=8209 assets!.
-
+In fact, the theoretical limit is much higher, due to our novel [encoding of transfer instructions](Transfer Encoding) which sends all unaccounted assets to the last output (similar to how miners fee work in Bitcoin). With this encoding, special cases can *in principle* be construed where 1 transfer transaction processes an unlimited amount of assets, determined only by the asset content of the inputs.
