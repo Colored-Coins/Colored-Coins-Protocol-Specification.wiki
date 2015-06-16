@@ -10,7 +10,7 @@ In this section we list some of the benefits of the new implementation of the co
 # Better metadata handling
 This protocol specifies for the first time, a clear method of creating and storing the metadata for colored coins transaction:
 ## Use of Torrent files
-Until now, smart assets that were built on the Bitcoin Blockchain, used other Blockchains to hold the metadata or stored it in a centralized DB. ColoredCoins new rule engine will automatically store the metadata in torrents, where they can be freely accessed and verified.
+Until now, smart assets that were built on the Bitcoin Blockchain, used other Blockchains to hold the metadata or stored it in a centralized DB. Colored coins new rule engine will automatically store the metadata in torrents, where they can be freely accessed and verified.
 There are important advantages to this approach:
 * **Decentralization**
  * **Robustness**: Even if our servers go down, the data is not lost 
