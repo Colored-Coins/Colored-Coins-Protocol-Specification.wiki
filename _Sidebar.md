@@ -3,7 +3,7 @@
  1. [Benefits](Benefits)
 1. Technical
  1. [Coloring Scheme](Coloring Scheme)
- 1. [Metadata](Metadata)
+ 1. [Asset Metadata](Asset Metadata)
     1. [Data](Data)
     1. [Rules](Rules)
  1. [OP_CODEs](OP_CODEs)
