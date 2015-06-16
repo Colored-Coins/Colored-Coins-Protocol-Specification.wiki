@@ -28,6 +28,17 @@ In particular, we use
 * (1\|**3**) multisig address for storing both SHA-256 of the metadata and SHA1 torrent info_hash when we **cannot** fit the SHA1 torrent info_hash into the OP_RETURN
 * In cases where no SHA-256 is required for verification, the SHA1 torrent info_hash is always inside the OP_RETURN
 
+
+# [Metadata](Metadata) and Torrent Files
+
+The new colored coins protocol supports adding (arbitrary amounts of) metadata to any colored transaction ([issuance](#issuance-transaction-encoding) or [transfer](#transfer-transaction-encoding)). This metadata is not stored directly on the blockchain but rather in torrent files which give a decentralized way to share and store data. We use the new [DHT](http://www.bittorrent.org/beps/bep_0005.html) **trackerless** torrents that remove the need for a centralized host for torrent file trackers, further supporting decentralization of our protocol.
+
+In order to remove the possibility that somehow the torrent data was changed, we added the possibility of recording on the blockchain also a SHA-256 hash of the metadata itself which can be checked against the what is loaded from the torrent file and verify the metadata integrity. 
+
+The torrent 20 byte SHA1 info_hash referencing the [metadata](Metadata) in a colored transaction is recorded on the blockchain using a single [OP_RETURN](OP_RETURN) output (if 40 bytes are enough) or potentially with one additional (1|**2**) or (1|**3**) (if also the SHA-256 is included) multisignature address.
+
+Note that the inclusion of metadata is optional.
+
 # Asset Manipulating Transactions
 The new colored coins protocol implementation uses two types of asset manipulation transactions:
 ### Issuance (and transfer) transactions
