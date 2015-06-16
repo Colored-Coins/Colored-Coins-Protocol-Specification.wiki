@@ -1,16 +1,10 @@
 In this section we list some of the benefits of the new implementation of the colored coins protocol proposed by Colu.
 
-* [Decentralization](#better-metadata-handling)
+* [Better metadata handling](#better metadata handling)
 * [Coherent issuance policy](#Coherent issuance policy)
-* [Flexibility](#Flexibility)
- * [Metadata on every colored transaction](#metadata-on-every-colored-transaction)
-* [Usability](#Usability)
- * [Support for zero confirmation transactions](#support-for-zero-confirmation-transactions)
- * [Support for thin wallets](#support-for-thin-wallets)
-* [Efficiency](#Efficiency)
- * [Processing many assets in one transaction](#processing-many-assets-in-one-transaction)
- * [Low Prices & minimal bloat](#low-prices--minimal-bloat)
-* [Smart Contracts](#Smart Contracts)
+* [Better Performance & efficiency](#Better Performance & efficiency)
+* [Smart Contracts capabilities](#Smart Contracts capabilities)
+
 
 
 # Better metadata handling
@@ -86,7 +80,7 @@ There are a few possibilities:
 * The least expensive option, and the one used by the new colored coin implementation is that of keeping only all data about blocks relevant to colored transactions that your wallet takes part in. The thin client will then backtrack through blocks all the way to asset issuance and keep only that data.
 
 
-# Smart Contracts
+# Smart Contracts capabilities
 
 The new colored coins protocol implementation includes a **[Rule Engine](Rules)** that operates on rules specified in the [metadata](Metadata) of an asset.
 Rules may be [Open or Locked](Rules#inheritance), when Open any one issuing or transferring the asset may add to the rule-set, when Locked the rule becomes immutable.
