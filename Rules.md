@@ -94,7 +94,7 @@ Note that, for the sake of performance optimization, in case of reissuing an ass
 Give "Admin" permission to predefined addresses to issue more of the same assets or add meta data. 
 
 ### Example
-Headquarters of a bank issuing a *USD coin* backed by the bank and want to give permission to other branches of the same bank (or other banks) to issue more USD coins.   
+Headquarters of a bank issuing a *USD coin* backed by the bank and want to give permission to other branches of the same bank (or other banks) to issue more of the same USD coins.   
 
 
 # Holders
