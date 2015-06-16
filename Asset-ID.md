@@ -54,4 +54,4 @@ Since an unlocked asset ID points to a Bitcoin Address (via the underlying publi
 Since locked asset IDs reference a transaction id, any attempt to issue more of that asset will necessarily generate a new asset ID, so this specific asset can only be issued once, which is why it is locked.
 
 ### Lock status and the [Rules Engine](Rules Engine)
-Since the new colored coins protocol supports an extra layers of rules it is possible to override the locked status by declaring [Minters](Metadata#minters) in the [Metadata](Metadata)
+Since the new colored coins protocol supports an extra layers of rules it is possible to override the locked status by declaring [Minters](Rules#minters) in the [Metadata](Metadata)
