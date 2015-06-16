@@ -13,13 +13,15 @@ A free string describing the Asset's issuer
 ## Description
 A free string describing the Asset
 ## URLs
-An array of JSON objects, each containing a link to a torrent file that contain data about the asset.
+An array of JSON objects, each containing a link to file (hosted on some remote server) containing data about the asset.
 The link includes 
 * Name
-* [Torrent file](Benefits#use-of-torrent-files) URL 
-* SHA-256 hash of the metadata (verifying that the torrent data is correct).
+* File URL 
+* SHA-256 hash of the data (to allow data verification).
 
-For example, a data field tied to an asset might be the legal contract describing the issuer's promise to redeem each unit for goods or services in the real world. Both issuers and holders of an asset can refer unambiguously to the original contract against which the asset was issued.
+For example, consider a legal contract describing the issuer's promise to redeem each unit for goods or services in the real world. 
+That legal document file can be hosted on the issuer's company website and linked using the URL data field. A hash of the document can be stored as well to ensure that the issuer (or otherwise host of the data) did not alter it.
+Both issuers and holders of an asset can thus refer unambiguously to the original contract against which the asset was issued.
 
 ## User data
 A free data field to be used by the issuer
