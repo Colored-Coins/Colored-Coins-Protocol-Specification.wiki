@@ -1,6 +1,6 @@
 # Overview
 ## Bitcoin
-Bitcoin is the forerunner and by far the most widely used cryptocurrency. In what follows we will use the customary notation of referring to the Bitcoin network/protocol as **Bitcoin** (Capitalized) and to the units of currency flowing in the Bitcoin network as **bitcoins** (lowercase). Sometimes we will be using  smaller units called **[satoshis](notes-and-glossary#satoshis)**.
+Bitcoin is the forerunner and by far the most widely used cryptocurrency. In what follows we will use the customary notation of referring to the Bitcoin network/protocol as **Bitcoin** (Capitalized) and to the units of currency flowing in the Bitcoin network as **bitcoins** (lowercase). Sometimes we will be using  smaller units called **satoshis**.
 
 By design, bitcoins have several highly desired technical attributes
 * Fixed supply
