@@ -1,5 +1,5 @@
 A colored coin address is a convenient representation of a Bitcoin address that will be used by colored coins wallets.
-The colored coins address is derived similarly to the way a Bitcoin address is derived, only we use a different version number to get the address to start with the letter on Mainnet `C` and the letter `o` on Testnet.
+The colored coins address is derived similarly to the way a Bitcoin address (and colored [coins asset IDs](Asset ID)) are derived, only we use a different version number to get the address to start with the letter `C` (Mainnet) or `o` (Testnet).
 
 ### Mainnet
 ```
