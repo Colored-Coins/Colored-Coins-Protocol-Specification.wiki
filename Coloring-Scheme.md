@@ -35,7 +35,7 @@ The new colored coins protocol supports adding (arbitrary amounts of) metadata t
 
 In order to account for the (somewhat theoretical) contingency that somehow the torrent data has changed, we added the possibility of recording on the blockchain also a SHA-256 hash of the metadata itself which can be checked against the data loaded from the torrent file thus verifying the metadata integrity.
 
-The torrent 20 byte SHA1 info_hash referencing the metadata in a colored transaction is recorded on the blockchain using a single [OP_RETURN](OP_RETURN) output (if 40 bytes are enough) or potentially with one additional [(1|**3**) multisignature address](#multisignature-addresses-multisig) when also the SHA-256 metadata hash is included. 
+The torrent 20 byte SHA1 info_hash referencing the metadata in a colored transaction is recorded on the blockchain using a single [OP_RETURN](#op_return) output (if 40 bytes are enough) or potentially with one additional [(1|**3**) multisignature address](#multisignature-addresses-multisig) when also the SHA-256 metadata hash is included. 
 
 Note that the inclusion of metadata is optional.
 
