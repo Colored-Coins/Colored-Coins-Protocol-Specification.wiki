@@ -12,16 +12,24 @@ There are important advantages to this approach:
 
 # Coherent issuance policy
 The new colored coins protocol implementation enforces a coherent issuance policy by supporting two types of Assets, locked and unlocked.
-### Unlocked Assets
-Issuers of unlocked assets can [keep issuing](Asset%20ID#unlocked) more units of their asset.
-
-For example, a coffee shop brand issues each month 1000 units of a free-cup-of-coffee asset, each redeemable in it's stores for a free cup of coffee. Each month, 1000 extra units are issued from the same asset. 
 
 ### Locked Assets
 
 Locked assets are an asset with a fixed amount set at the moment of issuance. Even the asset issuer [cannot issue more units](Asset%20ID#locked) of his own locked asset.
 
+#### Example: non-diluteable shares
 For example, owning a fixed percentage of a company can be represented with locked assets. For example, a Venture Capital firm is interested in investing 2.5 million dollars in a startup, provided that it receives 25% control, even in face of future dilution of shares. The company can issue a locked *startup-x-to-the-moon* asset with an amount of, say, 1 million units and send 25% of the issued units to the VC firm upon receiving their investment. The VC can be completely confident that no dilution of it's shares is possible.
+
+### Unlocked Assets
+Issuers of unlocked assets can [keep issuing](Asset%20ID#unlocked) more units of their asset.
+
+#### Examples
+For example, let's return to the company from our [previous example]()
+
+As another example, a coffee shop brand issues each month 1000 units of a free-cup-of-coffee asset, each redeemable for a free cup of coffee. Each month, a 1000 new units of the same asset are issued. 
+
+
+
 
 # Flexibility
 
