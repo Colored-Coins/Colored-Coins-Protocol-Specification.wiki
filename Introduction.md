@@ -16,7 +16,7 @@ All Bitcoin transactions are publicly available on a ledger known as “The Bloc
 
 While originally designed to be a currency, Bitcoin supports a limited scripting language that can be used to store metadata on the blockchain. Colored Coins is a concept that allows attaching metadata to Bitcoin transactions and leveraging the Bitcoin infrastructure for issuing and trading immutable digital assets that can represent real world value. The value of such digital assets is tied to a real-world promise by the asset issuers that they are willing to redeem those digital tokens for something of value in the real world. 
 
-Digital asset on top of the Bitcoin Blockchain can be used to issue Financial assets (securities like shares, commodities like Gold or new currencies), Prove of ownership (A digital key to a house or a car, a concert ticket), store information (Documents, Certificates, Contracts) or creating smart contracts (CFDs, Loans, Bets, Derivatives).
+Digital asset on top of the Bitcoin Blockchain can be used to issue Financial assets (securities like shares, commodities like Gold or new currencies), Prove of ownership (A digital key to a house or a car, a concert ticket), store information (Documents, Certificates) or creating smart contracts.
 
 The advantage given by using the blockchain as the backbone for such asset manipulation is that one can rely on the blockchain’s transparency, immutability, ease of transfer and non-counterfeitability to transfer and trade such digital tokens with unprecedented security and ease.
 
