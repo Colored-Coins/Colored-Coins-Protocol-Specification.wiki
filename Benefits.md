@@ -1,5 +1,13 @@
 In this section we list some of the benefits of the new implementation of the colored coins protocol.
 
+* [Decentralization](#Decentralization)
+* [Coherent issuance policy](#Coherent issuance policy)
+* [Flexibility](#Flexibility)
+* [Usability](#Usability)
+* [Efficiency](#Efficiency)
+* [Smart Contracts](#Smart Contracts)
+
+
 # Decentralization
 
 ## Use of Torrent files
