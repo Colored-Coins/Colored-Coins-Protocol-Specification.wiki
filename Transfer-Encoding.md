@@ -49,7 +49,10 @@ The rules by which the colored coins software transfers assets between inputs an
 * Process each asset type (a.k.a color) until it is exhausted
 * All inputs in the transaction must be encoded for (even if an input contains no assets)
 * All assets that are not explicitly accounted for are automatically transferred to the last output
-* A minimal dust amount in real satoshis is payed to finance the processing of the transaction on the Bitcoin blockchain
+
+## Bitcoin requirements
+* A minimal dust amount in real satoshis is sent to each output for validity
+* A transaction fee is left for miners to finance the processing of the transaction
 
 ## Examples
 * We have 3 assets of types `A, B, C`
