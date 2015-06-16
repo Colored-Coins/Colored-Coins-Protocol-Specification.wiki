@@ -12,7 +12,7 @@ where + means concatenation.
 
 An example of such an address is 
 ```
- CPGpvzGPWNmi68gLLVqSt4m3uV5hNCgwbj
+CPGpvzGPWNmi68gLLVqSt4m3uV5hNCgwbj
 ```
 
 ### Testnet
@@ -26,5 +26,5 @@ where + means concatenation.
 
 An example of such an address is 
 ```
- oJoZjQ8NmbM2LoqGp78413AsfDio36irmy
+oJoZjQ8NmbM2LoqGp78413AsfDio36irmy
 ```
