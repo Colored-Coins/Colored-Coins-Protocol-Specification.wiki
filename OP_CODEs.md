@@ -17,13 +17,13 @@ The table below lists the (currently available) Colored Coins OP_CODES
 | Hex   |Meaning|I/T|M|1(2)|1(3)|Comment|
 | :---: |-------|---|:------:|:----:|:-----:|-------|
 | `0x00`            | Undefined
-| `0x01`            | SHA1 Torrent info_hash + SHA256 of metadata in OP_RETURN| I | &#10004; | &#10005; | &#10005; | Anticipating **80** bytes support in OP_RETURN |
+| `0x01`            | SHA1 Torrent info_hash + SHA256 of metadata in **80** bytes OP_RETURN| I | &#10004; | &#10005; | &#10005; | Reserved for future use |
 | `0x02`            | SHA1 torrent info_hash in OP_RETURN<br/>SHA256 of metadata in 1(**2**) multisig| I| &#10004; | &#10004; |&#10005;|
 | `0x03`            | SHA1 Torrent info_hash + SHA256 of metadata in 1(**3**) multisig |I|&#10004; |&#10005;|&#10004;|
 | `0x04`            | SHA1 Torrent Hash in OP_RETURN<br/>No SHA256 of metadata|I|&#10004;|&#10005;|&#10005;|Low Security
 | `0x05`            | No Metadata, cannot add [rules](Rules)| I|&#10005;|&#10005;|&#10005;|Locked
 | `0x06`            | No Metadata, can add [rules](Rules)| I|&#10005;|&#10005;|&#10005;|Unlocked
-| `0x10`            | SHA1 Torrent info_hash + SHA256 of metadata in OP_RETURN|T| &#10004; | &#10005; |&#10005; | Currently cannot be used<br/>Anticipating **80** bytes support in OP_RETURN|
+| `0x10`            | SHA1 Torrent info_hash + SHA256 of metadata in **80** byte OP_RETURN|T| &#10004; | &#10005; |&#10005; | Reserved for future use|
 | `0x11`            | SHA256 of metadata in 1(**2**) multisig|T| &#10004; |&#10004;|&#10005;|
 | `0x12`            | SHA1 Torrent info_hash + SHA256 of metadata in 1(**3**) multisig |T|&#10004; |&#10005;|&#10004;||
 | `0x13`            | SHA1 Torrent info_hash in OP_RETURN<br/>No SHA256 of metadata|T|&#10004;|&#10005;|&#10005;||Low Security
