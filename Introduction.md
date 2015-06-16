@@ -27,10 +27,10 @@ The advantage given by using the blockchain as the backbone for such asset manip
 * Allow for both [locked assets](Benefits#locked-assets) (can be reissued) and [unlocked assets](Benefits#unlocked-assets) (cannot be reissued)
 
 ### Colored Coins Implementations
-Over the past few years we have seen several colored coins implementations (all part of the larger [Bitcoin 2.0](http://techcrunch.com/2014/04/19/bitcoin-2-0-unleash-the-sidechains/) movement):
+Over the past few years we have seen several colored coins implementations other than the one we describe here developed by [Colu] (http://colu.co/) (all part of the larger [Bitcoin 2.0](http://Coloredcoins.org/) movement):
+
 * [chromawallet](http://chromawallet.com/)
 * [coinspark](http://coinspark.org/)
-* [colu](http://www.colu.co)
 * [openassets](https://www.coinprism.com/)
 
 # The Colored Coins Protocol
