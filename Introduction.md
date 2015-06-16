@@ -23,7 +23,7 @@ The advantage given by using the blockchain as the backbone for such asset manip
 
 
 # The Colored Coins Protocol
-This document describes the Colored Coins protocol specification for issuing and transacting digital asset on top of the Bitcoin Blockchain.
+This document describes the Colored Coins protocol specification for issuing and transacting digital asset on top of the Bitcoin Blockchain, proposed by [Colu] (http://colu.co/).
 
 This Document consists of two main parts
 ## 1. The [coloring scheme](Coloring Scheme)
