@@ -9,7 +9,7 @@ In this section we list some of the benefits of the new implementation of the co
  * [Support for thin wallets](#support-for-thin-wallets)
 * [Efficiency](#Efficiency)
  * [Processing many assets in one transaction](#processing-many-assets-in-one-transaction)
- * [Low Prices & minimal bloat](#low-prices-minimal-bloat)
+ * [Low Prices & minimal bloat](#low-prices--minimal-bloat)
 * [Smart Contracts](#Smart Contracts)
 
 
