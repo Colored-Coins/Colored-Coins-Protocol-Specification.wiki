@@ -47,7 +47,7 @@ A transaction where only asset transfer occurs, no issuance.
 | 32     | SHA256 of [metadata](Asset Metadata) |(*optional*), only when metadata is included<br/>Allows for torrent metadata verification| (1\|**2**) or (1\|**3**) Multisig|
 | 1-7    | [Amount](#amount) of **issued units**   | Encoded with the [Precision Encoding Scheme](Encoding Scheme)|OP_RETURN|
 |2-9 (per<br/>instruction)| [Transfer](Transfer Encoding) instruction| Encoding the flow of assets from inputs to outputs |OP_RETURN|
-| 1      | [Issuance Flag](#issuance-flag)     | In fact only 4 bits are used| OP_RETURN|
+| 1      | [Issuance Flag](#issuance-flag)     | At the moment only 4 bits are used| OP_RETURN|
 
 ## Transfer Transaction Encoding
 
