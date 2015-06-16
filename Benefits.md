@@ -7,7 +7,7 @@ The new colored coins protocol implementation stores asset metadata in torrent f
 There are important advantages to this approach:
 * **Decentralization**
  * **Robustness**: Even if our servers go down, the data is not lost 
- * **Ownership**: No third party *owns* your data
+ * **Ownership**: No one *owns* the data
 * **Provable immutability**: A SHA-256 hash of your metadata is (*optionally*) [stored on the blockchain](Coloring#data-storage). This allows our code to verify that the data received from the torrent file is indeed your data.
 
 # Coherent issuance policy
