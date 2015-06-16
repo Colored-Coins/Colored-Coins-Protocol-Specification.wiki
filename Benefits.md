@@ -8,7 +8,7 @@ There are important advantages to this approach:
 * **Decentralization**
  * **Robustness**: Even if our servers go down, the data is not lost 
  * **Ownership**: No one *owns* the data
-* **Provable immutability**: A SHA-256 hash of your metadata is (*optionally*) [stored on the blockchain](Coloring#data-storage). This allows our code to verify that the data received from the torrent file is indeed your data.
+* **Provable immutability**: A SHA-256 hash of the metadata is (*optionally*) [stored on the blockchain](Coloring#data-storage). This allows our code to verify that the data received from the torrent file is indeed the correct data.
 
 # Coherent issuance policy
 The new colored coins protocol implementation enforces a coherent issuance policy by supporting two types of Assets, locked and unlocked.
