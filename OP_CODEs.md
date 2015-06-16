@@ -27,5 +27,5 @@ The table below lists the (currently available) Colored Coins OP_CODES
 | `0x11`            | SHA256 of metadata in 1(**2**) multisig|T| &#10004; |&#10004;|&#10005;|
 | `0x12`            | SHA1 Torrent info_hash + SHA256 of metadata in 1(**3**) multisig |T|&#10004; |&#10004;|&#10004;||
 | `0x13`            | SHA1 Torrent Hash in OP_RETURN<br/>No SHA256 of metadata|T|&#10004;|&#10005;|&#10005;||Low Security
-| `0x14`            | SHA1 Torrent Hash in OP_RETURN<br/>No SHA256 of metadata<br/>No rules in metadata|T|&#10004;|&#10004;||Low Security, Ignore rules if exist
-| `0x15`            | No Metadata|T|&#10005;|&#10005;|
+| `0x14`            | SHA1 Torrent info_hash in OP_RETURN<br/>No SHA256 of metadata<br/>No rules in metadata|T|&#10004;|&#10005;|&#10005;|Low Security, Ignore rules if exist
+| `0x15`            | No Metadata|T|&#10005;|&#10005;|&#10005;|
