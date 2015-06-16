@@ -1,4 +1,4 @@
-In this section we list some of the benefits of the new implementation of the colored coins protocol.
+In this section we list some of the benefits of the new implementation of the colored coins protocol proposed by Colu.
 
 * [Decentralization](#Decentralization)
 * [Coherent issuance policy](#Coherent issuance policy)
