@@ -16,7 +16,7 @@ Number = Mantis X 10^(Exponent)
 For example 
 * The number `300 million` ==>  `3x10^8` 
 * The number `333 million` ==>  `333x10^6` 
-* The number `300 million and one` ==> `333000001` (no exponent). 
+* The number `300 million and one` ==> `300000001` (no exponent). 
 
 In this scheme 
 * Any integer in the range `0-10,000,000,000,000,000 (10^16)` can be represented with full precision. 
