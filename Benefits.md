@@ -44,17 +44,15 @@ As another example, a coffee shop brand issues each month 1000 units of a free-c
 # Better Performance & efficiency
 
 ## Processing many assets in one transaction
-The new colored coins [protocol implementation](Coloring-Scheme#asset-manipulating-trasnactions) uses a novel encoding for [asset transfer](Transfer Encoding). This encoding allows us to process many assets together in a [single transaction](Coloring-Scheme#asset-processing-capacity-per-transaction) (in some cases up to 18 colors, or more).
+The new colored coins [protocol implementation](Coloring-Scheme#asset-manipulating-transactions) uses a novel encoding for [asset transfer](Transfer Encoding). This encoding allows us to process many assets together in a [single transaction](Coloring-Scheme#asset-processing-capacity-per-transaction) (in some cases up to 18 colors, or more).
 
 ## Low Prices & minimal bloat
 The new colored coins protocol implementation achieves a high level of data compression using the way [asset transfer instructions](Transfer Encoding) and [transfer and issuance amounts](Number Encoding) are encoded. This leads to lowering the price in bitcoins needed to support each asset manipulating transaction as well as reducing blockchain bloat.
 
-
-
 ## Support for zero confirmation transactions
 Bitcoin transaction are confirmed every 10 minutes (on average). Waiting for confirmations gives a poor user experience, especially considering current standards of responsiveness expected from web and mobile applications.
 
-The architecture of the new colored coins protocol implementation allows us to support asset issuance and transfer in **zero confirmations** (and in fact even within the [same transaction](Coloring-Scheme#issuance-transaction-encoding)).
+The architecture of the new colored coins protocol implementation allows us to support asset issuance and transfer in **zero confirmations** (and in fact even within the [same transaction](Coloring-Scheme#issuance-transaction-encoding)), because the [Asset ID](Asset ID) only references the first UTXO in the transaction and **makes no reference to a block**.
 
 While it is true that each confirmation of a Bitcoin transaction increases our confidence in it, for many real world cases involving small amounts of money (a cup of coffee, a movie ticket, etc..) most users and merchants accept zero confirmation transactions.
 
