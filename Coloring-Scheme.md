@@ -27,16 +27,6 @@ In what follows we use the following shorthand notation to denote 1 out of N mul
 (m|N) = m out of N mulitisig address
 ```
 
-In particular, we start by trying to fit everything into the 40 bytes available after the OP_RETURN command (in the future, hopefully, 80 bytes).
-* **Without metadata** there is always have enough room to fit all asset manipulation instructions after the OP_RETURN.
-* **With metadata** we always have the SHA1 torrent info_hash that needs to be recorded on the blockchain.
- * If SHA-256 of the metadata is not required for verification, the SHA1 torrent info_hash is always encoded inside the OP_RETURN.
- * If a SHA-256 of the metadata is required, there cannot be enough room for it **and** the SHA1 torrent info_hash inside the 40 bytes OP_RETURN and therefore the SHA-256 hash must go into a multisig address.
-  * If we have enough room left within the available 40 bytes in the OP_RETURN of the SHA1 torrent info_hash then we use a (1\|**2**) multisig address for storing the SHA-256 of the metadata.
-  * Otherwise, we **cannot** fit the SHA1 torrent info_hash into the OP_RETURN then both the SHA-256 of the metadata and the SHA1 torrent info_hash are encoded in a (1\|**3**) multisig address.
-
-
-
 # [Metadata](Metadata) and Torrent Files
 
 The new colored coins protocol supports adding (arbitrary amounts of) metadata to any colored transaction ([issuance](#issuance-transaction-encoding) or [transfer](#transfer-transaction-encoding)). This metadata is not stored directly on the blockchain but rather in torrent files which give a decentralized way to share and store data. We use the new [DHT](http://www.bittorrent.org/beps/bep_0005.html) **trackerless** torrents that remove the need for a centralized host for torrent file trackers, further supporting decentralization of our protocol.
@@ -46,6 +36,16 @@ In order to account for the (somewhat theoretical) contingency that somehow the 
 The torrent 20 byte SHA1 info_hash referencing the metadata in a colored transaction is recorded on the blockchain using a single [OP_RETURN](#op_return) output (if 40 bytes are enough) or potentially with one additional [(1|**3**) multisignature address](#multisignature-addresses-multisig) when also the SHA-256 metadata hash is included. 
 
 Note that the inclusion of metadata is optional.
+
+### Data Recording logic
+In particular, we start by trying to fit everything into the 40 bytes available after the OP_RETURN command (in the future, hopefully, 80 bytes).
+* **Without metadata** there is always have enough room to fit all asset manipulation instructions after the OP_RETURN.
+* **With metadata** we always have the SHA1 torrent info_hash that needs to be recorded on the blockchain.
+ * If SHA-256 of the metadata is not required for verification, the SHA1 torrent info_hash is always encoded inside the OP_RETURN.
+ * If a SHA-256 of the metadata is required, there cannot be enough room for it **and** the SHA1 torrent info_hash inside the 40 bytes OP_RETURN and therefore the SHA-256 hash must go into a multisig address.
+  * If we have enough room left within the available 40 bytes in the OP_RETURN of the SHA1 torrent info_hash then we use a (1\|**2**) multisig address for storing the SHA-256 of the metadata.
+  * Otherwise, we **cannot** fit the SHA1 torrent info_hash into the OP_RETURN then both the SHA-256 of the metadata and the SHA1 torrent info_hash are encoded in a (1\|**3**) multisig address.
+
 
 # Asset Manipulating Transactions
 The new colored coins protocol implementation uses two types of asset manipulation transactions:
