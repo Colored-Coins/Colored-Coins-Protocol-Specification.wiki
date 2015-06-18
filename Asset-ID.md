@@ -55,3 +55,52 @@ Since locked asset IDs reference a transaction id, any attempt to issue more of 
 
 ### Lock status and the [Rules Engine](Rules Engine)
 Since the new colored coins protocol supports an extra layers of rules it is possible to override the locked status by declaring [Minters](Rules#minters) in the [Metadata](Metadata)
+
+### Example
+As a concrete example, look at the [following transaction](https://bitcoin.toshi.io/api/v0/transactions/84c8cd6d13414210f69201d6df78bd12b5ade17091d1fa0cfcd53fc2938ef252).
+The data fields relevant for the construction of an asset id are marked in bold. We have the transaction_id and index of the utxo (**previous_transaction_hash** and **output_index**) in the case of a [locked asset id](#locked) or the public key (the second part of the script) of the address 16yVP3cQ74DWpHj2CWfTHRbzaU8c5ymo1J to which this UTXO is attributed, in case of an [unlocked asset id](#unlocked).
+<pre>
+{
+  "hash":"84c8cd6d13414210f69201d6df78bd12b5ade17091d1fa0cfcd53fc2938ef252",
+  "version":1,
+  "lock_time":0,
+  "size":225,
+  "inputs":[
+    {
+      "<b>previous_transaction_hash</b>":"15b4b52fdb0b7fd0fd005bf8fa887985635dbec3ee2aad336a22d24eb887e55f",
+      "<b>output_index</b>":1,
+      "amount":26245000,
+      "script":"304402203fea7908daa6c65e08394d9172e1983fc5e70471d50e8d7f0c6536a072e884fa0220271a9610d6d59f2be2b3d98583e77b69efa3ba60473a808b48d961113e34174401 <b>02062c6865ca9aec945eb9bf2856d73d5d3f7899bf5b0a5b8def6d90732a7831fe</b>",
+      "addresses":[
+        "16yVP3cQ74DWpHj2CWfTHRbzaU8c5ymo1J"
+      ]
+    }
+  ],
+  "outputs":[
+    {
+      "amount":14985000,
+      "spent":false,
+      "script":"OP_DUP OP_HASH160 4c51251aa9fc9c55dd594b03b7645e347c55c247 OP_EQUALVERIFY OP_CHECKSIG",
+      "script_hex":"76a9144c51251aa9fc9c55dd594b03b7645e347c55c24788ac",
+      "script_type":"hash160",
+      "addresses":[
+        "17xXZdSSngEpe9CkdwotigRsr3uY7vWZuu"
+      ]
+    },
+    {
+      "amount":11250000,
+      "spent":false,
+      "script":"OP_DUP OP_HASH160 d6cdda1c12e42b356d87419304445b45a0894f72 OP_EQUALVERIFY OP_CHECKSIG",
+      "script_hex":"76a914d6cdda1c12e42b356d87419304445b45a0894f7288ac",
+      "script_type":"hash160",
+      "addresses":[
+        "1LanCu8W2Xz5Wo1b1qrhFRAzUmtwSMUcDJ"
+      ]
+    }
+  ],
+  "amount":26235000,
+  "fees":10000,
+  "confirmations":0,
+  "pool":"memory"
+}
+</pre>
