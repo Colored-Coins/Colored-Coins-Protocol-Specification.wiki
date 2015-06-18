@@ -41,8 +41,8 @@ We start by trying to fit everything into the 40 bytes available after the OP_RE
 * **With metadata** we always have the SHA1 torrent info_hash that needs to be recorded on the blockchain.
  * If SHA-256 of the metadata is not required for verification, the SHA1 torrent info_hash is always encoded inside the OP_RETURN.
  * If a SHA-256 of the metadata is required, there cannot be enough room for it **and** the SHA1 torrent info_hash inside the 40 bytes OP_RETURN and therefore the SHA-256 hash must go into a multisig address.
-  * If we have enough room left within the available 40 bytes in the OP_RETURN of the SHA1 torrent info_hash then we use a (1\|**2**) multisig address for storing the SHA-256 of the metadata.
-  * Otherwise, we **cannot** fit the SHA1 torrent info_hash into the OP_RETURN then both the SHA-256 of the metadata and the SHA1 torrent info_hash are encoded in a (1\|**3**) multisig address.
+    * If we have enough room left within the available 40 bytes in the OP_RETURN of the SHA1 torrent info_hash then we use a (1\|**2**) multisig address for storing the SHA-256 of the metadata.
+    * Otherwise, we **cannot** fit the SHA1 torrent info_hash into the OP_RETURN then both the SHA-256 of the metadata and the SHA1 torrent info_hash are encoded in a (1\|**3**) multisig address.
 
 
 # Asset Manipulating Transactions
