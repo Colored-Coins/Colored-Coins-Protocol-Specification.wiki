@@ -64,7 +64,7 @@ The fact that the new colored coins protocol implementations lends support to [m
 ## Support for thin wallets
 In order to allow colored coins wallets to run on mobile devices, the protocol must be able to verify colored transactions without the need to run a full Bitcoin node. 
 
-Thin Bitcoin wallets, a.k.a [SPV clinets](https://en.bitcoin.it/wiki/Scalability#Simplified_payment_verification) are nodes in the Bitcoin network that do not keep all the blockchain data but instead keep only the block headers and verify that those connect correctly and that the difficulty is high enough so that the chain can be reasonably trusted.
+Thin Bitcoin wallets, a.k.a [SPV clients](https://en.bitcoin.it/wiki/Scalability#Simplified_payment_verification) are nodes in the Bitcoin network that do not keep all the blockchain data but instead keep only the block headers and verify that those connect correctly and that the difficulty is high enough so that the chain can be reasonably trusted.
 Full data (and Merkle branch linking to blocks) are only requested for transactions relevant to the addresses in the wallet, thus using the Merkle tree structure to prove inclusion in a block without needing the full contents of the block.
 In particular, the thin client does not *verify* transaction validity but instead *deduces* that validity from the inclusion in valid blocks of the longest chain.
 
