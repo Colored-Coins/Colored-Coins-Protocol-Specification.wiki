@@ -1,4 +1,4 @@
-# The Colored Coins Protocol
+# The Colored Coins Protocol xx
 1. General
  1. [Home](Home)
  1. [Introduction](Introduction)
