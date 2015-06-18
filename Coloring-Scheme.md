@@ -36,7 +36,7 @@ This metadata is not stored directly on the blockchain but rather in torrent fil
 The torrent 20 byte SHA1 info_hash referencing the metadata is recorded on the blockchain using a single [OP_RETURN](#op_return) output (if 40 bytes are enough) or potentially using a [(1|**3**) multisignature address](#multisignature-addresses-multisig) when also the SHA-256 metadata hash is included.
 
 ### Data Recording logic
-In particular, we start by trying to fit everything into the 40 bytes available after the OP_RETURN command (in the future, hopefully, 80 bytes).
+We start by trying to fit everything into the 40 bytes available after the OP_RETURN command (in the future, hopefully, 80 bytes).
 * **Without metadata** there is always have enough room to fit all asset manipulation instructions after the OP_RETURN.
 * **With metadata** we always have the SHA1 torrent info_hash that needs to be recorded on the blockchain.
  * If SHA-256 of the metadata is not required for verification, the SHA1 torrent info_hash is always encoded inside the OP_RETURN.
