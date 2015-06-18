@@ -29,13 +29,11 @@ In what follows we use the following shorthand notation to denote 1 out of N mul
 
 # [Metadata](Metadata) and Torrent Files
 
-The new colored coins protocol supports adding (arbitrary amounts of) metadata to any colored transaction ([issuance](#issuance-transaction-encoding) or [transfer](#transfer-transaction-encoding)). This metadata is not stored directly on the blockchain but rather in torrent files which give a decentralized way to share and store data. We use the new [DHT](http://www.bittorrent.org/beps/bep_0005.html) **trackerless** torrents that remove the need for a centralized host for torrent file trackers, further supporting decentralization of our protocol.
+The new colored coins protocol supports adding metadata to colored transaction ([issuance](#issuance-transaction-encoding) or [transfer](#transfer-transaction-encoding)). Adding metadata is strictly optional.
 
-In order to account for the (somewhat theoretical) contingency that somehow the torrent data has changed, we added the possibility of recording on the blockchain also a SHA-256 hash of the metadata itself which can be checked against the data loaded from the torrent file thus verifying the metadata integrity.
+This metadata is not stored directly on the blockchain but rather in torrent files which give a decentralized way to share and store data. A SHA-256 hash of the metadata can also be recorded on the blockchain to verify the torrent data integrity and is currently (as long as OP_RETURN is limited to 40 bytes) stored using a multisig address. 
 
-The torrent 20 byte SHA1 info_hash referencing the metadata in a colored transaction is recorded on the blockchain using a single [OP_RETURN](#op_return) output (if 40 bytes are enough) or potentially with one additional [(1|**3**) multisignature address](#multisignature-addresses-multisig) when also the SHA-256 metadata hash is included. 
-
-Note that the inclusion of metadata is optional.
+The torrent 20 byte SHA1 info_hash referencing the metadata is recorded on the blockchain using a single [OP_RETURN](#op_return) output (if 40 bytes are enough) or potentially using a [(1|**3**) multisignature address](#multisignature-addresses-multisig) when also the SHA-256 metadata hash is included.
 
 ### Data Recording logic
 In particular, we start by trying to fit everything into the 40 bytes available after the OP_RETURN command (in the future, hopefully, 80 bytes).
