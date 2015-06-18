@@ -58,10 +58,9 @@ Since the new colored coins protocol supports an extra layers of rules it is pos
 
 ### Example
 As a concrete example, look at the [following transaction](https://bitcoin.toshi.io/api/v0/transactions/84c8cd6d13414210f69201d6df78bd12b5ade17091d1fa0cfcd53fc2938ef252).
-
 The data fields relevant for the construction of an asset id are:
-* [unlocked asset id](#unlocked): Transaction_id and Index of the UTXO (**previous_transaction_hash** and **output_index**).
-* [locked asset id](#locked): The Public key of the credited address 16yVP3cQ74DWpHj2CWfTHRbzaU8c5ymo1J (the second part of the **script**)
+* [Unlocked asset id](#unlocked): Transaction_id and Index of the UTXO (**previous_transaction_hash** and **output_index**).
+* [Locked asset id](#locked): The Public key of the credited address 16yVP... (second part of the **script**)
 
 <pre>
 {
