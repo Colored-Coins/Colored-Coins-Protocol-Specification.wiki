@@ -22,11 +22,19 @@ In general Bitcoin allows [**m out of N** multisignature addresses](http://bitco
 
 Multisignature addresses are not meant to be used for encoding data on the blockchain and have several [disadvantages](Data Storage Methods#1-of-n-multisig-address) in that regard. 
 Since we do not want to put a permanent burden on the memory of nodes in the Bitcoin network we use multisig addresses of the form **1** out of N. This way we can quickly spend that single UTXO (so that miners can remove it from the list of UTXOs) and use the remaining `N-1` public key slots (32 bytes each) to encode data. 
+In what follows we use the following shorthand notation to denote 1 out of N multisig addresses: 
+```
+(m|N) = m out of N mulitisig address
+```
 
-In particular, we use
-* (1\|**2**) multisig address for storing the SHA-256 of the metadata when we can fit the SHA1 torrent info_hash into the OP_RETURN
-* (1\|**3**) multisig address for storing both SHA-256 of the metadata and SHA1 torrent info_hash when we **cannot** fit the SHA1 torrent info_hash into the OP_RETURN
-* In cases where no SHA-256 is required for verification, the SHA1 torrent info_hash is always inside the OP_RETURN
+In particular, we start by trying to fit everything into the 40 bytes available after the OP_RETURN command (in the future, hopefully, 80 bytes).
+* **Without metadata** there is always have enough room to fit all asset manipulation instructions after the OP_RETURN.
+* **With metadata** we always have the SHA1 torrent info_hash that needs to be recorded on the blockchain.
+ * If SHA-256 of the metadata is not required for verification, the SHA1 torrent info_hash is always encoded inside the OP_RETURN.
+ * If a SHA-256 of the metadata is required, there cannot be enough room for it **and** the SHA1 torrent info_hash inside the 40 bytes OP_RETURN and therefore the SHA-256 hash must go into a multisig address.
+  * If we have enough room left within the available 40 bytes in the OP_RETURN of the SHA1 torrent info_hash then we use a (1\|**2**) multisig address for storing the SHA-256 of the metadata.
+  * Otherwise, we **cannot** fit the SHA1 torrent info_hash into the OP_RETURN then both the SHA-256 of the metadata and the SHA1 torrent info_hash are encoded in a (1\|**3**) multisig address.
+
 
 
 # [Metadata](Metadata) and Torrent Files
