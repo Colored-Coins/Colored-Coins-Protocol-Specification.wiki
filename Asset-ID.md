@@ -58,11 +58,11 @@ Since the new colored coins protocol supports an extra layers of rules it is pos
 
 ### Example
 The data fields relevant for the construction of an asset id are:
-* [Unlocked asset id](#unlocked): Transaction_id and Index of the UTXO (**previous_transaction_hash** and **output_index**).
-* [Locked asset id](#locked): The Public key of the credited address 16yVP... (second part of the **script**)
-
-As a concrete example, look at the following [transaction](https://bitcoin.toshi.io/api/v0/transactions/84c8cd6d13414210f69201d6df78bd12b5ade17091d1fa0cfcd53fc2938ef252):
-
+* [Unlocked asset id](#unlocked): **Transaction_id** and **index** of the UTXO 
+* [Locked asset id](#locked): The **Public key** of the credited address
+As an example, look at the following [transaction](https://bitcoin.toshi.io/api/v0/transactions/84c8cd6d13414210f69201d6df78bd12b5ade17091d1fa0cfcd53fc2938ef252):
+If we were to build an unlocked asset id we would be interested in the Transaction_id and index corresponding to the fields **previous_transaction_hash** and **output_index** below.
+If on the other had we were to build a locked asset id, we would locate the public key of the credited address ('16yVP3cQ74DWpHj2CWfTHRbzaU8c5ymo1J' in this case) in second part of the **script**.
 
 <pre>
 {
