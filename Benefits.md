@@ -52,12 +52,11 @@ The new colored coins protocol implementation achieves a high level of data comp
 ## Support for zero confirmation transactions
 Bitcoin transaction are confirmed every 10 minutes (on average). Waiting for confirmations gives a poor user experience, especially considering current standards of responsiveness expected from web and mobile applications.
 
-The architecture of the new colored coins protocol implementation allows us to support asset issuance and transfer in **zero confirmations** (and in fact even within the [same transaction](Coloring-Scheme#issuance-transaction-encoding)), because the [Asset ID](Asset ID) only references the first UTXO in the transaction and **makes no reference to a block**.
+The architecture of the new colored coins protocol implementation allows us to support asset issuance and transfer in **zero confirmations** (and in fact even within the [same transaction](Coloring-Scheme#issuance-transaction-encoding)), because the [Asset ID](Asset ID) only references the first UTXO in the transaction and makes no reference to a block.
 
-While it is true that each confirmation of a Bitcoin transaction increases our confidence in it, for many real world cases involving small amounts of money (a cup of coffee, a movie ticket, etc..) most users and merchants accept zero confirmation transactions.
+While it is true that each confirmation of a Bitcoin transaction increases our confidence in it, for many real world cases involving small amounts of money (a cup of coffee, a movie ticket, etc..) most users and merchants accept zero confirmation transactions. The fact that the new colored coins protocol implementations lends support to [manipulating assets in zero confirmation](Asset%20ID#asset-ids-and-bitcoin-confirmations) is a big boon for user experience. 
 
-The fact that the new colored coins protocol implementations lends support to [manipulating assets in zero confirmation](Asset%20ID#asset-ids-and-bitcoin-confirmations) is a big boon for user experience.
-
+As with standard Bitcoin transactions, certain users may decide to consider an asset as *valid for their business purpose* only if it has at least some number of confirmations. The colored coins software itself does not enforce that restriction.
 
 ## Support for thin wallets
 In order to allow colored coins wallets to run on mobile devices, the protocol must be able to verify colored transactions without the need to run a full Bitcoin node. 
