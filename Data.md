@@ -1,10 +1,18 @@
 # Data
 This part of the metadata includes optional static data fields. Currently the colored coins implementation recognizes the following keys:
 
-## The Asset ID
+## Asset ID
 Including the [Asset ID](Asset ID) is optional but can expedite processing.
+## Asset Type
+A general "category" of the asset
 ## Asset Name
 A free string 
+## Asset Symbol
+A short name for the asset like $ is for USD currency
+## Asset Icon
+Asset icon to display, format represents how to display the data of the icon i.e. {format: 'URL', data: 'http://example.com/img.png'} will get the icon from the URL and {format: 'base64', data: 'base64LNFLKNLKSDnFLWnF....'} will display the data directly as an image
+## Asset Image
+Image associated with asset formatting is the same as Asset Icon
 ## Asset Genesis
 This field is required only upon re-issuance of an asset by a [minter](Rules#minters), regardless of whether the asset is [locked or unlocked](Benefits#coherent-issuance-policy). 
 The genesis field stores the block and transaction ids of the issuance transaction.
@@ -24,4 +32,4 @@ That legal document file can be hosted on the issuer's company website and linke
 Both issuers and holders of an asset can thus refer unambiguously to the original contract against which the asset was issued.
 
 ## User data
-A free data field to be used by the issuer
+Array of key:value objects is expected in order to allow client side to display said data, however this field will accept any object in it.
