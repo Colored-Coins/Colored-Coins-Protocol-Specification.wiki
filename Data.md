@@ -10,7 +10,10 @@ A free string
 ## Asset Symbol
 A short name for the asset like $ is for USD currency
 ## Asset Icon
-Asset icon to display, format represents how to display the data of the icon i.e. {format: 'URL', data: 'http://example.com/img.png'} will get the icon from the URL and {format: 'base64', data: 'base64LNFLKNLKSDnFLWnF....'} will display the data directly as an image
+Asset icon to display, format represents how to display the data of the icon 
+example:
+``` {format: 'URL', data: 'http://example.com/img.png'}
+will get the icon from the URL and {format: 'base64', data: 'base64LNFLKNLKSDnFLWnF....'} will display the data directly as an image
 ## Asset Image
 Image associated with asset formatting is the same as Asset Icon
 ## Asset Genesis
