@@ -19,23 +19,27 @@ Generally, the data section consists of various static data fields while the rul
 
 Currently only the following keys are recognized by the colored coins software:
 
-```
+```js
 {
   data: {
     Asset_ID: String,
+    Asset_type: String,
     Asset_name: String,
+    Asset_symbol: String, // a short name like $ is to USD
+    Asset_icon: {format: 'base64/URL/svg', data: String }, // format represents how to display the data of the icon i.e. {format: 'URL', data: 'http://example.com/img.png'} will get the icon from the URL and {format: 'base64', data: 'base64LNFLKNLKSDnFLWnF....'} will display the data directly as an image
+    Asset_image: {format: 'base64/URL/svg', data: String },
     Asset_Genesis: {block, tx},
     Issuer: String,
     Description: String,
     URLs: [{name,url,data_hash}],
-    user_data: {}
-	}
+    user_data: [{key: value}] // an array of key value pairs
+  },
   rules: {
     fees: [{}],
     expiration: {},
     minters: [{}],
     holders: [{}]	
-        }
+  }
 }
 ```
 All the above keys are optional (except for `Asset_Genesis` in case of [re-issuance by minters](Rules#Minters)).
