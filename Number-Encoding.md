@@ -31,14 +31,19 @@ In the following table we list the amount of bytes used to store a number based 
 
 | Bytes  | Max Precision Digits |Mantissa Bits|Exponent Bits| 
 | :----: |:--------------------:|:---------:|:-----------:|
-| 1      | 0-31 (actual numbers)| 5         | 0           | 
+| 1      | 0-31*                | 5         | 0           | 
 | 2      | 2                    | 9         | 4           |
 | 3      | 5                    | 17        | 4           |
 | 4      | 7                    | 25        | 4           |
 | 5      | 10                   | 34        | 3           |
 | 6      | 12                   | 42        | 3           | 
-| 7      | 16                   | 54        | 0           |
+| 7**    | 16                   | 54        | 0           |
 
+
+```
+* These are actual numbers, not precision digits
+** Since we only used 7 options we have an extra bit that we add to the Mantissa, thus getting to 54 bits
+```
 The derivation of this table is straightforward (you can use [these few lines of ruby code](https://gist.github.com/assafshomer/88053ae92db4446f23a1) to reproduce it)
 
 Basically the logic is the following. Given a number of bytes
