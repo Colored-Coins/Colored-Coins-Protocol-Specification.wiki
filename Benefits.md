@@ -5,17 +5,15 @@ In this section we list some of the benefits of the new implementation of the co
 * [Better Performance & efficiency](#better-performance--efficiency)
 * [Smart Contracts capabilities](#smart-contracts-capabilities)
 
-
-
 # Better metadata handling
 This protocol specifies for the first time, a clear method of creating and storing the metadata for colored coins transaction:
-## Use of Torrent files
+## Using Torrents
 Until now, smart assets that were built on the Bitcoin Blockchain, used other Blockchains to hold the metadata or stored it in a centralized DB. Colored coins new rule engine will automatically store the metadata in torrents, where they can be freely accessed and verified.
 There are important advantages to this approach:
 * **Decentralization**
  * **Robustness**: Even if our servers go down, the data is not lost 
  * **Ownership**: No one *owns* the data
-* **Provable immutability**: A SHA-256 hash of the metadata is (*optionally*) [stored on the blockchain](Coloring-Scheme#data-storage). This allows our code to verify that the data received from the torrent file is indeed the correct data.
+* **Provable immutability**: A SHA-256 hash of the metadata is (*optionally*) [stored on the blockchain](Coloring-Scheme#data-storage). This allows our code to verify that the data loaded using torrents is indeed the correct data.
 
 ## Metadata on every colored transaction
 The new colored coins protocol implementation allows for adding asset metadata on every transaction, not only during issuance,  which is very useful when not all the relevant data is present at the moment of issuance.
