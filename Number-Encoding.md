@@ -39,7 +39,7 @@ In the following table we list the amount of bytes used to store a number based 
 | 6      | 12                   | 42        | 3           | 
 | 7      | 16                   | 54        | 0           |
 
-The derivation of the data in this table is straightforward (you can use [these few lines of ruby code](https://gist.github.com/assafshomer/88053ae92db4446f23a1) to reproduce it)
+The derivation of this table is straightforward (you can use [these few lines of ruby code](https://gist.github.com/assafshomer/88053ae92db4446f23a1) to reproduce it)
 
 Basically the logic is the following. Given a number of bytes
 * 3 bits are reserved for encoding the number of available bytes
