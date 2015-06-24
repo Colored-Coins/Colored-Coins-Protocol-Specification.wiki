@@ -27,13 +27,11 @@ In what follows we use the following shorthand notation to denote 1 out of N mul
 (m|N) = m out of N mulitisig address
 ```
 
-# [Metadata](Metadata) and Torrents
+# [Metadata](Metadata) and [Torrents](Metadata#torrents)
 
-The new colored coins protocol supports adding metadata to colored transaction ([issuance](#issuance-transaction-encoding) or [transfer](#transfer-transaction-encoding)). Adding metadata is strictly optional.
+The new colored coins protocol supports adding (potentially unlimited amounts of) metadata to colored transaction ([issuance](#issuance-transaction-encoding) or [transfer](#transfer-transaction-encoding)). Adding metadata is strictly optional.
 
-This metadata is not stored directly on the blockchain but rather stored in plain JSON format using torrents which give a decentralized way to share and store data. A SHA-256 hash of the metadata can also be recorded on the blockchain to verify the torrent data integrity and is currently (as long as OP_RETURN is limited to 40 bytes) stored using a multisig address. 
-
-The torrent 20 byte SHA1 info_hash referencing the metadata is recorded on the blockchain using a single [OP_RETURN](#op_return) output (if 40 bytes are enough) or potentially using a [(1|**3**) multisignature address](#multisignature-addresses-multisig) when also the SHA-256 metadata hash is included.
+The metadata is not stored directly on the blockchain but rather stored in plain JSON format using torrents. [Torrents](https://en.wikipedia.org/wiki/BitTorrent) give a decentralized way to share and store data. 
 
 ### Data Recording logic
 We start by trying to fit everything into the 40 bytes available after the OP_RETURN command (in the future, hopefully, 80 bytes).
