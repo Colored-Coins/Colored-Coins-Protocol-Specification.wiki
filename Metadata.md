@@ -1,14 +1,15 @@
 # Metadata and Torrents
 
-The new colored coins protocol supports adding (arbitrary amounts of) metadata to any colored transaction ([issuance](Coloring Scheme#issuance-transaction-encoding) or [transfer](Coloring Scheme#transfer-transaction-encoding)). The metadata is in plain JSON format and it's inclusion is **optional**. 
+The new colored coins protocol supports adding (potentially arbitrary amounts of) metadata to any colored transaction ([issuance](Coloring Scheme#issuance-transaction-encoding) or [transfer](Coloring Scheme#transfer-transaction-encoding)). The metadata is in plain JSON format and it's inclusion is **optional**. 
 
-When metadata is included it is not stored directly on the blockchain but rather using torrents which give a decentralized way to share and store data. We use the new [DHT](http://www.bittorrent.org/beps/bep_0005.html) **trackerless** torrents that remove the need for a centralized host for torrent file trackers, further supporting decentralization of our protocol.
+When metadata is included it is not stored directly on the blockchain but rather using [torrents](https://en.wikipedia.org/wiki/BitTorrent) which give a decentralized way to share and store data. We use the new [DHT](http://www.bittorrent.org/beps/bep_0005.html) **trackerless** torrents that remove the need for a centralized host for torrent file trackers, further supporting decentralization of our protocol.
 
-In order to account for the (somewhat theoretical) contingency that somehow the torrent data has changed, we added the possibility of recording on the blockchain also a SHA-256 hash of the metadata itself which can be checked against the data loaded from the torrent file thus verifying the metadata integrity.
+The BitTorrent protocol uses a SHA1 hash to reference the file that stores the actual data. This 20 byte SHA1 **info_hash** is recorded on the blockchain.
+Because SHA1 hashes are no longer considered cryptographically secure this opens up the (somewhat theoretical) possibility that a preimage attack on the torrent info_hash can cause us to load the wrong data from torrents. We provide a simple counter measure to deal with this possibility. The protocol supports recording an additional SHA-256 hash of the metadata on the blockchain. This way we can verify the torrent data integrity before using it. Including the SHA-256 hash of the metadata is optional and metadata recorded on the blockchain without the additional SHA2 for verification can be considered to be of lower security.
 
 The torrent 20 byte SHA1 info_hash referencing the metadata in a colored transaction is currently recorded on the blockchain using a single [OP_RETURN](Coloring Scheme#op_return) output (if 40 bytes are enough) or potentially with one additional [(1|**3**) multisignature address](Coloring Scheme#multisignature-addresses-multisig) when also the SHA-256 metadata hash is included. 
 
-In the future when the Bitcoin network starts accepting **80** bytes OP_RETURN, we may also include both the SHA1 torrent info_hash and the SHA-256 metadata hash with a single OP_RETURN.
+The SHA-256 hash of the metadata is currently (as long as OP_RETURN is limited to 40 bytes) stored using a multisig address. In the future when the Bitcoin network starts accepting **80** bytes OP_RETURN, we may also include both the SHA1 torrent info_hash and the SHA-256 metadata hash with a single OP_RETURN.
 
 # Metadata Structure
 Metadata support is one of the new novelties introduced by the new colored coins protocol.
