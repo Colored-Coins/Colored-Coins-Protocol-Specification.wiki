@@ -32,9 +32,7 @@ Uses 13 bits, thus allowing to specify output ranges as big as 0-8191. Useful fo
 ### Amount
 Specifies the amount of units (or percentage of units if percent = 1) to be transferred. 
 * Percent = 0: Amount is a signed integer encoded in our [precision encoding scheme](Number Encoding) and requiring 1-7 bytes of memory, depending on the number.
-* Percent = 1: An integer between 1 and 100, requiring 1 byte of memory.
-
-**TODO** are percents integral or can we specify fractional percents?
+* Percent = 1: The integer represents percents (with some precision after the decimal point).
 
 #### Note on Memory Consumption
 Note that the total memory requirement for encoding the Skip+Range+Percent+Output of each transfer instruction is exactly 1 or 2 bytes (depending on whether Range is 0 or 1). Therefore, each transfer instruction requires between 2 to 9 bytes, depending on the Amount.
