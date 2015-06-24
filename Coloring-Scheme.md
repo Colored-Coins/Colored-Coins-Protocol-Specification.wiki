@@ -60,7 +60,7 @@ A transaction where only asset transfer occurs, no issuance.
 | 1      | **Issuance** [OP_CODEs](OP_CODEs)| | OP_RETURN |
 | 20     | SHA1 Torrent Hash | (*optional*), only when metadata is included| OP_RETURN<br/> or (1\|**3**) Multisig |
 | 32     | SHA256 of [metadata](Metadata) |(*optional*), only when metadata is included<br/>Allows for torrent metadata verification| (1\|**2**) or (1\|**3**) Multisig|
-| 1-7    | [Amount](#amount) of **issued units**   | Encoded with the [Encoding Scheme](Encoding Scheme)|OP_RETURN|
+| 1-7    | [Amount](#amount) of **issued units**   | Encoded with the [Encoding Scheme](Number Encoding)|OP_RETURN|
 |2-9 (per<br/>instruction)| [Transfer](Transfer Encoding) instruction| Encoding the flow of assets from inputs to outputs |OP_RETURN|
 | 1      | [Issuance Flag](#issuance-flag)     | At the moment only 4 bits are used| OP_RETURN|
 
@@ -77,7 +77,7 @@ A transaction where only asset transfer occurs, no issuance.
 
 #### Amount
 
-The number of issued units. A signed integer ranging from `1..10,000,000,000,000,000 (10^16)` encoded with our [Encoding Scheme](#Encoding Scheme).
+The number of issued units. A signed integer ranging from `1..10,000,000,000,000,000 (10^16)` encoded with our [Encoding Scheme](#Number Encoding).
 
 `Relevant only in the case of an issuance transaction`
 
