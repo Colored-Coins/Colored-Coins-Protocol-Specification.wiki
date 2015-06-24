@@ -24,7 +24,7 @@ Multisignature addresses are not meant to be used for encoding data on the block
 Since we do not want to put a permanent burden on the memory of nodes in the Bitcoin network we use multisig addresses of the form **1** out of N. This way we can quickly spend that single UTXO (so that miners can remove it from the list of UTXOs) and use the remaining `N-1` public key slots (32 bytes each) to encode data. 
 In what follows we use the following shorthand notation to denote 1 out of N multisig addresses: 
 ```
-(m|N) = m out of N mulitisig address
+(1|N) = 1 out of N mulitisig address
 ```
 
 # [Metadata](Metadata) and [Torrents](Metadata#torrents)
