@@ -21,6 +21,9 @@ An example of such an address is
 ```
 UN5VtibjhzPBet9HVi8bJLAnZUvGDyP7bN
 ```
+
+Note that this definition of an unlocked asset assumes that we are dealing with a classic [pay to pubkey hash](https://en.bitcoin.it/wiki/Transaction#Pay-to-PubkeyHash) output. Currently the protocol does not support more general types of inputs, e.g. using [pay to script hash](https://en.bitcoin.it/wiki/Transaction#Pay-to-Script-Hash).
+
 ## Locked Asset IDs
 Locked asset IDs look similar to Bitcoin addresses, except instead of starting with the number **1** start with the capital letter **L**.
 
