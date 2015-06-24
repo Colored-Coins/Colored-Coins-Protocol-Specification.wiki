@@ -14,5 +14,6 @@
     1. [Data](Data)
     1. [Rules](Rules)
 1. Miscellaneous
+ 1. [Faq](Faq)
  1. [Data Storage Methods](Data Storage Methods)
 
