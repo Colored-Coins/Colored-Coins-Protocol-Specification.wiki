@@ -41,8 +41,8 @@ In the following table we list the amount of bytes used to store a number based 
 
 
 ```
-* These are actual numbers, not precision digits
-** Since we only used 7 options we have an extra bit that we add to the Mantissa, thus getting to 54 bits
+* These are actual numbers, not precision digits.
+** Since we only used 7 options we have an extra bit in the byte that encodes the number of bytes. We add that to the Mantissa, thus getting to a total of 54 bits in this case.
 ```
 The derivation of this table is straightforward (you can use [these few lines of ruby code](https://gist.github.com/assafshomer/88053ae92db4446f23a1) to reproduce it)
 
