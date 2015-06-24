@@ -12,9 +12,9 @@ At the moment of writing, the Bitcoin network accepts transactions with *at most
 ```
  OP_RETURN <up to 40 bytes of arbitrary data>
 ```
-where the data is currently limited to 40 bytes (but it is quiet possible that in the near future 80 bytes will be allowed).
+where the data is currently limited to **40** bytes (but it is quiet possible that in the near future **80** bytes will be allowed).
 
-All asset manipulation data is [stored](#asset-manipulating-transactions) after the OP_RETURN command. However, since the protocol supports adding arbitrary amounts of [metadata](Metadata) stored in [Torrent files](Benefits#use-of-torrent-files) we may need extra room to store the SHA1 torrent info_hash and (optionally) the SHA-256 of the metadata itself to allow verification of the torrent data.
+All asset manipulation data is [stored](#asset-manipulating-transactions) after the OP_RETURN command. However, since the protocol supports adding arbitrary amounts of [metadata](Metadata) stored in [Torrents](#metadata-and-torrents) we may need extra room to store the SHA1 torrent info_hash and (optionally) the SHA-256 of the metadata itself to allow verification of the torrent data.
 In those cases we encode the remaining data in an extra multisig output.
 
 ### Multisignature Addresses (multisig)
