@@ -12,7 +12,10 @@ Because SHA1 hashes are no longer considered cryptographically secure this opens
 ## Torrent Blockchain Record
 The torrent 20 byte SHA1 info_hash referencing the metadata in a colored transaction is currently recorded on the blockchain using a single [OP_RETURN](Coloring Scheme#op_return) output (if 40 bytes are enough) or potentially with one additional [(1|**3**) multisignature address](Coloring Scheme#multisignature-addresses-multisig) when also the SHA-256 metadata hash is included. 
 
-When a SHA-256 hash of the metadata is included for additional security, it is currently (as long as OP_RETURN is limited to 40 bytes) recorded on the blockchain using a [(1|2) or (1|3) multisig address](Coloring-Scheme#multisignature-addresses-multisig), depending on [circumstance](Coloring%20Scheme#data-recording-logic). In the future when the Bitcoin network starts accepting **80** bytes OP_RETURN, we may also include both the SHA1 torrent info_hash and the SHA-256 metadata hash with a single OP_RETURN.
+When a SHA-256 hash of the metadata is included for additional security, it is currently (as long as OP_RETURN is limited to 40 bytes) recorded on the blockchain using a [(1|2) or (1|3) multisig address](Coloring-Scheme#multisignature-addresses-multisig), depending on [circumstance](Coloring%20Scheme#data-recording-logic). 
+
+### 80 bytes OP_RETURN
+In the future, when the Bitcoin network starts accepting **80** bytes OP_RETURN, we may also include both the SHA1 torrent info_hash and the SHA-256 metadata hash with a single OP_RETURN. In that case it may be beneficial to further compress the SHA-256 using an additional RIPEMD-160 so that also the SHA2 blockchain record size is limited to 20 bytes.
 
 # Metadata Structure
 Metadata support is one of the new novelties introduced by the new colored coins protocol.
