@@ -22,12 +22,12 @@ In this scheme
 * Any integer in the range `0-10,000,000,000,000,000 (10^16)` can be represented with full precision. 
 * The least amount of memory (1 byte) is used when storing small numbers (0..31) 
 * Next in line (requiring 2 bytes) are round numbers, namely numbers that require no more than 2 non zero digits to express with full precision (e.g. `10^16` or 33 trillion or 99 but not 666).
-In the following table we list the amount of bytes used to store a number based on the number of significant digits required to express it in full precision.
 
 Given a specific breakdown of bits for storing the Mantissa and bits for storing the Exponent the larget number that can be represented is
 ```
 Number=2^(Mantissa bits-1) X 10^(2^(Exponent bits-1))
 ```
+In the following table we list the amount of bytes used to store a number based on the number of significant digits required to express it in full precision.
 
 | Bytes  | Max Precision Digits |Mantissa Bits|Exponent Bits| 
 | :----: |:--------------------:|:---------:|:-----------:|
