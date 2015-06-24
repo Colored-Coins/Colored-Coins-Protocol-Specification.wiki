@@ -27,7 +27,7 @@ Specify the target output (or range of outputs) of the transfer.
 * Range = 0: Make the transfer to the output of the specified index. 
 Uses 5 bits, thus allowing to specify any output index between 0 and 31. 
 * Range = 1: Make the **same transfer** to **all outputs** up to the specified index.
-Uses 13 bits, thus allowing to specify output ranges as big as 0-8191. Useful for Mass activities such as dividend payout to shareholders.  
+Uses 13 bits, thus allowing to specify output ranges as big as 0-8191. Useful for Mass activities such as a sending a Christmas present coupon to all the employees in a company.  
 
 ### Amount
 Specifies the amount of units (or percentage of units if percent = 1) to be transferred. 
