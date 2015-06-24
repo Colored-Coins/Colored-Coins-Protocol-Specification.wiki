@@ -21,7 +21,7 @@ In those cases we encode the remaining data in an extra multisig output.
 In general Bitcoin allows [**m out of N** multisignature addresses](http://bitcoin.stackexchange.com/questions/3718/what-are-multi-signature-transactions) with `m<N` such that `m` signatures are needed in order to redeem the script.
 
 Multisignature addresses are not meant to be used for encoding data on the blockchain and have several [disadvantages](Data Storage Methods#1-of-n-multisig-address) in that regard. 
-Since we do not want to put a permanent burden on the memory of nodes in the Bitcoin network we use multisig addresses of the form **1** out of N. This way we can quickly spend that single UTXO (so that miners can remove it from the list of UTXOs) and use the remaining `N-1` public key slots (32 bytes each) to encode data. 
+Since we do not want to put a permanent burden on the memory of nodes in the Bitcoin network we use multisig addresses of the form **1** out of N. This way we can quickly spend that single UTXO (so that miners can remove it from the list of UTXOs kept in memory) and use the remaining `N-1` public key slots (32 bytes each) to encode data. 
 In what follows we use the following shorthand notation to denote 1 out of N multisig addresses: 
 ```
 (1|N) = 1 out of N mulitisig address
