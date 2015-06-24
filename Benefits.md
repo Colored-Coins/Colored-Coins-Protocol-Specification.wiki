@@ -72,9 +72,9 @@ In particular, miners **do not verify the colored aspects of transactions**. The
 Thus, SPV support for colored coins is subtle and the differences between color aware SPV clients depend on how much extra data must be kept, and how it is handled by the client in order to process and verify colored transactions. 
 
 There are a few possibilities:
-* The worst case scenario is keeping the full history of all the transaction supported by the colored coin protocol
-* Next is the option of keeping all data about the blocks that are relevant to all the assets that you happen to own in your wallet
-* The least expensive option, and the one used by the new colored coin implementation is that of keeping only all data about blocks relevant to colored transactions that your wallet takes part in. The thin client will then backtrack through blocks all the way to asset issuance and keep only that data.
+* The worst case scenario is keeping the full history of all transactions supported by the colored coin protocol, regardless of whether or not those transactions have anything to do with the assets in your wallet.
+* Next is the option of keeping the full history a transactions relevant to assets in the wallet, regardless of whether those transactions involve addresses owned by the wallet. For example, say 100 units of an asset are issued. 50 units are sent to an address owned by the wallet and 50 to an address that is not owned by the wallet. In the case at hand the wallet will keep full data about the subgraph of transactions originating from the 50 units sent to the *other* address. 
+* The least expensive option, and the one used by the new colored coin implementation is that of keeping full history only about transactions involving addresses owned by the wallet. The thin client will backtrack through blocks all the way to each asset issuance and keep only that data. In other words, the wallet just needs to know the subgraph of transactions that lead directly to the assets in the wallet.
 
 
 # Smart Contracts capabilities
