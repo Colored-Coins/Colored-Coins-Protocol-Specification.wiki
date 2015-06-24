@@ -77,7 +77,7 @@ A transaction where only asset transfer occurs, no issuance.
 
 #### Amount
 
-The number of issued units. A signed integer ranging from `1..10,000,000,000,000,000 (10^16)` encoded with our [Encoding Scheme](#Number Encoding).
+The number of issued units. A signed integer ranging from `1..10,000,000,000,000,000 (10^16)` encoded with our [Encoding Scheme](Number Encoding).
 
 `Relevant only in the case of an issuance transaction`
 
