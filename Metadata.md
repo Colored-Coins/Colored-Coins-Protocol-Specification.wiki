@@ -9,6 +9,7 @@ The BitTorrent protocol uses a SHA1 hash to reference the file that stores the a
 ## BitTorrent, SHA1 and Security
 Because SHA1 hashes are no longer considered cryptographically secure this opens up the (somewhat theoretical) possibility that a preimage attack on the torrent info_hash can cause us to load the wrong data from torrents. We provide a simple counter measure to deal with this possibility. The protocol supports recording an additional SHA-256 hash of the metadata on the blockchain. This way we can verify the torrent data integrity before using it. Including the SHA-256 hash of the metadata is optional and metadata recorded on the blockchain without the additional SHA2 for verification can be considered to be of lower security.
 
+## Torrent Blockchain Record
 The torrent 20 byte SHA1 info_hash referencing the metadata in a colored transaction is currently recorded on the blockchain using a single [OP_RETURN](Coloring Scheme#op_return) output (if 40 bytes are enough) or potentially with one additional [(1|**3**) multisignature address](Coloring Scheme#multisignature-addresses-multisig) when also the SHA-256 metadata hash is included. 
 
 The SHA-256 hash of the metadata is currently (as long as OP_RETURN is limited to 40 bytes) stored using a multisig address. In the future when the Bitcoin network starts accepting **80** bytes OP_RETURN, we may also include both the SHA1 torrent info_hash and the SHA-256 metadata hash with a single OP_RETURN.
