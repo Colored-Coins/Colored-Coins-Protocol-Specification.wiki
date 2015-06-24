@@ -5,7 +5,7 @@ The new colored coins protocol uses two types of Bitcoin OP_CODES to store asset
 * [OP_RETURN](#op_return) outputs
 * [Multisignature](#multisignature-addresses-multisig) addresses *(optional)*
 
-### OP_RETURN
+## OP_RETURN
 Soon after the advent of Bitcoin, users started to look for [ways to embed data on the Bitcoin Blockchain](Data Storage Methods), some of which were less than ideal from the Bitcoin network's perspective. To accommodate that need, support for a new OP_CODE was added. This OP_CODE called [OP_RETURN](http://bitzuma.com/posts/op-return-and-the-future-of-bitcoin/) was especially designed for storing **small** amounts of arbitrary data on the Bitcoin blockchain.
 
 At the moment of writing, the Bitcoin network accepts transactions with *at most one* OP_RETURN output of the form
@@ -17,7 +17,7 @@ where the data is currently limited to **40** bytes (but it is quiet possible th
 All asset manipulation data is [stored](#asset-manipulating-transactions) after the OP_RETURN command. However, since the protocol supports adding arbitrary amounts of [metadata](Metadata) stored in [Torrents](#metadata-and-torrents) we may need extra room to store the SHA1 torrent info_hash and (optionally) the SHA-256 of the metadata itself to allow verification of the torrent data.
 In those cases we encode the remaining data in an extra multisig output.
 
-### Multisignature Addresses (multisig)
+## Multisignature Addresses (multisig)
 In general Bitcoin allows [**m out of N** multisignature addresses](http://bitcoin.stackexchange.com/questions/3718/what-are-multi-signature-transactions) with `m<N` such that `m` signatures are needed in order to redeem the script.
 
 Multisignature addresses are not meant to be used for encoding data on the blockchain and have several [disadvantages](Data Storage Methods#1-of-n-multisig-address) in that regard. 
@@ -27,13 +27,13 @@ In what follows we use the following shorthand notation to denote 1 out of N mul
 (1|N) = 1 out of N mulitisig address
 ```
 
-# [Metadata](Metadata) and [Torrents](Metadata#torrents)
+## [Metadata](Metadata) and [Torrents](Metadata#torrents)
 
 The new colored coins protocol supports adding (potentially unlimited amounts of) metadata to colored transaction ([issuance](#issuance-transaction-encoding) or [transfer](#transfer-transaction-encoding)). Adding metadata is strictly optional.
 
 The metadata is not stored directly on the blockchain but rather stored in plain JSON format using torrents. [Torrents](https://en.wikipedia.org/wiki/BitTorrent) give a decentralized way to share and store data. 
 
-# Blockchain Data Recording logic
+## Blockchain Data Recording logic
 We start by trying to fit everything into the 40 bytes available after the OP_RETURN command (in the future, hopefully, 80 bytes).
 * **Without metadata** there is always have enough room to fit all asset manipulation instructions after the OP_RETURN.
 * **With metadata** we always have the SHA1 torrent info_hash that needs to be recorded on the blockchain.
