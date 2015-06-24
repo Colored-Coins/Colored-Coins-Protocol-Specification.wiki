@@ -37,7 +37,7 @@ In the following table we list the amount of bytes used to store a number based 
 | 4      | 7                    | 25        | 4           |
 | 5      | 10                   | 34        | 3           |
 | 6      | 12                   | 42        | 3           | 
-| 7**    | 16                   | 54        | 0           |
+| 7      | 16                   | 54**      | 0           |
 
 
 ```
