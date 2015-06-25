@@ -17,12 +17,12 @@ Roughly you should think of those numbers as designating:
 * `1` : Limited privilege
 * `2` : Admin (Open)
 
-# Fees "Asset Affiliation"
+# Fees
 
 ### Description
 
 Determines if there should be a fee when an Asset is transferred and what address should receive the fee,
-there could be multiple fee rules for one asset. 
+there could be multiple fee rules for one asset. One can think of this rule as facilitating **Asset Affiliation**.
 
 ### Default
 By default the fees rule is empty and the rule is [open](#inheritance). 
@@ -30,7 +30,7 @@ By default the fees rule is empty and the rule is [open](#inheritance).
 ### Params
 The Fees rule can accept an array of JSON objects each specifying the following parameters:
 * **amount**: The amount of units of the relevant asset that must be payed to the address
-* **address**: The Bitcoin address to which the amount must be transfered
+* **address**: The Bitcoin address to which the amount must be transferred
 * **asset_id**: The [Asset ID](Asset ID) of the asset the fee should be payed with.
 
 Note: `asset_id = 1` will be reserved for the native token (e.g. bitcoins on the Bitcoin network). 
@@ -43,7 +43,8 @@ Note: `asset_id = 1` will be reserved for the native token (e.g. bitcoins on the
 
 ### Use case
 Creating a decentralized secondary marketplace for some assets (e.g. ticketing) has a problematic business model. When creating an asset and selling it in the market the issuer looses control over the market and receives no fees when the asset is being transferred between users. 
-This rule will allow companies to use the security mechanism of the blockchain to eliminate fraud while still gaining from each transaction being made outside of the companies centralized database. 
+This rule will allow companies to use the security mechanism of the blockchain to eliminate fraud while still gaining from each transaction being made outside of the companies centralized database.
+ 
 
 # Expiration
 ### Description
