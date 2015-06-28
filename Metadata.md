@@ -29,13 +29,13 @@ Currently only the following keys are recognized by the colored coins software:
 ```js
 {
   data: {
-    assetId (string, optional): assetId string,
-    assetName (string, optional): Name of the asset,
-    assetGenesis (string, optional): block + tx of the genisis for this asset,
-    issuer (string, optional): Name of the asset issuer,
-    description (string, optional): String that describes the asset,
-    urls (array[urlItem], optional): section used only if the transaction is a reissueance trasaction,
-    user_data: [{key, value, type}] // an array of key value type objects {key: "field_name", value: "field_value", type: "field_type"}
+    assetId: String,
+    assetName: String,
+    assetGenesis: String, // block + tx of the genisis for this asset
+    issuer: String, // Name of the asset issuer
+    description: String,
+    urls: array[urlItem], // array of urlItems
+    userData : [{key, value, type}] // an array of key value type objects {key: "field_name", value: "field_value", type: "field_type"}
   },
   rules: {
     fees: [{}],
@@ -45,6 +45,6 @@ Currently only the following keys are recognized by the colored coins software:
   }
 }
 ```
-All the above keys are optional (except for `Asset_Genesis` in case of [re-issuance by minters](Rules#Minters)).
+All the above keys are optional (except for `assetGenesis` in case of [re-issuance by minters](Rules#Minters)).
 
 Moreover, even though the basic colored coins code will ignore other keys, any one can fork the colored coins [opensource code](https://github.com/colored-coins) and add supporting logic for more keys.
