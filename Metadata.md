@@ -35,7 +35,7 @@ Currently only the following keys are recognized by the colored coins software:
     issuer: String, // Name of the asset issuer
     description: String,
     urls: [{name, url, mimeType, dataHash}], // array of urlItems
-    userData : [{key, value, type}] // an array of key value type objects
+    userData : {[{key, value, type}]} // an array of key value type objects
   },
   rules: {
     fees: [{}],
