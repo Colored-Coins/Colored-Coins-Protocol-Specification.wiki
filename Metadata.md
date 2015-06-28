@@ -28,7 +28,7 @@ Currently only the following keys are recognized by the colored coins software:
 
 ```js
 {
-  data: {
+  metadata: {
     assetId: String,
     assetName: String,
     assetGenesis: String, // block + tx of the genisis for this asset
