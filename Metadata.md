@@ -39,7 +39,7 @@ Currently only the following keys are recognized by the colored coins software:
     Issuer: String,
     Description: String,
     URLs: [{name,url,data_hash}],
-    user_data: [{key: value}] // an array of key value pairs
+    user_data: [{key, value, type}] // an array of key value type objects {key: "field_name", value: "field_value", type: "field_type"}
   },
   rules: {
     fees: [{}],
