@@ -29,16 +29,12 @@ Currently only the following keys are recognized by the colored coins software:
 ```js
 {
   data: {
-    Asset_ID: String,
-    Asset_type: String,
-    Asset_name: String,
-    Asset_symbol: String, // a short name like $ is to USD
-    Asset_icon: {format: 'base64/URL/svg', data: String }, // format represents how to display the data of the icon i.e. {format: 'URL', data: 'http://example.com/img.png'} will get the icon from the URL and {format: 'base64', data: 'base64LNFLKNLKSDnFLWnF....'} will display the data directly as an image
-    Asset_image: {format: 'base64/URL/svg', data: String },
-    Asset_Genesis: {block, tx},
-    Issuer: String,
-    Description: String,
-    URLs: [{name,url,data_hash}],
+    assetId (string, optional): assetId string,
+    assetName (string, optional): Name of the asset,
+    assetGenesis (string, optional): block + tx of the genisis for this asset,
+    issuer (string, optional): Name of the asset issuer,
+    description (string, optional): String that describes the asset,
+    urls (array[urlItem], optional): section used only if the transaction is a reissueance trasaction,
     user_data: [{key, value, type}] // an array of key value type objects {key: "field_name", value: "field_value", type: "field_type"}
   },
   rules: {
