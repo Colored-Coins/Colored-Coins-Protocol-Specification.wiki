@@ -12,7 +12,7 @@ The genesis field stores the block and transaction ids of the issuance transacti
 A free string describing the Asset's issuer
 ## description
 A free string describing the Asset
-## URLs
+## urls
 An array of JSON objects, each containing a link to a file (hosted on some remote server) containing data about the asset.
 ```js 
 urlItem {
@@ -34,7 +34,7 @@ consider a legal contract describing the issuer's promise to redeem each unit fo
 That legal document file can be hosted on the issuer's company website and linked using the URL data field. A hash of the document can be stored as well to ensure that the issuer (or otherwise host of the data) did not alter it.
 Both issuers and holders of an asset can thus refer unambiguously to the original contract against which the asset was issued.
 
-## User data
+## userData
 Array of ```{key,value,type}``` objects is expected in order to allow the explorer and client side applications to display said data, however this field will accept any object in it.  
   
 Current data Types that will be parsed on the explorer:  
