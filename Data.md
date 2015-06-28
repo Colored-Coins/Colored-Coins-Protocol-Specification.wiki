@@ -19,7 +19,7 @@ An array of JSON objects, each containing a link to a file (hosted on some remot
     name: String,
     url: String,
     mimeType: String, // mime type of data in that url
-    dataHash: String) // SHA-256 hash of the data (to allow data verification)
+    dataHash: String // SHA-256 hash of the data (to allow data verification)
 }
 ```
 
