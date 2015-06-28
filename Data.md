@@ -45,7 +45,7 @@ if a Type is not specified parser should default to the JSON datatype (String, N
 Examples:
 
 ```js
-{key: "user_name", value: "username", type: "String"}
+{key: "user name", value: "username", type: "String"}
 ```
 ```js
 {key: "birthday", value: "01/01/1970", type: "Date"}
