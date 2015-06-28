@@ -41,7 +41,8 @@ That legal document file can be hosted on the issuer's company website and linke
 Both issuers and holders of an asset can thus refer unambiguously to the original contract against which the asset was issued.
 
 ## User data
-Array of {key,value,type} objects is expected in order to allow client side to display said data, however this field will accept any object in it.  
+Array of ```{key,value,type}``` objects is expected in order to allow client side to display said data, however this field will accept any object in it.  
+  
 Current data Types that will be parsed on client side display:  
 ```String, Number, Boolean, Date, Image, URL, Email```  
 if a Type is not specified parser should default to the JSON datatype (String, Number or Boolean)
