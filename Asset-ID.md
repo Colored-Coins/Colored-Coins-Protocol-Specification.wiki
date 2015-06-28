@@ -60,7 +60,7 @@ Since locked asset IDs reference a transaction id, any attempt to issue more of 
 Since the new colored coins protocol supports an extra layers of rules it is possible to override the locked status by declaring [Minters](Rules#minters) in the [Metadata](Metadata)
 
 ### Example
-The data fields relevant for the construction of an asset id are the **Transaction_id** and **index** of the UTXO in case of an [unlocked asset](#unlocked) or the **Public key** of the credited address in case of a [locked asset](#locked).
+The data fields relevant for the construction of an asset id are the **Transaction_id** and **index** of the UTXO in case of a [locked asset](#locked) or the **Public key** of the credited address in case of an [unlocked asset](#unlocked).
 
 As an example, look at the following [transaction](https://bitcoin.toshi.io/api/v0/transactions/84c8cd6d13414210f69201d6df78bd12b5ade17091d1fa0cfcd53fc2938ef252). If we were to build an unlocked asset id we would be interested in the Transaction_id and index corresponding to the fields **previous_transaction_hash** and **output_index** below.
 If on the other had we were to build a locked asset id, we would locate the public key of the credited address ('16yVP3cQ74DWpHj2CWfTHRbzaU8c5ymo1J' in this case) in the second part of the **script**.
