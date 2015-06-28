@@ -34,7 +34,7 @@ Currently only the following keys are recognized by the colored coins software:
     assetGenesis: String, // block + tx of the genisis for this asset
     issuer: String, // Name of the asset issuer
     description: String,
-    urls: array[{name, url, mimeType, dataHash}], // array of urlItems
+    urls: [{name, url, mimeType, dataHash}], // array of urlItems
     userData : [{key, value, type}] // an array of key value type objects
   },
   rules: {
