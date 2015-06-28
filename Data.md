@@ -15,7 +15,7 @@ A free string describing the Asset
 ## urls
 An array of JSON objects, each containing a link to a file (hosted on some remote server) containing data about the asset.
 ```js 
-urlItem {
+{
     name: String,
     url: String,
     mimeType: String, // mime type of data in that url
