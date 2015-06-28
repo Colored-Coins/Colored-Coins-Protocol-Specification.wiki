@@ -46,3 +46,12 @@ Array of ```{key,value,type}``` objects is expected in order to allow client sid
 Current data Types that will be parsed on client side display:  
 ```String, Number, Boolean, Date, Image, URL, Email```  
 if a Type is not specified parser should default to the JSON datatype (String, Number or Boolean)
+
+Examples:
+
+```js
+{key: "user_name", value: "username", type: "String"}
+```
+```js
+{key: "birthday", value: "01/01/1970", type: "Date"}
+```
