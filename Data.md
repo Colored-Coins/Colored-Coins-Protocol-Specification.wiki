@@ -2,7 +2,7 @@
 This part of the metadata includes optional static data fields. Currently the colored coins implementation recognizes the following keys:
 
 ## assetId
-Clearly one cannot include the [assetId](Asset ID) in the metadata on the [issuance transaction](Coloring%20Scheme#issuance-and-transfer-transactions) because the Asset ID was not yet determined. However, during subsequent transfers of an asset including the assetId, while optional, can expedite processing.
+Clearly one cannot include the [assetId](Asset ID) in the metadata on the [issuance transaction](Coloring%20Scheme#issuance-and-transfer-transactions) because the Asset ID was not yet determined. However, including the Asset Id during **subsequent transfers** of an asset, while optional, can expedite processing.
 ## assetName
 Asset Name as a free string
 ## assetGenesis
