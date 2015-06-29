@@ -35,7 +35,7 @@ That legal document file can be hosted on the issuer's company website and linke
 Both issuers and holders of an asset can thus refer unambiguously to the original contract against which the asset was issued.
 
 ## userData
-JSON object containing an object named ```meta``` with an array of ```{key,value,type}``` objects is expected in order to allow the explorer and client side applications to display said data, however this field will accept any JSON object in it.  
+JSON object containing an array named ```meta``` of ```{key,value,type}``` objects is expected in order to allow the explorer and client side applications to display said data, however this field will accept any JSON object in it.  
   
 Current data Types that will be parsed on the explorer:  
 ```String, Number, Boolean, Date, URL, Email```  
