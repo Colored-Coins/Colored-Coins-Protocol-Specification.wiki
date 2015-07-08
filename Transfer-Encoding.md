@@ -63,7 +63,7 @@ The following chain of instructions
 ```
 means:
  
-1. `0 0 0 0 3` Transfer 4 units of asset `A` from the first input to the first output (index 0). **Stay** on first input.
+1. `0 0 0 0 3` Transfer 3 units of asset `A` from the first input to the first output (index 0). **Stay** on first input.
 1. `0 0 0 1 7` Transfer the remaining 7 units of asset `A` from the first input to the second output (index 1). **Stay** on first input.
 1. `0 0 1 1 50` Transfer 6 units of asset `B` to second output. 6 units because 6 is 50% of 12 and we are now processing asset `B` because the previous instructions exhausted asset `A` in the first input. **Stay** on first input.
 1. `1 0 0 2 3` Transfer 3 units of asset `B` to the third output (index 2). **Skip** to second input.
