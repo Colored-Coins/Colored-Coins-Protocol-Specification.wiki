@@ -1,4 +1,4 @@
-The new colored coins protocol defines a mini scripting language that efficiently encodes the parsing of a valid colored transaction to extract the exact flow of assets from inputs to outputs.
+The new colored coins protocol defines a mini scripting language to efficiently encode the flow of assets from inputs to outputs.
 Each Transfers instruction is built out of 5 pieces of data (3 booleans and two integers):
 
 ## Transfer Instructions
