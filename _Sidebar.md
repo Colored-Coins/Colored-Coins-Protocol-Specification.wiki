@@ -5,7 +5,7 @@
 1. Technical
  1. [Coloring Scheme](Coloring Scheme)
     1. [OP_CODEs](OP_CODEs)
-    1. [Transfer Encoding](Transfer Encoding)
+    1. [Transfer Instructions](Transfer Instructions)
     1. [Number Encoding](Number Encoding)
     1. [Asset ID](Asset ID)
     1. [Colored Addresses](Colored Addresses)

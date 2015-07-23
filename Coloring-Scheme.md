@@ -27,7 +27,7 @@ In what follows we use the following shorthand notation to denote 1 out of N mul
 (1|N) = 1 out of N mulitisig address
 ```
 
-Currently, the colored coins protocol only uses `(1|2)` and `(1|3)` multisig addresses [where needed](#blockchain-data-recording-logic). It is possible in theory to add more data using higher `(1|N)` multisig with `N>3` but at the moment we avoid that extra complexity and resort to using an additional transaction in cases where despite our compressed [transfer encoding](Transfer Encoding) we still [run out of space](#asset-processing-capacity-per-transaction) with one OP_RETURN and a `(1|3)` multisig.
+Currently, the colored coins protocol only uses `(1|2)` and `(1|3)` multisig addresses [where needed](#blockchain-data-recording-logic). It is possible in theory to add more data using higher `(1|N)` multisig with `N>3` but at the moment we avoid that extra complexity and resort to using an additional transaction in cases where despite our compressed [transfer instructions](Transfer Instructions) we still [run out of space](#asset-processing-capacity-per-transaction) with one OP_RETURN and a `(1|3)` multisig.
 
 
 
@@ -65,7 +65,7 @@ A transaction where only asset transfer occurs, no issuance.
 | 20     | SHA1 Torrent Hash | (*optional*), only when metadata is included| OP_RETURN<br/> or (1\|**3**) Multisig |
 | 32     | SHA256 of [metadata](Metadata) |(*optional*), only when metadata is included<br/>Allows for torrent metadata verification| (1\|**2**) or (1\|**3**) Multisig|
 | 1-7    | [Amount](#amount) of **issued units**   | Encoded with the [Encoding Scheme](Number Encoding)|OP_RETURN|
-|2-9 (per<br/>instruction)| [Transfer](Transfer Encoding) instruction| Encoding the flow of assets from inputs to outputs |OP_RETURN|
+|2-9 (per<br/>instruction)| [Transfer Instruction](Transfer Instructions)| Encoding the flow of assets from inputs to outputs |OP_RETURN|
 | 1      | [Issuance Flag](#issuance-flag)     | At the moment only 4 bits are used| OP_RETURN|
 
 ## Transfer Transaction Encoding
@@ -77,7 +77,7 @@ A transaction where only asset transfer occurs, no issuance.
 | 1      | **Transfer** [OP_CODEs](OP_CODEs)| | OP_RETURN |
 | 20     | SHA1 Torrent Hash | (*optional*), only when metadata is included| OP_RETURN<br/> or (1\|**3**) Multisig  |
 | 32     | SHA256 of [metadata](Metadata) |(*optional*), only when metadata is included<br/>Allows for torrent metadata verification| (1\|**2**) or (1\|**3**) Multisig|
-| 2-9 (per<br/>instruction)| [Transfer](Transfer Encoding) instruction| Encoding the flow of assets from inputs to outputs |OP_RETURN|
+| 2-9 (per<br/>instruction)| [Transfer Instruction](Transfer Instructions)| Encoding the flow of assets from inputs to outputs |OP_RETURN|
 
 #### Amount
 
@@ -101,4 +101,4 @@ The [Issuance](#issuance_op_return) or [Transfer](#transfer_op_return) [OP_CODE]
 Note that the amount of assets that can be transferred in one transaction varies according to a number of parameters.
 For example, if we have no metadata and all transfers use the minimum of 2 bytes, we may process up to 18  transfer instructions in a single *transfer* transaction and up to 17 (provided the issued amount can be encoded with 1 byte) in a single *issuance* transaction. 
 
-In fact, the theoretical limit is much higher, due to our novel [encoding of transfer instructions](Transfer Encoding) which sends all unaccounted assets to the last output (similar to how miners fee work in Bitcoin). With this encoding, special cases can *in principle* be construed where 1 transfer transaction processes an unlimited amount of assets, determined only by the asset content of the inputs.
+In fact, the theoretical limit is much higher, due to our novel [encoding of transfer instructions](Transfer Instructions) which sends all unaccounted assets to the last output (similar to how miners fee work in Bitcoin). With this encoding, special cases can *in principle* be construed where 1 transfer transaction processes an unlimited amount of assets, determined only by the asset content of the inputs.

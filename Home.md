@@ -7,7 +7,7 @@
  1. [Coloring Scheme](Coloring Scheme)
      1. [OP_CODEs](OP_CODEs)
      1. [Number Encoding](Number Encoding)
-     1. [Transfer Encoding](Transfer Encoding)
+     1. [Transfer Instructions](Transfer Instructions)
      1. [Asset IDs](Asset ID)
      1. [Colored Addresses](Colored Addresses)
  1. [Metadata Handling](Metadata)

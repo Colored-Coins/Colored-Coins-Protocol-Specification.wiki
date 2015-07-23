@@ -42,10 +42,10 @@ As another example, a coffee shop brand issues each month 1000 units of a free-c
 # Better Performance & efficiency
 
 ## Processing many assets in one transaction
-The new colored coins [protocol implementation](Coloring-Scheme#asset-manipulating-transactions) uses a novel encoding for [asset transfer](Transfer Encoding). This encoding allows us to process many assets together in a [single transaction](Coloring-Scheme#asset-processing-capacity-per-transaction) (in some cases up to 18 colors, or more).
+The new colored coins [protocol implementation](Coloring-Scheme#asset-manipulating-transactions) uses a novel encoding for [asset transfer instructions](Transfer Instructions). This encoding allows us to process many assets together in a [single transaction](Coloring-Scheme#asset-processing-capacity-per-transaction) (in some cases up to 18 colors, or more).
 
 ## Low Prices & minimal bloat
-The new colored coins protocol implementation achieves a high level of data compression using the way [asset transfer instructions](Transfer Encoding) and [transfer and issuance amounts](Number Encoding) are encoded. This leads to lowering the price in bitcoins needed to support each asset manipulating transaction as well as reducing blockchain bloat.
+The new colored coins protocol implementation achieves a high level of data compression using the way [asset transfer instructions](Transfer Instructions) and [transfer and issuance amounts](Number Encoding) are encoded. This leads to lowering the price in bitcoins needed to support each asset manipulating transaction as well as reducing blockchain bloat.
 
 ## Support for zero confirmation transactions
 Bitcoin transaction are confirmed every 10 minutes (on average). Waiting for confirmations gives a poor user experience, especially considering current standards of responsiveness expected from web and mobile applications.
