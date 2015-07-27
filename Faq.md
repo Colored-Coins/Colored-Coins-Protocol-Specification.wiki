@@ -33,6 +33,10 @@ The Bitcoin protocol keeps track of bitcoins in an unorthodox way. Unlike tradit
 
 A UTXO can be thought of as an IOU note, or a check, authorizing the right person (e.g. holder of the private key to an address) to release bitcoins that can be used in a new transaction. Just like IOUs, UTXOs cannot be partially used, you can either use it all or not (deposit the check or not). From the perspective of the Bitcoin protocol, the balance in an address is a derived concept, equivalent to the sum of bitcoins credited in UTXOs to that address. In the bank analogy, think of a situation where there are no accounts, just many checks. Your "balance" is then the sum of values in valid checks that where written for you as a recipient. In order to use your money, you can no longer withdraw an arbitrary amount from your account, instead, you pick a subset of checks credited to you whose total value exceeds that sum you want to "withdraw" and cache them. 
 
+A UTXO is uniquely determined by two pieces of data: 
+* The transaction id 
+* The index of the output in that transaction
+
 The colored coins protocol uses the same perspective. Colored coins UTXOs authorize the right person to transfer an Asset (or Assets) in a colored transaction. The colored coins protocol uses the data in the OP_RETURN output to encode asset values in Bitcoin UTXOs. Colored UTXOs can be used as inputs in colored transaction, facilitating asset issuance and transfer. One can thus extend the concept of "coloring satoshis" to "coloring UTXOs".
 
 # How many assets can be in one Address?
