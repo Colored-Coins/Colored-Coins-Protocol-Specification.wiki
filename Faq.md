@@ -37,7 +37,7 @@ A UTXO is uniquely determined by two pieces of data:
 * The transaction id 
 * The index of the output in that transaction
 
-The colored coins protocol uses the same perspective. Colored coins UTXOs authorize the right person to transfer an Asset (or Assets) in a colored transaction. The colored coins protocol uses the data in the OP_RETURN output to encode asset values in Bitcoin UTXOs. Colored UTXOs can be used as inputs in colored transaction, facilitating asset issuance and transfer. One can thus extend the concept of "coloring satoshis" to "coloring UTXOs".
+The colored coins protocol uses the same perspective. Colored coins UTXOs authorize the right person to transfer an Asset (or Assets) in a colored transaction. The colored coins protocol uses the data in the OP_RETURN output to encode asset values in Bitcoin UTXOs. Colored UTXOs can be used as inputs in colored transaction, facilitating asset issuance and transfer. Similarly to the way that a Bitcoin UTXO can be traced back all the way to a [coinbase transaction](https://bitcoin.org/en/glossary/coinbase), a colored UTXO can be traced all the way back to an [issuance transaction](Coloring-Scheme#issuance-and-transfer-transactions).
 
 # How many assets can be in one Address?
 The answer to that depends on the asset type.
