@@ -11,7 +11,7 @@
      1. [Asset IDs](Asset ID)
      1. [Colored Addresses](Colored Addresses)
  1. [Metadata Handling](Metadata)
-    1. [Data](Data)
+    1. [Static Data](Static Data)
     1. [Rules](Rules)
 1. Miscellaneous
  1. [Faq](Faq)

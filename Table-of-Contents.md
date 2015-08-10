@@ -10,7 +10,7 @@
 		1. [Asset IDs](Asset IDs)
 		1. [Colored Addresses](Colored Addresses)
 	1. [Asset Metadata](Metadata)
-		1. [Data](Data)
+		1. [Static Data](Static Data)
 		1. [Rules](Rules)
 1. Miscellaneous
 	1. [Data Storage Methods](Data Storage Methods)
