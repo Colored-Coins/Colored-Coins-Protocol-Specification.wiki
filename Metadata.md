@@ -28,8 +28,8 @@ Generally, the data section consists of various static data fields while the rul
 
 ```js
 {
-  metadata: {// Static data goes here},
-  rules: {// Rule definitions go here}
+  metadata: {...Static data goes here...},
+  rules: {...Rule definitions go here...}
 }
 ```
 
