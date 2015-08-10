@@ -24,7 +24,8 @@ Generally, the data section consists of various static data fields while the rul
 
 ## Syntax
 
-Currently only the following keys are recognized by the colored coins software:
+[Static Data](Static Data) goes under the **metadata** key, [Rules](Rules) go under the **Rules** key.
+Currently only the following keys are recognized:
 
 ```js
 {
