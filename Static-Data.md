@@ -1,4 +1,3 @@
-# metadata
 This part of the metadata includes optional static data fields. Currently the colored coins implementation recognizes the following keys:
 
 ## assetId
