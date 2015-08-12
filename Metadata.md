@@ -35,7 +35,7 @@ Generally, the data section consists of various static data fields while the rul
 
 Currently only the following keys are recognized:
 
-```js
+<pre>js
 {
   metadata: {
     assetId: String,
@@ -43,8 +43,14 @@ Currently only the following keys are recognized:
     assetGenesis: String, // block + tx of the genisis for this asset
     issuer: String, // Name of the asset issuer
     description: String,
-    urls: [{name, url, mimeType, dataHash}], // array of urlItems
-    userData : {meta: [{key, value, type}]} // an object containing an array of key value type objects
+    urls: [{name_1, url_1, mimeType_1, dataHash_1},{name_1, url_1, mimeType_1, dataHash_1},... ], 
+    userData : {meta: [{key_1, value_1, type_1},{key_1, value_1, type_1},...],
+                user_key1: user_value_1,
+                user_key1: user_value_1,...
+     },
+    encryptions: [
+        {key: "user_key1", pubKey: 'RSA Public Key',format:'pem|der',type:'pkcs1|pkcs8' }
+    ],  
   },
   rules: {
     fees: [{}],
@@ -53,7 +59,7 @@ Currently only the following keys are recognized:
     holders: [{}]	
   }
 }
-```
+</pre>
 All the above keys are optional (except for `assetGenesis` in case of [re-issuance by minters](Rules#Minters)).
 
 Moreover, even though the basic colored coins code will ignore other keys, any one can fork the colored coins [opensource code](https://github.com/colored-coins) and add supporting logic for more keys.
