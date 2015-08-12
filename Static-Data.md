@@ -35,12 +35,15 @@ That legal document file can be hosted on the issuer's company website and linke
 Both issuers and holders of an asset can thus refer unambiguously to the original contract against which the asset was issued.
 
 ## userData
-JSON object containing an array named ```meta``` of ```{key,value,type}``` objects is expected in order to allow the explorer and client side applications to display said data, however this field will accept any JSON object in it.  
+A list of free JSON objects.
+### meta 
+A special key named ```meta``` is used to allow the explorer and client side applications to display said data.
+The value of the ```meta``` key should be an array of ```{key,value,type}``` objects that will be displayed by the explorer.
   
-Current data Types that will be parsed on the explorer:  
+Data Types that will be parsed by the explorer:  
 ```String, Number, Boolean, Date, URL, Email```  
 
-if a Type is not specified parser should default to the JSON datatype (String, Number or Boolean)
+if a Type is not specified the parser defaults to the JSON datatype (String, Number or Boolean)
 
 Examples:
 
@@ -50,3 +53,4 @@ Examples:
 ```js
 {key: "birthday", value: "01/01/1970", type: "Date"}
 ```
+
