@@ -35,7 +35,7 @@ Generally, the data section consists of various static data fields while the rul
 
 Currently only the following keys are recognized:
 
-<pre>js
+<pre>
 {
   metadata: {
     assetId: String,
