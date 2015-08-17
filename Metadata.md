@@ -40,10 +40,13 @@ Currently only the following keys are recognized:
   metadata: {
     assetId: String,
     assetName: String,
-    assetGenesis: String, // block + tx of the genisis for this asset
-    issuer: String, // Name of the asset issuer
+    assetGenesis: String,
+    issuer: String,
     description: String,
-    urls: [{name_1, url_1, mimeType_1, dataHash_1},{name_1, url_1, mimeType_1, dataHash_1},... ], 
+    urls: [
+            {name_1, url_1, mimeType_1, dataHash_1},
+            {name_2, url_2, mimeType_2, dataHash_2},... 
+          ], 
     userData : {
       meta: [
               {key_1, value_1, type_1},
