@@ -44,12 +44,16 @@ Currently only the following keys are recognized:
     issuer: String, // Name of the asset issuer
     description: String,
     urls: [{name_1, url_1, mimeType_1, dataHash_1},{name_1, url_1, mimeType_1, dataHash_1},... ], 
-    userData : {meta: [{key_1, value_1, type_1},{key_1, value_1, type_1},...],
-                user_key1: user_value_1,
-                user_key1: user_value_1,...
+    userData : {
+      meta: [
+              {key_1, value_1, type_1},
+              {key_1, value_1, type_1},...
+            ],
+      user_key1: user_value_1,
+      user_key1: user_value_1,...
      },
     encryptions: [
-        {key: "user_key1", pubKey: 'RSA Public Key',format:'pem|der',type:'pkcs1|pkcs8' }
+        {key: "user_key1", pubKey: 'RSA Public Key',format:'pem|der',type:'pkcs1|pkcs8' },...
     ],  
   },
   rules: {
