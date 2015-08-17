@@ -26,7 +26,7 @@ Generally, the data section consists of various static data fields while the rul
 
 [Static Data](Static Data) goes under the **metadata** key, [Rules](Rules) go under the **Rules** key.
 
-```js
+```
 {
   metadata: {...Static data goes here...},
   rules: {...Rule definitions go here...}
