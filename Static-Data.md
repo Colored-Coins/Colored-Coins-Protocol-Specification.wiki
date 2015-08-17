@@ -37,7 +37,7 @@ Both issuers and holders of an asset can thus refer unambiguously to the origina
 ## userData
 A list of free JSON objects.
 ### meta 
-A special key named ```meta``` is used to allow the explorer and client side applications to display said data.
+A special key named ```meta``` is used to allow the [colored coins explorer](http://coloredcoins.org/explore) and client side applications to display said data.
 The value of the ```meta``` key should be an array of ```{key,value,type}``` objects that will be displayed by the explorer.
   
 Data Types that will be parsed by the explorer:  
@@ -47,10 +47,28 @@ if a Type is not specified the parser defaults to the JSON datatype (String, Num
 
 Examples:
 
-```js
+```
 {key: "user name", value: "username", type: "String"}
 ```
-```js
+```
 {key: "birthday", value: "01/01/1970", type: "Date"}
 ```
+
+### free JSON
+On top of the **meta** key, whose values are parsed and displayed in the [colored coins explorer](http://coloredcoins.org/explore), you can add arbitrary key value pairs.
+
+The general syntax of the **userData** key is thus
+
+```
+userData : {
+      meta: [
+              {key_1, value_1, type_1},
+              {key_1, value_1, type_1},...
+            ],
+      user_key1: user_value_1,
+      user_key1: user_value_1,...
+     },
+```
+
+# Metadata encryption
 
