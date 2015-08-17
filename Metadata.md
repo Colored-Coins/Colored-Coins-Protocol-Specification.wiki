@@ -33,40 +33,41 @@ Generally, the data section consists of various static data fields while the rul
 }
 ```
 
-Currently only the following keys are recognized:
+The general metadata syntax is the following:
 
 <pre>
 {
-  metadata: {
-    assetId: String,
-    assetName: String,
-    assetGenesis: String,
-    issuer: String,
-    description: String,
-    urls: [
+  <b>metadata</b>: {
+    <b>assetId</b>: String,
+    <b>assetName</b>: String,
+    <b>assetGenesis</b>: String,
+    <b>issuer</b>: String,
+    <b>description</b>: String,
+    <b>urls</b>: [
             {name_1, url_1, mimeType_1, dataHash_1},
-            {name_2, url_2, mimeType_2, dataHash_2},... 
+            {name_2, url_2, mimeType_2, dataHash_2},...
           ], 
-    userData : {
-      meta: [
+    <b>userData</b> : {
+      <b>meta</b>: [
               {key_1, value_1, type_1},
               {key_1, value_1, type_1},...
             ],
       user_key1: user_value_1,
       user_key1: user_value_1,...
      },
-    encryptions: [
+    <b>encryptions</b>: [
         {key: "user_key1", pubKey: 'RSA Public Key',format:'pem|der',type:'pkcs1|pkcs8' },...
     ],  
   },
-  rules: {
-    fees: [{}],
-    expiration: {},
-    minters: [{}],
-    holders: [{}]	
+  <b>rules</b>: {
+    <b>fees</b>: [{}],
+    <b>expiration</b>: {},
+    <b>minters</b>: [{}],
+    <b>holders</b>: [{}]	
   }
 }
 </pre>
 All the above keys are optional (except for `assetGenesis` in case of [re-issuance by minters](Rules#Minters)).
 
-Moreover, even though the basic colored coins code will ignore other keys, any one can fork the colored coins [opensource code](https://github.com/colored-coins) and add supporting logic for more keys.
+Currently, only the keys that are shown in boldface are recognized by the colored coins code.
+However, even though the basic colored coins code will ignore other keys, any one can fork the colored coins [opensource code](https://github.com/colored-coins) and add supporting logic for more keys.
