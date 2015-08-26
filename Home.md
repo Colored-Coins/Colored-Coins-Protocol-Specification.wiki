@@ -1,5 +1,6 @@
 # The Colored Coins Protocol 
 [![npm version](http://slack.coloredcoins.org/badge.svg)](http://slack.coloredcoins.org)
+
 1. General
  1. [Home](Home)
  1. [Introduction](Introduction)
