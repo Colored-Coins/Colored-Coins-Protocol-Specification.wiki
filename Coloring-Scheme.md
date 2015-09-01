@@ -89,7 +89,7 @@ The number of issued units. A signed integer ranging from `1..10,000,000,000,000
 
 This flag specifies some extra information about a newly issued asset. At the moment only 4 bits are used (the remaining four reserved for future uses)
 
-* The first 3 bits describe the [divisibility](Asset Divisibility) of the asset
+* The first 3 bits describe the [divisibility](Coloring-Scheme#asset-divisibility) of the asset
 * The last bit designates whether the asset is [locked](Benefits#locked-assets) or [unlocked](Benefits#unlocked-assets)
 
 `Relevant only in the case of an issuance transaction`
