@@ -96,9 +96,10 @@ This flag specifies some extra information about a newly issued asset. At the mo
 
 #### Asset Divisibility
 Asset can be assigned an integer that denotes their divisibility. For example
-* divisibility:0 corresponds to integers (1, 2, 3, etc...)
-* divisibility:1 corresponds to divisibility of up to 1 decimal point (Numbers like 0.1, 0.9, 1.5, etc...)
-* divisibility:3 corresponds to divisibility of up to 3 decimal points (Numbers like 0.001, 0.999, 123.456, etc...)
+* **divisibility:0** corresponds to integers (1, 2, 3, etc...)
+* **divisibility:1** corresponds to divisibility of up to 1 decimal point (Numbers like 0.1, 0.9, 1.5, etc...)
+* **divisibility:3** corresponds to divisibility of up to 3 decimal points (Numbers like 0.001, 0.999, 123.456, etc...)
+
 Thus, if you issue 100 units of an asset with divisibility 0, you can send any integer amount (like 1 or 99 units) buy if you issue 100 units with divisibility 2 you can also send 0.01 or 9.99 of that asset.
 As an analogy, Bitcoin can be though of as an asset with 21 million units and divisibility 8 (the smallest indivisible units are Satoshis).
 
