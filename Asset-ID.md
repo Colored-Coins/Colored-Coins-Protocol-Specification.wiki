@@ -13,7 +13,7 @@ In detail, the process is
 pk = PUBLIC KEY referenced in first input of issuance transaction
 extended_ripemd = `0xc8`+RIPEMD-160(SHA-256(pk))
 checksum = first 4 bytes of SHA-256(SHA-256(extended_ripemd))
-divisibility = asset divisibility padded to 2 full bytes
+divisibility = asset divisibility extended to 2 bytes
 Unlocked Asset ID = Base58check(extended_ripemd+checksum+divisibility)
 ```
 where `+` means concatenation.
@@ -37,7 +37,7 @@ txid = Transaction ID of first UTXO in the issuance transaction
 idx = Index of first UTXO in the issuance transaction 
 extended_ripemd = `0x8e`+RIPEMD-160(SHA-256(txid+'-'+idx))
 checksum = first 4 bytes of SHA-256(SHA-256(extended_ripemd))
-divisibility = asset divisibility padded to 2 full bytes
+divisibility = asset divisibility extended to 2 bytes
 Locked Asset ID = Base58check(extended_ripemd+checksum+divisibility)
 ```
 where as before `+` means concatenation.
