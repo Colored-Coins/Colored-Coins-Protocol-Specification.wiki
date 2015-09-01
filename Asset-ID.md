@@ -1,6 +1,6 @@
 The asset ID is an immutable identifier of an asset that is created at issuance and is derived from the issuance transaction.
 
-There are two types of Asset IDs corresponding to the two types of assets supported by  the new colored coins protocol supports: [locked](Benefits#locked-assets) and [unlocked](Benefits#unlocked-assets).
+There are two types of Asset IDs corresponding to the two types of assets supported by the new colored coins protocol: [locked](Benefits#locked-assets) and [unlocked](Benefits#unlocked-assets).
 
 ## Unlocked Asset IDs
 Unlocked asset IDs look similar to Bitcoin addresses, except instead of starting with the number **1** start with the capital letter **U**.
