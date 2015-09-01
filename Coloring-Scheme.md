@@ -89,10 +89,18 @@ The number of issued units. A signed integer ranging from `1..10,000,000,000,000
 
 This flag specifies some extra information about a newly issued asset. At the moment only 4 bits are used (the remaining four reserved for future uses)
 
-* The first 3 bits describe the divisibility of the asset
+* The first 3 bits describe the [divisibility](Asset Divisibility) of the asset
 * The last bit designates whether the asset is [locked](Benefits#locked-assets) or [unlocked](Benefits#unlocked-assets)
 
 `Relevant only in the case of an issuance transaction`
+
+#### Asset Divisibility
+Asset can be assigned an integer that denotes their divisibility. For example
+* divisibility:0 corresponds to integers (1, 2, 3, etc...)
+* divisibility:1 corresponds to divisibility of up to 1 decimal point (Numbers like 0.1, 0.9, 1.5, etc...)
+* divisibility:3 corresponds to divisibility of up to 3 decimal points (Numbers like 0.001, 0.999, 123.456, etc...)
+Thus, if you issue 100 units of an asset with divisibility 0, you can send any integer amount (like 1 or 99 units) buy if you issue 100 units with divisibility 2 you can also send 0.01 or 9.99 of that asset.
+As an analogy, Bitcoin can be though of as an asset with 21 million units and divisibility 8 (the smallest indivisible units are Satoshis).
 
 #### OP_CODE
 The [Issuance](#issuance_op_return) or [Transfer](#transfer_op_return) [OP_CODE](OP_CODEs)s to be executed during the processing of the transaction.
