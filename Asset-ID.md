@@ -1,4 +1,4 @@
-The asset ID is an immutable identifier of an asset that is created at issuance and is derived from the issuance transaction.
+The asset ID is an immutable identifier of an asset that is created at issuance and is derived from the issuance transaction and the asset's [divisibility](Coloring-Scheme#asset-divisibility). 
 
 There are two types of Asset IDs corresponding to the two types of assets supported by the new colored coins protocol: [locked](Benefits#locked-assets) and [unlocked](Benefits#unlocked-assets).
 
@@ -13,6 +13,7 @@ In detail, the process is
 pk = PUBLIC KEY referenced in first input of issuance transaction
 extended_ripemd = `0xc8`+RIPEMD-160(SHA-256(pk))
 checksum = first 4 bytes of SHA-256(SHA-256(extended_ripemd))
+divisibility = asset divisibility padded to 2 full bytes
 Unlocked Asset ID = Base58check(extended_ripemd+checksum+divisibility)
 ```
 where `+` means concatenation.
@@ -36,6 +37,7 @@ txid = Transaction ID of first UTXO in the issuance transaction
 idx = Index of first UTXO in the issuance transaction 
 extended_ripemd = `0x8e`+RIPEMD-160(SHA-256(txid+'-'+idx))
 checksum = first 4 bytes of SHA-256(SHA-256(extended_ripemd))
+divisibility = asset divisibility padded to 2 full bytes
 Locked Asset ID = Base58check(extended_ripemd+checksum+divisibility)
 ```
 where as before `+` means concatenation.
@@ -45,6 +47,10 @@ An example of such an address is
 LKKSCYdyWP7fJDMZ1KUDbpj3yPmQ22MQrv
 ```
 ## Comments
+
+### Asset IDs are divisibility dependent
+The reason the asset [divisibility](Coloring-Scheme#asset-divisibility) is included in the asset ID is to prevent the edge case of issuing the same asset twice, **each time with a different divisibility**.
+For technical reasons (basically in order to get the correct **L**,**U** prefixes) we had to extend the [3 bits defining the divisibility](/Coloring-Scheme#issuance-flag) to 2 full bytes by padding them with zeros.
 
 ### Asset IDs and Bitcoin Confirmations
 Note that both asset ID types make no reference to a Bitcoin block and hence are meaningful even at zero confirmations.
