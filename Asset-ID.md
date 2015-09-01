@@ -6,14 +6,14 @@ There are two types of Asset IDs corresponding to the two types of assets suppor
 Unlocked asset IDs look similar to Bitcoin addresses, except instead of starting with the number **1** start with the capital letter **U**.
 
 An unlocked Asset ID is derived from the [public key](#example) referenced in the **first input** of the issuance transaction similar to the way that a [Bitcoin address is derived from a public key](https://en.bitcoin.it/wiki/Technical_background_of_version_1_Bitcoin_addresses).
-The difference is that instead of padding the network version `0x00` which gives the prefix 1 to standard Bitcoin addresses, we pad with `0x44` which ensures the asset ID has the prefix `U`.
+The difference is that instead of padding the network version `0x00` which gives the prefix 1 to standard Bitcoin addresses, we pad with `0xc8` which ensures the asset ID has the prefix `U`.
 
 In detail, the process is
 ```
 pk = PUBLIC KEY referenced in first input of issuance transaction
-extended_ripemd = `0x44`+RIPEMD-160(SHA-256(pk))
+extended_ripemd = `0xc8`+RIPEMD-160(SHA-256(pk))
 checksum = first 4 bytes of SHA-256(SHA-256(extended_ripemd))
-Unlocked Asset ID = Base58check(extended_ripemd+checksum)
+Unlocked Asset ID = Base58check(extended_ripemd+checksum+divisibility)
 ```
 where `+` means concatenation.
 
@@ -28,15 +28,15 @@ Note that this definition of an unlocked asset assumes that we are dealing with 
 Locked asset IDs look similar to Bitcoin addresses, except instead of starting with the number **1** start with the capital letter **L**.
 
 A Locked Asset ID is derived in a similar way, except instead of the public key we use the [transaction ID + index](#example) of the UTXO referenced in the **first input** of the issuance transaction.
-Instead of padding with `0x44` we pad with `0x30` which ensures the asset ID has the prefix `L`.
+Instead of padding with `0xc8` we pad with `0x8e` which ensures the asset ID has the prefix `L`.
 
 In detail, the process is
 ```
 txid = Transaction ID of first UTXO in the issuance transaction 
 idx = Index of first UTXO in the issuance transaction 
-extended_ripemd = `0x30`+RIPEMD-160(SHA-256(txid+'-'+idx))
+extended_ripemd = `0x8e`+RIPEMD-160(SHA-256(txid+'-'+idx))
 checksum = first 4 bytes of SHA-256(SHA-256(extended_ripemd))
-Locked Asset ID = Base58check(extended_ripemd+checksum)
+Locked Asset ID = Base58check(extended_ripemd+checksum+divisibility)
 ```
 where as before `+` means concatenation.
 
