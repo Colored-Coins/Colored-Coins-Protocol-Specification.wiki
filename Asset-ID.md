@@ -50,7 +50,7 @@ LKKSCYdyWP7fJDMZ1KUDbpj3yPmQ22MQrv
 
 ### Asset IDs are divisibility dependent
 The reason the asset [divisibility](Coloring-Scheme#asset-divisibility) is included in the asset ID is to prevent the edge case of issuing the same asset twice, **each time with a different divisibility**.
-For technical reasons (basically in order to get the correct **L**,**U** prefixes) we had to extend the [3 bits defining the divisibility](/Coloring-Scheme#issuance-flag) to 2 full bytes by padding them with zeros.
+For technical reasons (basically in order to get the correct **L**,**U** prefixes) we had to extend the [3 bits defining the divisibility](Coloring-Scheme#issuance-flag) to 2 full bytes by padding them with zeros.
 
 ### Asset IDs and Bitcoin Confirmations
 Note that both asset ID types make no reference to a Bitcoin block and hence are meaningful even at zero confirmations.
