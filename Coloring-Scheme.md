@@ -27,7 +27,7 @@ In what follows we use the following shorthand notation to denote 1 out of N mul
 (1|N) = 1 out of N mulitisig address
 ```
 
-Currently, the colored coins protocol only uses `(1|2)` and `(1|3)` multisig addresses [where needed](#blockchain-data-recording-logic). It is possible in theory to add more data using higher `(1|N)` multisig with `N>3` but at the moment we avoid that extra complexity and resort to using an additional transaction in cases where despite our compressed [transfer instructions](Transfer Instructions) we still [run out of space](#asset-processing-capacity-per-transaction) with one OP_RETURN and a `(1|3)` multisig.
+Currently, the colored coins protocol only uses `(1|2)` and `(1|3)` multisig addresses [where needed](#blockchain-data-recording-logic). It is possible in theory to add more data using higher `(1|N)` multisig with `N>3` but at the moment we avoid that extra complexity and resort to using an additional output if despite our compressed [transfer instructions](Transfer Instructions) we still [run out of space](#asset-processing-capacity-per-transaction) with one OP_RETURN and a `(1|3)` multisig.
 
 
 
