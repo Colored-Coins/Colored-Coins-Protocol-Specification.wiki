@@ -39,7 +39,7 @@ The metadata is not stored directly on the blockchain but rather stored in plain
 
 ## Blockchain Data Recording logic
 We start by trying to fit everything into the 40 bytes available after the OP_RETURN command (in the future, hopefully, 80 bytes).
-* **Without metadata** there is always have enough room to fit all asset manipulation instructions after the OP_RETURN.
+* **Without metadata** there is always enough room to fit all asset manipulation instructions after the OP_RETURN.
 * **With metadata** we always have the SHA1 torrent info_hash that needs to be recorded on the blockchain.
  * If SHA-256 of the metadata is not required for verification, the SHA1 torrent info_hash is always encoded inside the OP_RETURN.
  * If a SHA-256 of the metadata is required, there cannot be enough room for it **and** the SHA1 torrent info_hash inside the 40 bytes OP_RETURN and therefore the SHA-256 hash must go into a multisig address.
