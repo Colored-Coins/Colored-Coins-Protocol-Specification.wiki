@@ -63,32 +63,32 @@ The general metadata syntax is the following:
         ...
     ],
     <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Static%20Data#issuer-verification" target="_blank">verifications</a>: {
-    <b>social</b>:{
-      <b>twitter</b>:{
-         <b>assetID</b>: 'the asset's id',
-         <b>pid</b>: 'twitter tweet id'
-      },
-      <b>facebook</b>:{
-         <b>assetID</b>: 'the asset's id',
-         <b>uid</b>: 'facebook profile/user id',
-         <b>pid</b>: 'facebook post id'
-      },
-      <b>github</b>:{
-         <b>assetID</b>: 'the asset's id',
-         <b>pid</b>: 'github gist id'
+      <b>social</b>:{
+        <b>twitter</b>:{
+           <b>assetID</b>: 'the asset's id',
+           <b>pid</b>: 'twitter tweet id'
+        },
+        <b>facebook</b>:{
+           <b>assetID</b>: 'the asset's id',
+           <b>uid</b>: 'facebook profile/user id',
+           <b>pid</b>: 'facebook post id'
+        },
+        <b>github</b>:{
+           <b>assetID</b>: 'the asset's id',
+           <b>pid</b>: 'github gist id'
+        }
+     },
+     <b>domain</b>:{
+        <b>url</b>:"https://.....",
+        <b>path</b>:"assets.txt"
+     },
+     <b>signed</b>:{
+        <b>message</b>: "We at ... verifying issuance of colored coins asset with asset ID [...].",
+        <b>signed_message</b>: "-----BEGIN CMS-----...-----END CMS-----",
+        <b>cert</b>: "-----BEGIN CERTIFICATE-----...-----END CERTIFICATE-----"
+        }
       }
-   },
-   <b>domain</b>:{
-      <b>url</b>:"https://.....",
-      <b>path</b>:"assets.txt"
-   },
-   <b>signed</b>:{
-      <b>message</b>: "We at ... verifying issuance of colored coins asset with asset ID [...].",
-      <b>signed_message</b>: "-----BEGIN CMS-----...-----END CMS-----",
-      <b>cert</b>: "-----BEGIN CERTIFICATE-----...-----END CERTIFICATE-----"
-      }
-    }
-  },
+    },
   <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Rules" target="_blank">rules</a>: {
     <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Rules#fees" target="_blank">fees</a>: [{}],
     <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Rules#expiration" target="_blank">expiration</a>: {},
