@@ -50,16 +50,16 @@ The general metadata syntax is the following:
       ], 
     <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Static%20Data#userdata" target="_blank">userData</a> : {
       <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Static%20Data#meta" target="_blank">meta</a>: [
-              {key_1, value_1, type_1},
-              {key_2, value_2, type_2},
+              {key: String, value: String, type: String},
+              {key: String, value: String, type: String},
               ...
             ],
-      user_key1: user_value_1,
-      user_key2: user_value_2,
+      user_key: user_value,
+      user_key: user_value,
       ...
      },
     <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Static%20Data#metadata-encryption" target="_blank">encryptions</a>: [
-        {key: "user_key1", pubKey: 'RSA Public Key',format:'pem|der',type:'pkcs1|pkcs8' },
+        {key: "user_key", pubKey: 'RSA Public Key',format:'pem|der',type:'pkcs1|pkcs8' },
         ...
     ],  
   },
