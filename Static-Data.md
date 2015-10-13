@@ -79,4 +79,5 @@ Any (or all) of the [free JSON user data](Static-Data#free-json) **values** can 
 * The JSON **key** whose value is to be encrypted  
 * The [format](https://tls.mbed.org/kb/cryptography/asn1-key-structures-in-der-and-pem): ‘pem’ or ‘der’ 
 * The [padding scheme](https://en.wikipedia.org/wiki/RSA_(cryptosystem)#Padding_schemes) ‘pkcs1’ or ‘pkcs8’
+
 The protocol itself does not lend support to metadata encryption key management.
