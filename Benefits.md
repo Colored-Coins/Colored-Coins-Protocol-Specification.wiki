@@ -4,6 +4,7 @@ In this section we list some of the benefits of the new implementation of the co
 * [Coherent issuance policy](#coherent-issuance-policy)
 * [Better Performance & efficiency](#better-performance--efficiency)
 * [Smart Contracts capabilities](#smart-contracts-capabilities)
+* [Issuer Verification capabilities](#issuer-verification-capabilities)
 
 # Better metadata handling
 This protocol specifies for the first time, a clear method of creating and storing the metadata for colored coins transaction:
