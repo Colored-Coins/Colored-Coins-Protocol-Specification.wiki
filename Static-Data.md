@@ -62,13 +62,20 @@ The general syntax of the **userData** key is thus
 ```
 userData : {
       meta: [
-              {key_1, value_1, type_1},
-              {key_1, value_1, type_1},...
+              {key: String, value: String, type: String},
+              {key: String, value: String, type: String},
+               .......
             ],
-      user_key1: user_value_1,
-      user_key1: user_value_1,...
+      user_key: user_value,
+      user_key: user_value,
+      ...
      },
 ```
 
-# Metadata encryption
+### Metadata Encryption
 
+The colored coins protocol supports the use of [RSA public keys](https://en.wikipedia.org/wiki/RSA_(cryptosystem)) for metadata encryption.
+Any (or all) of the [free JSON user data](Static-Data#free-json) **values** can be encrypted by specifying the corresponding JSON **keys** and specifying 
+* The [format](https://tls.mbed.org/kb/cryptography/asn1-key-structures-in-der-and-pem): ‘pem’ or ‘der’ 
+* The [padding scheme](https://en.wikipedia.org/wiki/RSA_(cryptosystem)#Padding_schemes) ‘pkcs1’ or ‘pkcs8’
+The protocol itself does not lend support to metadata encryption key management.
