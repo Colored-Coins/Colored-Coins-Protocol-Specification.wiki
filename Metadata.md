@@ -38,18 +38,18 @@ The general metadata syntax is the following:
 <pre>
 {
   <b>metadata</b>: {
-    [assetId](Static%20Data#assetid): String,
-    <b>assetName</b>: String,
-    <b>assetGenesis</b>: String,
-    <b>issuer</b>: String,
-    <b>description</b>: String,
-    <b>urls</b>: [
+    <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Static%20Data#assetid">assetId</a>: String,
+    <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Static%20Data#assetname">assetName</a>: String,
+    <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Static%20Data#assetname">assetGenesis</a>: String,
+    <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Static%20Data#issuer">issuer</a>: String,
+    <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Static%20Data#description">description</a>: String,
+    <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Static%20Data#urls">urls</a>: [
          {name: String, url: String, mimeType: String, dataHash: String },
          {name: String, url: String, mimeType: String, dataHash: String },
          ...
       ], 
-    <b>userData</b> : {
-      <b>meta</b>: [
+    <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Static%20Data#userdata">userData</a> : {
+      <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Static%20Data#meta">meta</a>: [
               {key_1, value_1, type_1},
               {key_2, value_2, type_2},
               ...
@@ -58,7 +58,7 @@ The general metadata syntax is the following:
       user_key2: user_value_2,
       ...
      },
-    <b>encryptions</b>: [
+    <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Static%20Data#metadata-encryption">encryptions</a>: [
         {key: "user_key1", pubKey: 'RSA Public Key',format:'pem|der',type:'pkcs1|pkcs8' },
         ...
     ],  
