@@ -45,7 +45,8 @@ The general metadata syntax is the following:
     <b>description</b>: String,
     <b>urls</b>: [
          {name: String, url: String, mimeType: String, dataHash: String },
-         {name: String, url: String, mimeType: String, dataHash: String },...
+         {name: String, url: String, mimeType: String, dataHash: String },
+         ...
       ], 
     <b>userData</b> : {
       <b>meta</b>: [
