@@ -37,11 +37,15 @@ Both issuers and holders of an asset can thus refer unambiguously to the origina
 ## userData
 A list of free JSON objects.
 ### meta 
-A special key named ```meta``` is used to allow the [colored coins explorer](http://coloredcoins.org/explore) and client side applications to display said data.
-The value of the ```meta``` key should be an array of ```{key,value,type}``` objects that will be displayed by the explorer.
-  
-Data Types that will be parsed by the explorer:  
-```String, Number, Boolean, Date, URL, Email```  
+A special key named `meta` is used to allow the [colored coins explorer](http://coloredcoins.org/explore) and client side applications to display said data.
+The value of the `meta` key should be an array of `{key,value,type}` objects that will be displayed by the explorer.
+```
+{key: String, value: String, type: String}
+```  
+Data Types that are currently parsed by the explorer:  
+```
+String, Number, Boolean, Date, URL, Email
+```  
 
 if a Type is not specified the parser defaults to the JSON datatype (String, Number or Boolean)
 
@@ -49,8 +53,6 @@ Examples:
 
 ```
 {key: "user name", value: "username", type: "String"}
-```
-```
 {key: "birthday", value: "01/01/1970", type: "Date"}
 ```
 
@@ -77,7 +79,5 @@ userData : {
 The colored coins protocol supports the use of [RSA public keys](https://en.wikipedia.org/wiki/RSA_(cryptosystem)) for metadata encryption.
 Any (or all) of the [free JSON user data](Static-Data#free-json) **values** can be encrypted by specifying 
 * The JSON **key** whose value is to be encrypted  
-* The [format](https://tls.mbed.org/kb/cryptography/asn1-key-structures-in-der-and-pem): ‘pem’ or ‘der’ 
-* The [padding scheme](https://en.wikipedia.org/wiki/RSA_(cryptosystem)#Padding_schemes) ‘pkcs1’ or ‘pkcs8’
-
-The protocol itself does not lend support to metadata encryption key management.
+* The [format](https://tls.mbed.org/kb/cryptography/asn1-key-structures-in-der-and-pem): `pem` or `der` 
+* The [padding scheme](https://en.wikipedia.org/wiki/RSA_(cryptosystem)#Padding_schemes): `pkcs1` or `pkcs8`
