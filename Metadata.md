@@ -38,7 +38,7 @@ The general metadata syntax is the following:
 <pre>
 {
   <b>metadata</b>: {
-    <b>assetId</b>: String,
+    [assetId](Static%20Data#assetid): String,
     <b>assetName</b>: String,
     <b>assetGenesis</b>: String,
     <b>issuer</b>: String,
