@@ -105,49 +105,49 @@ However, even though the basic colored coins code will ignore other keys, any on
 ## Example
 <pre>
 metadata: {
-    <b>assetId</b>:'LDJMbzwCBWhrrXpKS7TrCfoAWYgXQhwZg1G6R',
-    <b>assetName</b>: "Time Machine",        
-    <b>issuer</b>: "Dr. Emmet Brown", 
-    <b>description</b>: "The flux capacitor will send us back to the future",
-    <b>urls</b>: [
-      {
-         <b>name</b>: "imdb",
-         <b>url</b>: "http://www.imdb.com/title/tt0088763/",
-         <b>mimeType</b>: "text/html",
-         <b>dataHash</b>: "249e3e3c77d07d8fe8984a47bbbab8c89aeb8b1dadf4e2ff47db42a3e5a1c126"
-      }
-    ],
-    <b>encryptions</b>: [
-      {
-        <b>key</b>: "Undelrying Physics",
-        <b>pubKey</b>: "-----BEGIN RSA PUBLIC KEY-----\nMIIBCgKCAQEA0hw6PRO9RpHRf/pdpEMfD01odzBTaheuA1JxunVTq+/X1hGSUrpRWMIM/tp8\n9DQod6K+6Bo/2CmoZxkWPOk45tbU9QE4Cb532n+MIkzsmbvmM+i49UXSqC8v44MGKTVLb7X2\nPogItSM3lqH4KpZR3cM/JDarfS1R77U/OMDZ/YECDPbcwKPdSLQHhWJ1c9cX5+0lCSDt1WXY\n4XX+hH64C+L/Ss4dMP2kpyHvbsBYpGdLu7AmcDmHtCOl2rXR1z4E0asYGiojw3PI56ATOndS\n30ABKKgQTAExjPQ24BtJYhfJ+zD5zHhztizPPfOwrID2HTfGwVTwfXinV4bpoFfwhwIDAQAB\n-----END RSA PUBLIC KEY-----\n",
-        <b>format</b>: "pem",
-        <b>type</b>: "pkcs1"
-      }
-    ],
-    <b>verifications</b>: {
-      <b>social</b>:{
-        <b>twitter</b>:{
-          <b>assetID</b>: 'LJEC6Q2h9JKNvZqEC87TbEXvxm4br1uivb2QX',
-          <b>pid</b>: '651645990554968064'
-        },
-        <b>facebook</b>:{
-          <b>assetID</b>: 'LJEC6Q2h9JKNvZqEC87TbEXvxm4br1uivb2QX',
-          <b>uid</b>: '1232952150',
-          <b>pid</b>: '486035954907151'
-        },
-        <b>github</b>:{
-          <b>assetID</b>: 'LJEC6Q2h9JKNvZqEC87TbEXvxm4br1uivb2QX',
-          <b>pid</b>: '6c704f5759927212e714'
-        }
+  <b>assetId</b>:'LDJMbzwCBWhrrXpKS7TrCfoAWYgXQhwZg1G6R',
+  <b>assetName</b>: "Time Machine",        
+  <b>issuer</b>: "Dr. Emmet Brown", 
+  <b>description</b>: "The flux capacitor will send us back to the future",
+  <b>urls</b>: [
+    {
+       <b>name</b>: "imdb",
+       <b>url</b>: "http://www.imdb.com/title/tt0088763/",
+       <b>mimeType</b>: "text/html",
+       <b>dataHash</b>: "249e3e3c77d07d8fe8984a47bbbab8c89aeb8b1dadf4e2ff47db42a3e5a1c126"
+    }
+  ],
+  <b>encryptions</b>: [
+    {
+      <b>key</b>: "Undelrying Physics",
+      <b>pubKey</b>: "-----BEGIN RSA PUBLIC KEY-----\nMIIBCgKCAQEA0hw6PRO9RpHRf/pdpEMfD01odzBTaheuA1JxunVTq+/X1hGSUrpRWMIM/tp8\n9DQod6K+6Bo/2CmoZxkWPOk45tbU9QE4Cb532n+MIkzsmbvmM+i49UXSqC8v44MGKTVLb7X2\nPogItSM3lqH4KpZR3cM/JDarfS1R77U/OMDZ/YECDPbcwKPdSLQHhWJ1c9cX5+0lCSDt1WXY\n4XX+hH64C+L/Ss4dMP2kpyHvbsBYpGdLu7AmcDmHtCOl2rXR1z4E0asYGiojw3PI56ATOndS\n30ABKKgQTAExjPQ24BtJYhfJ+zD5zHhztizPPfOwrID2HTfGwVTwfXinV4bpoFfwhwIDAQAB\n-----END RSA PUBLIC KEY-----\n",
+      <b>format</b>: "pem",
+      <b>type</b>: "pkcs1"
+    }
+  ],
+  <b>verifications</b>: {
+    <b>social</b>:{
+      <b>twitter</b>:{
+        <b>assetID</b>: 'LJEC6Q2h9JKNvZqEC87TbEXvxm4br1uivb2QX',
+        <b>pid</b>: '651645990554968064'
       },
-      <b>domain</b>:{
-        <b>url</b>:"https://www.example.com",
-        <b>path</b>:"assets.txt"
+      <b>facebook</b>:{
+        <b>assetID</b>: 'LJEC6Q2h9JKNvZqEC87TbEXvxm4br1uivb2QX',
+        <b>uid</b>: '1232952150',
+        <b>pid</b>: '486035954907151'
       },
-      <b>signed</b>:{
-        <b>message</b>: "We at example.com verifying issuance of colored coins asset with asset ID [LJEC6Q2h9JKNvZqEC87TbEXvxm4br1uivb2QX].",
-        <b>signed_message</b>: "-----BEGIN CMS-----
+      <b>github</b>:{
+        <b>assetID</b>: 'LJEC6Q2h9JKNvZqEC87TbEXvxm4br1uivb2QX',
+        <b>pid</b>: '6c704f5759927212e714'
+      }
+    },
+    <b>domain</b>:{
+      <b>url</b>:"https://www.example.com",
+      <b>path</b>:"assets.txt"
+    },
+    <b>signed</b>:{
+      <b>message</b>: "We at example.com verifying issuance of colored coins asset with asset ID [LJEC6Q2h9JKNvZqEC87TbEXvxm4br1uivb2QX].",
+      <b>signed_message</b>: "-----BEGIN CMS-----
 MIIFawYJKoZIhvcNAQcCoIIFXDCCBVgCAQExDzANBglghkgBZQMEAgEFADCBgQYJ
 KoZIhvcNAQcBoHQEcldlIGF0IGV4YW1wbGUuY29tIHZlcmlmeWluZyBpc3N1YW5j
 ZSBvZiBjb2xvcmVkIGNvaW5zIGFzc2V0IHdpdGggYXNzZXQgSUQgW0xKRUM2UTJo
@@ -178,7 +178,7 @@ mXt5awcgLEztzM+/W7HMPDS+neKGwFtDdjZgNOQjGKehnjWv8vDeslIxVq+FHlAy
 0GYd2y14RwTxejIU1mpXRP6I1J8/9OwUNmW8J1oELi9qgx/WdeppXwZma9QLWBU7
 qZT5uAGldHG1UJl+sJ266J96wB5TyvCXzdT+G5Pw7as3tn1GIXel/hXIMu0Nq00=
 -----END CMS-----",
-       <b>cert</b>: "-----BEGIN CERTIFICATE-----
+     <b>cert</b>: "-----BEGIN CERTIFICATE-----
 MIIC/zCCAeegAwIBAgIBATANBgkqhkiG9w0BAQUFADAaMQswCQYDVQQGEwJVUzEL
 MAkGA1UECgwCWjQwHhcNMTMwODI4MTgyODM0WhcNMjMwODI4MTgyODM0WjAaMQsw
 CQYDVQQGEwJVUzELMAkGA1UECgwCWjQwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAw
@@ -197,15 +197,15 @@ Qy/7/0+9pk2DPhK1XzdOovlSrkRt+GcEpGnUXnzACXDBbO0+Wrk+hcjEkQRRK1bW
 C2D/MenST2/X6hTKyGXpg3Eg2h3iLvUtwcNny0hRKstc73Jl9xR3qXfXKJH0ThTl
 q0gq
 -----END CERTIFICATE-----"
-      }
-    },               
-    <b>userData</b> :{
-      <b>meta</b>: [
-        {<b>key</b>: 'Weight', <b>value</b>: 50000,      <b>type</b>: 'Number'},
-        {<b>key</b>: 'Model',  <b>value</b>: "Delorean", <b>type</b>: 'String'},       
-             ],
-      <b>technology</b>: 'flux capacitor 666',
-      <b>"Undelrying Physics"</b>: 'This magnetic flux calculator calculates the magnetic flux of an object based on the magnitude of the magnetic field which the object emanates and the area of the object, according to the formula, Φ=BA, if the magnetic field is at a 90° angle (perpendicular) to the area of the object. If the magnetic field is not perpendicular to the object, then use the calculator below, which computes the magnetic flux at non-perpendicular angles. The magnetic flux is directly proportional to the magnitude of the magnetic field emanating from the object and the area of the object. The greater the magnetic field, the greater the magnetic flux. Conversely, the smaller the magnetic field, the smaller the flux. The area of the object has the same direct relationship. The greater the area of an object, the greater the flux. Conversely, the smaller the area, the smaller the magnetic flux.'
-    } 
-  }
+    }
+  },               
+  <b>userData</b> :{
+    <b>meta</b>: [
+      {<b>key</b>: 'Weight', <b>value</b>: 50000,      <b>type</b>: 'Number'},
+      {<b>key</b>: 'Model',  <b>value</b>: "Delorean", <b>type</b>: 'String'},       
+    ],
+    <b>technology</b>: 'flux capacitor 666',
+    <b>"Undelrying Physics"</b>: 'This magnetic flux calculator calculates the magnetic flux of an object based on the magnitude of the magnetic field which the object emanates and the area of the object, according to the formula, Φ=BA, if the magnetic field is at a 90° angle (perpendicular) to the area of the object. If the magnetic field is not perpendicular to the object, then use the calculator below, which computes the magnetic flux at non-perpendicular angles. The magnetic flux is directly proportional to the magnitude of the magnetic field emanating from the object and the area of the object. The greater the magnetic field, the greater the magnetic flux. Conversely, the smaller the magnetic field, the smaller the flux. The area of the object has the same direct relationship. The greater the area of an object, the greater the flux. Conversely, the smaller the area, the smaller the magnetic flux.'
+  } 
+}
 </pre>
