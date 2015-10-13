@@ -85,7 +85,7 @@ Issuer verification is the process of linking a digital asset to the real world 
 Colored coins based assets obtain value through a real-world promise by the asset issuers that they are willing to redeem the digital token for something of value in the real world.
 Users are likely to assign value to digital tokens that can be proved to have been issued by a reputable company or individual. Verifying asset authenticity is thus at the heart of the value proposition offered by the colored coins protocol.
 
-The colored coins protocol supports three methods of issuer verification:
+The colored coins protocol [supports](Static%20Data#issuer-verification) three methods of issuer verification:
 * **Social**: Tying into the issuer's social graph
 * **Domain**: Placing a file on an _SSL certified_ server
 * **Signed**: Signing a message with a _certified_ Private-Public Key pair
