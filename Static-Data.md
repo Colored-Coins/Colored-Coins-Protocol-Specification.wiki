@@ -74,7 +74,7 @@ userData : {
      },
 ```
 
-### Metadata Encryption
+## Metadata Encryption
 
 The colored coins protocol supports the use of [RSA public keys](https://en.wikipedia.org/wiki/RSA_(cryptosystem)) for metadata encryption.
 Any (or all) of the [free JSON user data](Static-Data#free-json) **values** can be encrypted by specifying 
