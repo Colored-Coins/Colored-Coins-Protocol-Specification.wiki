@@ -82,9 +82,30 @@ Any (or all) of the [free JSON user data](Static-Data#free-json) **values** can 
 * The [format](https://tls.mbed.org/kb/cryptography/asn1-key-structures-in-der-and-pem): `pem` or `der` 
 * The [padding scheme](https://en.wikipedia.org/wiki/RSA_(cryptosystem)#Padding_schemes): `pkcs1` or `pkcs8`
 
+To encrypt user metadata add an **encryptions** key whose value is an array, each element of the array is a JSON of the form
+<pre>
+ {
+   <b>key</b>:String, 
+   <b>pubKey</b>:String, 
+   <b>format</b>:String, 
+   <b>type</b>:String
+  }
+</pre>
+Where
+* pubKey: An RSA public key
+* format: The RSA public key [format](https://tls.mbed.org/kb/cryptography/asn1-key-structures-in-der-and-pem) (`pem` or `der`)
+* type: The RSA [padding scheme](https://en.wikipedia.org/wiki/RSA_(cryptosystem)#Padding_schemes) ( `pkcs1` or `pkcs8`)
+```
+  <b>encryptions</b>: [
+        {key: "user_key", pubKey: 'RSA Public Key',format:'pem|der',type:'pkcs1|pkcs8' },
+```
+Here is [an example](Metadata#example).
+
+
 ## Issuer Verification
 Asset issuers can select three methods of verification to increase user confidence in the value of assets that they issue. The point is to create linkages (of various strengths) to the issuer real world identity.
 ### Tying into a social graph
 An asset issuer can use one or more social channels (e.g. Twitter, Facebook, Github) to notify about an asset issuance. A link to this social media post can then be embedded in the asset metadata, linking the asset to the entity that controls the social media accounts. 
+Th
 ### Placing a file behind SSL
-An asset issuer that owns a web server (for example a company) can 
+An asset issuer (for example a company) that owns a web server with an SSL certificate can place a file with 
