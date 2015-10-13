@@ -26,12 +26,12 @@ Generally, the data section consists of various static data fields while the rul
 
 [Static Data](Static Data) goes under the **metadata** key, [Rules](Rules) go under the **Rules** key.
 
-```
+<pre>
 {
-  metadata: {...Static data goes here...},
-  rules: {...Rule definitions go here...}
+  <b>metadata</b>: {...Static data goes here...},
+  <b>rules</b>: {...Rule definitions go here...}
 }
-```
+</pre>
 
 The general metadata syntax is the following:
 
