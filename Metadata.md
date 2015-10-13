@@ -111,10 +111,10 @@ metadata: {
   <b>description</b>: "The flux capacitor will send us back to the future",
   <b>urls</b>: [
     {
-       <b>name</b>: "imdb",
-       <b>url</b>: "http://www.imdb.com/title/tt0088763/",
-       <b>mimeType</b>: "text/html",
-       <b>dataHash</b>: "249e3e3c77d07d8fe8984a47bbbab8c89aeb8b1dadf4e2ff47db42a3e5a1c126"
+      <b>name</b>: "imdb",
+      <b>url</b>: "http://www.imdb.com/title/tt0088763/",
+      <b>mimeType</b>: "text/html",
+      <b>dataHash</b>: "249e3e3c77d07d8fe8984a47bbbab8c89aeb8b1dadf4e2ff47db42a3e5a1c126"
     }
   ],
   <b>encryptions</b>: [
