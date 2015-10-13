@@ -64,19 +64,11 @@ The general metadata syntax is the following:
     ],
     <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Static%20Data#issuer-verification" target="_blank">verifications</a>: {
       <b>social</b>:{
-        <b>twitter</b>:{
+        <b>network</b>:{
           <b>assetID</b>: 'the asset's id',
-          <b>pid</b>: 'twitter tweet id'
-        },
-        <b>facebook</b>:{
-          <b>assetID</b>: 'the asset's id',
-          <b>uid</b>: 'facebook profile/user id',
-          <b>pid</b>: 'facebook post id'
-        },
-        <b>github</b>:{
-          <b>assetID</b>: 'the asset's id',
-          <b>pid</b>: 'github gist id'
-        }
+          <b>pid</b>: 'post id',
+          ....
+        }        
      },
       <b>domain</b>:{
         <b>url</b>:"https://.....",
