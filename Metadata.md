@@ -44,16 +44,16 @@ The general metadata syntax is the following:
     <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Static%20Data#issuer" target="_blank">issuer</a>: String,
     <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Static%20Data#description" target="_blank">description</a>: String,
     <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Static%20Data#urls" target="_blank">urls</a>: [
-         {name: String, url: String, mimeType: String, dataHash: String },
-         {name: String, url: String, mimeType: String, dataHash: String },
-         ...
-      ], 
+       {name: String, url: String, mimeType: String, dataHash: String },
+       {name: String, url: String, mimeType: String, dataHash: String },
+       ...
+    ], 
     <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Static%20Data#userdata" target="_blank">userData</a> : {
       <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Static%20Data#meta" target="_blank">meta</a>: [
-              {key: String, value: String, type: String},
-              {key: String, value: String, type: String},
-              ...
-            ],
+        {key: String, value: String, type: String},
+        {key: String, value: String, type: String},
+        ...
+      ],
       user_key: user_value,
       user_key: user_value,
       ...
@@ -61,7 +61,33 @@ The general metadata syntax is the following:
     <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Static%20Data#metadata-encryption" target="_blank">encryptions</a>: [
         {key: "user_key", pubKey: 'RSA Public Key',format:'pem|der',type:'pkcs1|pkcs8' },
         ...
-    ],  
+    ],
+    <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Static%20Data#issuer-verification" target="_blank">verifications</a>: {
+    <b>social</b>:{
+      <b>twitter</b>:{
+         <b>assetID</b>: 'the asset's id',
+         <b>pid</b>: 'twitter tweet id'
+      },
+      <b>facebook</b>:{
+         <b>assetID</b>: 'the asset's id',
+         <b>uid</b>: 'facebook profile/user id',
+         <b>pid</b>: 'facebook post id'
+      },
+      <b>github</b>:{
+         <b>assetID</b>: 'the asset's id',
+         <b>pid</b>: 'github gist id'
+      }
+   },
+   <b>domain</b>:{
+      <b>url</b>:"https://.....",
+      <b>path</b>:"assets.txt"
+   },
+   <b>signed</b>:{
+      <b>message</b>: "We at ... verifying issuance of colored coins asset with asset ID [...].",
+      <b>signed_message</b>: "-----BEGIN CMS-----...-----END CMS-----",
+      <b>cert</b>: "-----BEGIN CERTIFICATE-----...-----END CERTIFICATE-----"
+      }
+    }
   },
   <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Rules" target="_blank">rules</a>: {
     <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Rules#fees" target="_blank">fees</a>: [{}],
