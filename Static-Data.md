@@ -81,3 +81,10 @@ Any (or all) of the [free JSON user data](Static-Data#free-json) **values** can 
 * The JSON **key** whose value is to be encrypted  
 * The [format](https://tls.mbed.org/kb/cryptography/asn1-key-structures-in-der-and-pem): `pem` or `der` 
 * The [padding scheme](https://en.wikipedia.org/wiki/RSA_(cryptosystem)#Padding_schemes): `pkcs1` or `pkcs8`
+
+## Issuer Verification
+Asset issuers can select three methods of verification to increase user confidence in the value of assets that they issue. The point is to create linkages (of various strengths) to the issuer real world identity.
+### Tying into a social graph
+An asset issuer can use one or more social channels (e.g. Twitter, Facebook, Github) to notify about an asset issuance. A link to this social media post can then be embedded in the asset metadata, linking the asset to the entity that controls the social media accounts. 
+### Placing a file behind SSL
+An asset issuer that owns a web server (for example a company) can 
