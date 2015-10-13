@@ -50,13 +50,16 @@ The general metadata syntax is the following:
     <b>userData</b> : {
       <b>meta</b>: [
               {key_1, value_1, type_1},
-              {key_1, value_1, type_1},...
+              {key_2, value_2, type_2},
+              ...
             ],
       user_key1: user_value_1,
-      user_key1: user_value_1,...
+      user_key2: user_value_2,
+      ...
      },
     <b>encryptions</b>: [
-        {key: "user_key1", pubKey: 'RSA Public Key',format:'pem|der',type:'pkcs1|pkcs8' },...
+        {key: "user_key1", pubKey: 'RSA Public Key',format:'pem|der',type:'pkcs1|pkcs8' },
+        ...
     ],  
   },
   <b>rules</b>: {
