@@ -86,6 +86,6 @@ Colored coins based assets obtain value through a real-world promise by the asse
 Users are likely to assign value to digital tokens that can be proved to have been issued by a reputable company or individual. Verifying asset authenticity is thus at the heart of the value proposition offered by the colored coins protocol.
 
 The colored coins protocol supports three methods of issuer verification:
-* Tying into the issuer's social graph
-* Placing a file on an SSL certified server
-* Signing a message with a certified Public Key
+* **Social**: Tying into the issuer's social graph
+* **Domain**: Placing a file on an _SSL certified_ server
+* **Signed**: Signing a message with a _certified_ Private-Public Key pair
