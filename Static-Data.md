@@ -117,6 +117,7 @@ Issuer verification is supported by adding a **verifications** key to the metada
       <b>social_media</b>:{
          <b>assetID</b>: 'The asset's ID',
          <b>pid</b>: 'The post's ID',
+         <b>uid</b>: 'The user's ID (for facebook's graph api)',
          .........          
       },
        ..........
@@ -143,7 +144,7 @@ Each social media requires slightly different data, so for example we can have
       },
       <b>facebook</b>:{
          <b>assetID</b>: 'LJEC6Q2h9JKNvZqEC87TbEXvxm4br1uivb2QX',
-         <b>uid</b>: '1232952150'
+         <b>uid</b>: '1232952150',
          <b>pid</b>: '486035954907151'
       },
       <b>github</b>:{
