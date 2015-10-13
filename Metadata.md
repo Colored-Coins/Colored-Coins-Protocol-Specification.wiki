@@ -110,20 +110,20 @@ metadata: {
     <b>issuer</b>: "Dr. Emmet Brown", 
     <b>description</b>: "The flux capacitor will send us back to the future",
     <b>urls</b>: [
-              {
-          <b>name</b>: "imdb",
-          <b>url</b>: "http://www.imdb.com/title/tt0088763/",
-          <b>mimeType</b>: "text/html",
-          <b>dataHash</b>: "249e3e3c77d07d8fe8984a47bbbab8c89aeb8b1dadf4e2ff47db42a3e5a1c126"
-        }
-              ],
+      {
+         <b>name</b>: "imdb",
+         <b>url</b>: "http://www.imdb.com/title/tt0088763/",
+         <b>mimeType</b>: "text/html",
+         <b>dataHash</b>: "249e3e3c77d07d8fe8984a47bbbab8c89aeb8b1dadf4e2ff47db42a3e5a1c126"
+      }
+    ],
     <b>encryptions</b>: [
-                {
-          <b>key</b>: "Undelrying Physics",
-          <b>pubKey</b>: "-----BEGIN RSA PUBLIC KEY-----\nMIIBCgKCAQEA0hw6PRO9RpHRf/pdpEMfD01odzBTaheuA1JxunVTq+/X1hGSUrpRWMIM/tp8\n9DQod6K+6Bo/2CmoZxkWPOk45tbU9QE4Cb532n+MIkzsmbvmM+i49UXSqC8v44MGKTVLb7X2\nPogItSM3lqH4KpZR3cM/JDarfS1R77U/OMDZ/YECDPbcwKPdSLQHhWJ1c9cX5+0lCSDt1WXY\n4XX+hH64C+L/Ss4dMP2kpyHvbsBYpGdLu7AmcDmHtCOl2rXR1z4E0asYGiojw3PI56ATOndS\n30ABKKgQTAExjPQ24BtJYhfJ+zD5zHhztizPPfOwrID2HTfGwVTwfXinV4bpoFfwhwIDAQAB\n-----END RSA PUBLIC KEY-----\n",
-          <b>format</b>: "pem",
-          <b>type</b>: "pkcs1"
-        }
+      {
+        <b>key</b>: "Undelrying Physics",
+        <b>pubKey</b>: "-----BEGIN RSA PUBLIC KEY-----\nMIIBCgKCAQEA0hw6PRO9RpHRf/pdpEMfD01odzBTaheuA1JxunVTq+/X1hGSUrpRWMIM/tp8\n9DQod6K+6Bo/2CmoZxkWPOk45tbU9QE4Cb532n+MIkzsmbvmM+i49UXSqC8v44MGKTVLb7X2\nPogItSM3lqH4KpZR3cM/JDarfS1R77U/OMDZ/YECDPbcwKPdSLQHhWJ1c9cX5+0lCSDt1WXY\n4XX+hH64C+L/Ss4dMP2kpyHvbsBYpGdLu7AmcDmHtCOl2rXR1z4E0asYGiojw3PI56ATOndS\n30ABKKgQTAExjPQ24BtJYhfJ+zD5zHhztizPPfOwrID2HTfGwVTwfXinV4bpoFfwhwIDAQAB\n-----END RSA PUBLIC KEY-----\n",
+        <b>format</b>: "pem",
+        <b>type</b>: "pkcs1"
+      }
     ],
     <b>verifications</b>: {
       <b>social</b>:{
