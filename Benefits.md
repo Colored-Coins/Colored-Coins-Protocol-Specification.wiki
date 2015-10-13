@@ -74,8 +74,17 @@ There are a few possibilities:
 * Next is the option of keeping the full history a transactions relevant to assets in the wallet, regardless of whether those transactions involve addresses owned by the wallet. For example, say 100 units of an asset are issued. 50 units are sent to an address owned by the wallet and 50 to an address that is not owned by the wallet. In the case at hand the wallet will keep full data about the subgraph of transactions originating from the 50 units sent to the *other* address. 
 * The least expensive option, and the one used by the new colored coin implementation is that of keeping full history only about transactions involving addresses owned by the wallet. The thin client will backtrack through blocks all the way to each asset issuance and keep only that data. In other words, the wallet just needs to know the subgraph of transactions that lead directly to the assets in the wallet.
 
-
 # Smart Contracts capabilities
 
 The new colored coins protocol implementation includes a **[Rule Engine](Rules)** that operates on rules specified in the [metadata](Metadata) of an asset.
 Rules may be [Open or Locked](Rules#inheritance), when Open any one issuing or transferring the asset may add to the rule-set, when Locked the rule becomes immutable.
+
+# Issuer Verification capabilities
+Issuer verification is the process of linking a digital asset to the real world identity that issued it. 
+Colored coins based assets obtain value through a real-world promise by the asset issuers that they are willing to redeem the digital token for something of value in the real world.
+Users are likely to assign value to digital tokens that can be proved to have been issued by a reputable company or individual. Verifying asset authenticity is thus at the heart of the value proposition offered by the colored coins protocol.
+
+The colored coins protocol supports three methods of issuer verification:
+* Tying into the issuer's social graph
+* Placing a file on an SSL certified server
+* Signing a message with a certified Public Key
