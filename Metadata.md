@@ -28,8 +28,8 @@ Generally, the data section consists of various static data fields while the rul
 
 <pre>
 {
-  <b>metadata</b>: {...Static data goes here...},
-  <b>rules</b>: {...Rule definitions go here...}
+  <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Static%20Data" target="_blank">metadata</a>: {...Static data goes here...},
+  <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Rules" target="_blank">rules</a>: {...Rule definitions go here...}
 }
 </pre>
 
