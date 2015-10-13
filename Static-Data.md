@@ -82,7 +82,16 @@ Any (or all) of the [free JSON user data](Static-Data#free-json) **values** can 
 * The [format](https://tls.mbed.org/kb/cryptography/asn1-key-structures-in-der-and-pem): `pem` or `der` 
 * The [padding scheme](https://en.wikipedia.org/wiki/RSA_(cryptosystem)#Padding_schemes): `pkcs1` or `pkcs8`
 
-To encrypt user metadata add an **encryptions** key whose value is an array, each element of the array is a JSON of the form
+To encrypt user metadata add an **encryptions** key whose value is an array
+<pre>
+<b>encryptions</b>: 
+ [
+   {key: "user_key", pubKey: 'RSA Public Key',format:'pem|der',type:'pkcs1|pkcs8' },
+   {key: "user_key", pubKey: 'RSA Public Key',format:'pem|der',type:'pkcs1|pkcs8' },
+   .......
+ ]
+</pre>
+each element of the array is a JSON of the form
 <pre>
  {
    <b>key</b>:String, 
@@ -92,13 +101,11 @@ To encrypt user metadata add an **encryptions** key whose value is an array, eac
   }
 </pre>
 Where
-* pubKey: An RSA public key
-* format: The RSA public key [format](https://tls.mbed.org/kb/cryptography/asn1-key-structures-in-der-and-pem) (`pem` or `der`)
-* type: The RSA [padding scheme](https://en.wikipedia.org/wiki/RSA_(cryptosystem)#Padding_schemes) ( `pkcs1` or `pkcs8`)
-```
-  <b>encryptions</b>: [
-        {key: "user_key", pubKey: 'RSA Public Key',format:'pem|der',type:'pkcs1|pkcs8' },
-```
+* **key**: The [free JSON user data](Static-Data#free-json) key whose value is to be encrypted
+* **pubKey**: An RSA public key
+* **format**: The RSA public key [format](https://tls.mbed.org/kb/cryptography/asn1-key-structures-in-der-and-pem) (`pem` or `der`)
+* **type**: The RSA [padding scheme](https://en.wikipedia.org/wiki/RSA_(cryptosystem)#Padding_schemes) ( `pkcs1` or `pkcs8`)
+
 Here is [an example](Metadata#example).
 
 
