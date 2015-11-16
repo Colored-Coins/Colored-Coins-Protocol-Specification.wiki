@@ -115,16 +115,12 @@ Issuer verification is supported by adding a **verifications** key to the metada
  <b>verifications</b>: {
    <b>social</b>:{
       <b>social_media</b>:{
-         <b>assetID</b>: 'The asset's ID',
-         <b>pid</b>: 'The post's ID',
-         <b>uid</b>: 'The user's ID (for facebook's graph api)',
          .........          
       },
        ..........
    },
    <b>domain</b>:{
-      <b>url</b>:"https://......",
-      <b>path</b>:"assets.txt"
+      <b>url</b>:"https://www.example.com/path/to/file/filename.txt"
    },
    <b>signed</b>:{
       <b>message</b>: "plain text message",
@@ -139,22 +135,14 @@ Each social media requires slightly different data, so for example we can have
  <b>verifications</b>: {
    <b>social</b>:{
       <b>twitter</b>:{
-         <b>assetID</b>: 'LJEC6Q2h9JKNvZqEC87TbEXvxm4br1uivb2QX',
-         <b>pid</b>: '651645990554968064'
-      },
-      <b>facebook</b>:{
-         <b>assetID</b>: 'LJEC6Q2h9JKNvZqEC87TbEXvxm4br1uivb2QX',
-         <b>uid</b>: '1232952150',
-         <b>pid</b>: '486035954907151'
+         <b>username</b>: 'my_username'
       },
       <b>github</b>:{
-         <b>assetID</b>: 'LJEC6Q2h9JKNvZqEC87TbEXvxm4br1uivb2QX',
-         <b>pid</b>: '6c704f5759927212e714'
+         <b>gist_id</b>: '6c704f5759927212e714'
       }
    },
    <b>domain</b>:{
-      <b>url</b>:"https://www.example.com",
-      <b>path</b>:"assets.txt"
+      <b>url</b>:"https://www.example.com/digital_assets/assets.txt"
    },
    <b>signed</b>:{
       <b>message</b>: "We at example.com verifying issuance of colored coins asset with asset ID [LJEC6Q2h9JKNvZqEC87TbEXvxm4br1uivb2QX].",
