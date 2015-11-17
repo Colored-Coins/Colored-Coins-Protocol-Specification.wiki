@@ -12,6 +12,7 @@
      1. [Transfer Instructions](Transfer Instructions)
      1. [Asset IDs](Asset ID)
      1. [Colored Addresses](Colored Addresses)
+     1. [Asset Verification](Asset Verification)
  1. [Metadata Handling](Metadata)
     1. [Static Data](Static Data)
     1. [Rules](Rules)
