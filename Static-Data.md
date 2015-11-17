@@ -125,7 +125,10 @@ Issuer verification is supported by adding a **verifications** key to the metada
 <pre>
  <b>verifications</b>: {
    <b>social</b>:{
-      <b>social_media</b>:{
+      <b>network_1</b>:{
+         .........          
+      },
+      <b>network_2</b>:{
          .........          
       },
        ..........
@@ -147,6 +150,9 @@ Each social media requires slightly different data, so for example we can have
    <b>social</b>:{
       <b>twitter</b>:{
          <b>username</b>: 'my_username'
+      },
+      <b>facebook</b>:{
+         <b>page_id</b>: '1233454356'
       },
       <b>github</b>:{
          <b>gist_id</b>: '6c704f5759927212e714'
