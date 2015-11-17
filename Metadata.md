@@ -64,15 +64,16 @@ The general metadata syntax is the following:
     ],
     <a href="https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/wiki/Static%20Data#issuer-verification" target="_blank">verifications</a>: {
       <b>social</b>:{
-        <b>network</b>:{
-          <b>assetID</b>: 'the asset's id',
-          <b>pid</b>: 'post id',
+        <b>network_1</b>:{ 
           ....
-        }        
+        },
+        <b>network_2</b>:{ 
+          ....
+        },
+       ....
      },
       <b>domain</b>:{
-        <b>url</b>:"https://.....",
-        <b>path</b>:"assets.txt"
+        <b>url</b>:"https://www.example.com/path/to/file/filename.txt"
       },
       <b>signed</b>:{
         <b>message</b>: "We at ... verifying issuance of colored coins asset with asset ID [...].",
@@ -120,22 +121,17 @@ metadata: {
   <b>verifications</b>: {
     <b>social</b>:{
       <b>twitter</b>:{
-        <b>assetID</b>: 'LJEC6Q2h9JKNvZqEC87TbEXvxm4br1uivb2QX',
-        <b>pid</b>: '651645990554968064'
+        <b>username</b>: 'my_username'
       },
       <b>facebook</b>:{
-        <b>assetID</b>: 'LJEC6Q2h9JKNvZqEC87TbEXvxm4br1uivb2QX',
-        <b>uid</b>: '1232952150',
-        <b>pid</b>: '486035954907151'
+        <b>page_id</b>: '1232952150'
       },
-      <b>github</b>:{
-        <b>assetID</b>: 'LJEC6Q2h9JKNvZqEC87TbEXvxm4br1uivb2QX',
-        <b>pid</b>: '6c704f5759927212e714'
+      <b>github</b>:{       
+        <b>gist_id</b>: '6c704f5759927212e714'
       }
     },
     <b>domain</b>:{
-      <b>url</b>:"https://www.example.com",
-      <b>path</b>:"assets.txt"
+      <b>url</b>:"https://www.example.com/digital_assets/assets.txt"
     },
     <b>signed</b>:{
       <b>message</b>: "We at example.com verifying issuance of colored coins asset with asset ID [LJEC6Q2h9JKNvZqEC87TbEXvxm4br1uivb2QX].",
