@@ -33,11 +33,11 @@ Verifying issuance of colored coins asset with ID #U3uPyQeyNRafPy7popDfhZui8Hsw9
 * Considering that this page should be dedicated to posting asset endorsment messages, you should probably name it properly and consider attaching an image and an appropriate description
 * Now that you have created the page, click on the "Settings" button
 
-![Finding the Facebook page settings button](/fixtures/images/fb_page_settings_button.png?raw=true "Finding the Facebook page settings button")
+![Finding the Facebook page settings button](images/fb_page_settings_button.png)
 
 * On the setting page, disable visitor posts
 
-![Disabling visitor posts on a Facebook page](/fixtures/images/fb_disable_visitors_posts.png?raw=true "Disabling visitor posts on a Facebook page")
+![Disabling visitor posts on a Facebook page](images/fb_disable_visitors_posts.png)
 
 * Grab the page ID from the url.
 The URL looks something like:
@@ -47,7 +47,7 @@ The URL looks something like:
 
 The page ID is the number at the end of the URL, in the above case it is `705379359593101`
 
-![Grab Facebook page id from URL](/fixtures/images/grabbing_fb_page_id.png?raw=true "Grab Facebook page id from URL")
+![Grab Facebook page id from URL](images/grabbing_fb_page_id.png)
 
 * Add the following element under the asset metadata `verifications` key, for example
 ```JSON
@@ -87,9 +87,9 @@ Verifying issuance of colored coins asset with ID #LKUYHRCMbqUNgfNCGFnXv1AvB5Pv8
 
 ```
 
-## Domain
+## Domain Verification
 
-* Place a text file on your server behind https
+* Place a text file on your server behind <pre>http<b>s</b></pre>
 * Let's say the path to the file is `https://www.yourcompany.com/assets.txt`
 * Add the following element under the asset metadata `verifications` key
 ```JSON
@@ -128,4 +128,3 @@ Verifying issuance of colored coins asset with ID #LKUYHRCMbqUNgfNCGFnXv1AvB5Pv8
 
 You can check that the results of this check match what you get from [ssl_checker](https://www.sslshopper.com/ssl-checker.html), or [digicert](https://www.digicert.com/help/)
 For example, surprisingly enough "https://www.target.com" doesn't pass the verification, and indeed, we [get the same result](https://www.sslshopper.com/ssl-checker.html#hostname=https://www.target.com) from ssl checker.
-
