@@ -44,8 +44,10 @@ The value of the `meta` key should be an array of `{key,value,type}` objects tha
 ```  
 Data Types that are currently parsed by the explorer:  
 ```
-String, Number, Boolean, Date, URL, Email
+String, Number, Boolean, Date, URL, Email, Array
 ```  
+
+the Array type expect an array of {key: String, value: String, type: String} objects, this allows building hierarchical data formation.
 
 if a Type is not specified the parser defaults to the JSON datatype (String, Number or Boolean)
 
@@ -54,6 +56,15 @@ Examples:
 ```
 {key: "user name", value: "username", type: "String"}
 {key: "birthday", value: "01/01/1970", type: "Date"}
+
+{
+    key: "company", 
+    value: [
+        {key: String, value: String, type: String},
+        {key: String, value: String, type: String}
+    ],
+    type: "Array"
+}
 ```
 
 ### free JSON
