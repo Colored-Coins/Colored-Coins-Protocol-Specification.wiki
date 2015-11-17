@@ -47,7 +47,7 @@ Data Types that are currently parsed by the explorer:
 String, Number, Boolean, Date, URL, Email, Array
 ```  
 
-the Array type expect an array of {key: String, value: String, type: String} objects, this allows building hierarchical data formation.
+the ```Array``` type expects an array of ```{key: String, value: String, type: String}``` objects, this allows building hierarchical data formation.
 
 if a Type is not specified the parser defaults to the JSON datatype (String, Number or Boolean)
 
