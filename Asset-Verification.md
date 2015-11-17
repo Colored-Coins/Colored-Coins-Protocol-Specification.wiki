@@ -34,11 +34,11 @@ Verifying issuance of colored coins asset with ID #U3uPyQeyNRafPy7popDfhZui8Hsw9
 * Considering that this page should be dedicated to posting asset endorsment messages, you should probably name it properly and consider attaching an image and an appropriate description
 * Now that you have created the page, click on the "Settings" button
 
-![Finding the Facebook page settings button](images/fb_page_settings_button.png)
+![Finding the Facebook page settings button](https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/blob/master/images/fb_page_settings_button.png)
 
 * On the setting page, disable visitor posts
 
-![Disabling visitor posts on a Facebook page](images/fb_disable_visitors_posts.png)
+![Disabling visitor posts on a Facebook page](https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/blob/master/images/fb_disable_visitors_posts.png)
 
 * Grab the page ID from the url.
 The URL looks something like:
@@ -48,7 +48,7 @@ The URL looks something like:
 
 The page ID is the number at the end of the URL, in the above case it is `705379359593101`
 
-![Grab Facebook page id from URL](images/grabbing_fb_page_id.png)
+![Grab Facebook page id from URL](https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/blob/master/images/grabbing_fb_page_id.png)
 
 * Add the following element under the asset metadata `verifications` key, for example
 ```JSON
