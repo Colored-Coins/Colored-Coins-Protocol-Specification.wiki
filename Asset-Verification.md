@@ -27,6 +27,7 @@ Verifying issuance of colored coins asset with ID #U3uPyQeyNRafPy7popDfhZui8Hsw9
 ## Facebook
 * Log in to your facebook account
 * On the top right corner expand the menu and click on "Create Page"
+
 ![Creating a user page on Facebook](https://github.com/Colored-Coins/Colored-Coins-Protocol-Specification/blob/master/images/fb_create_user_page.png)
 
 * Select the appropriate category 
