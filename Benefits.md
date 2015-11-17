@@ -90,4 +90,6 @@ The colored coins protocol [supports](Static%20Data#issuer-verification) three m
 * **Domain**: Placing a file on an _SSL certified_ server
 * **Signed**: Signing a message with a _certified_ Private-Public Key pair
 
+Currently, only the first two possibilities are [implemented](Asset%20Verification).
+
 If you want to read more about the subject and about how we came to the decision of supporting these verification methods, please take a look at our Asset Verification [Whitepaper](https://docs.google.com/document/d/1NYEYGI7oCRCjtbxRTLXes7M_-PeOwBF_SmwgmV1z78k)
