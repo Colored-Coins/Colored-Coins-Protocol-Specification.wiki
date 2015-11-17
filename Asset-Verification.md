@@ -89,7 +89,7 @@ Verifying issuance of colored coins asset with ID #LKUYHRCMbqUNgfNCGFnXv1AvB5Pv8
 
 ## Domain Verification
 
-* Place a text file on your server behind <pre>http<b>s</b></pre>
+* Place a text file on your server behind `httpS`
 * Let's say the path to the file is `https://www.yourcompany.com/assets.txt`
 * Add the following element under the asset metadata `verifications` key
 ```JSON
