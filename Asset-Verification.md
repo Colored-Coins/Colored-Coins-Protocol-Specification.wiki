@@ -118,11 +118,11 @@ For example:
 }
 ```
 
-* For each asset that you want to verify (e.g. asset ids `U3uPyQeyNRafPy7popDfhZui8Hsw98B5XMUpP` and `LKUYHRCMbqUNgfNCGFnXv1AvB5Pv8Lkk2EjoF`) add a line to the text file
+* For each asset that you want to verify (e.g. asset ids `U3uPyQeyNRafPy7popDfhZui8Hsw98B5XMUpP` and `LKUYHRCMbqUNgfNCGFnXv1AvB5Pv8Lkk2EjoF`) add the following two lines to the assets text file
 ```
 ...
-Verifying issuance of colored coins asset with ID #U3uPyQeyNRafPy7popDfhZui8Hsw98B5XMUpP
-Verifying issuance of colored coins asset with ID #LKUYHRCMbqUNgfNCGFnXv1AvB5Pv8Lkk2EjoF
+U3uPyQeyNRafPy7popDfhZui8Hsw98B5XMUpP
+LKUYHRCMbqUNgfNCGFnXv1AvB5Pv8Lkk2EjoF
 ...
 
 ```
