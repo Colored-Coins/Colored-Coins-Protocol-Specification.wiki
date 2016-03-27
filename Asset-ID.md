@@ -5,46 +5,63 @@ There are two types of Asset IDs corresponding to the two types of assets suppor
 ## Unlocked Asset IDs
 Unlocked asset IDs look similar to Bitcoin addresses, except instead of starting with the number **1** start with the capital letter **U**.
 
-An unlocked Asset ID is derived from the [public key](#example) referenced in the **first input** of the issuance transaction similar to the way that a [Bitcoin address is derived from a public key](https://en.bitcoin.it/wiki/Technical_background_of_version_1_Bitcoin_addresses).
-The difference is that instead of padding the network version `0x00` which gives the prefix 1 to standard Bitcoin addresses, we pad with `0xc8` which ensures the asset ID has the prefix `U`.
+An unlocked Asset ID is derived from the [script](#example)  of the UTXO referenced in the **first input** of the issuance transaction similar to the way that a [Bitcoin address is derived from a public key](https://en.bitcoin.it/wiki/Technical_background_of_version_1_Bitcoin_addresses).
+The difference is that instead of padding the network version `0x00` which gives the prefix 1 to standard Bitcoin addresses, we pad with a pre-defined 2 bytes sequence which ensures the asset ID has the prefix `U`, followed by one of the characters `d`, `a` or `h`, depending on the asset [aggregation policy](#aggregation_policy):
+```
++--------------------+---------+
+| Aggregation policy | Padding |
++--------------------+---------+
+| aggregatable       | 0x2e37  |
+| hybrid             | 0x2e6b  |
+| dispersed          | 0x2e4e  |
++--------------------+---------+
+```
 
 In detail, the process is
 ```
-pk = PUBLIC KEY referenced in first input of issuance transaction
-extended_ripemd = `0xc8`+RIPEMD-160(SHA-256(pk))
+script = script of the output referenced in first input of issuance transaction
+padding = 2 bytes according to the asset aggregation policy
+extended_ripemd = padding+RIPEMD-160(SHA-256(pk))
 checksum = first 4 bytes of SHA-256(SHA-256(extended_ripemd))
 divisibility = asset divisibility extended to 2 bytes
-Unlocked Asset ID = Base58check(extended_ripemd+checksum+divisibility)
+Unlocked Asset ID = Base58(extended_ripemd+checksum+divisibility)
 ```
 where `+` means concatenation.
 
-An example of such an address is 
+An example of such an asset ID is 
 ```
-UN5VtibjhzPBet9HVi8bJLAnZUvGDyP7bN
+Ua9kP82bbaxtYodahVBY8zs6cZ78Xua4X97Nu8
 ```
-
-Note that this definition of an unlocked asset assumes that we are dealing with a classic [pay to pubkey hash](https://en.bitcoin.it/wiki/Transaction#Pay-to-PubkeyHash) output. Currently the protocol does not support more general types of inputs, e.g. using [pay to script hash](https://en.bitcoin.it/wiki/Transaction#Pay-to-Script-Hash).
 
 ## Locked Asset IDs
 Locked asset IDs look similar to Bitcoin addresses, except instead of starting with the number **1** start with the capital letter **L**.
 
-A Locked Asset ID is derived in a similar way, except instead of the public key we use the [transaction ID + index](#example) of the UTXO referenced in the **first input** of the issuance transaction.
-Instead of padding with `0xc8` we pad with `0x8e` which ensures the asset ID has the prefix `L`.
-
+A Locked Asset ID is derived in a similar way, except instead of using the script of the referenced output, we use the [transaction ID + index](#example) of the UTXO referenced in the **first input** of the issuance transaction.
+For padding, we use a different table of 2 byte sequences, which ensures the asset ID has the prefix `L`, followed by one of the characters `d`, `a` or `h`, depending on the asset [aggregation policy](#aggregation_policy):
+```
++--------------------+---------+
+| Aggregation policy | Padding |
++--------------------+---------+
+| aggregatable       | 0x20ce  |
+| hybrid             | 0x2102  |
+| dispersed          | 0x20e4  |
++--------------------+---------+
+```
 In detail, the process is
 ```
 txid = Transaction ID of first UTXO in the issuance transaction 
 idx = Index of first UTXO in the issuance transaction 
-extended_ripemd = `0x8e`+RIPEMD-160(SHA-256(txid+'-'+idx))
+padding = 2 bytes according to the asset aggregation policy
+extended_ripemd = padding+RIPEMD-160(SHA-256(txid+':'+idx))
 checksum = first 4 bytes of SHA-256(SHA-256(extended_ripemd))
 divisibility = asset divisibility extended to 2 bytes
-Locked Asset ID = Base58check(extended_ripemd+checksum+divisibility)
+Locked Asset ID = Base58(extended_ripemd+checksum+divisibility)
 ```
 where as before `+` means concatenation.
 
-An example of such an address is 
+An example of such an asset ID is 
 ```
-LKKSCYdyWP7fJDMZ1KUDbpj3yPmQ22MQrv
+Ld9ohgk6wruYptPeoDQRHRif8fG2vJe1uN4ryz
 ```
 ## Comments
 
@@ -57,7 +74,7 @@ Note that both asset ID types make no reference to a Bitcoin block and hence are
 Thanks to that, and to our [coloring scheme](Coloring Scheme) we can perform [issuance and transfer](Coloring Scheme#issuance-transaction-encoding) of an asset in the same transaction.
 
 ### Unlocked
-Since an unlocked asset ID points to a Bitcoin Address (via the underlying public key), all assets that originate from that Bitcoin address are considered the same. We can thus perform more than one issuance transactions (provided we own the corresponding private key) and issue more units of that asset, which is why it is unlocked.
+Since an unlocked asset ID uses a transaction output script, all assets that originate from an output carrying the exact same locking script, are considered the same. For example, when the issuance transaction's first input points to a standard pay-to-public-key-hash output, we can perform more than one issuance transactions (provided we own the corresponding private key) and issue more units of that asset by using outputs payed to the same address, since they carry the exact same script, which is why it is unlocked.
 
 ### Locked
 Since locked asset IDs reference a transaction id, any attempt to issue more of that asset will necessarily generate a new asset ID, so this specific asset can only be issued once, which is why it is locked.
@@ -66,10 +83,12 @@ Since locked asset IDs reference a transaction id, any attempt to issue more of 
 Since the new colored coins protocol supports an extra layers of rules it is possible to override the locked status by declaring [Minters](Rules#minters) in the [Metadata](Metadata)
 
 ### Example
-The data fields relevant for the construction of an asset id are the **Transaction_id** and **index** of the UTXO in case of a [locked asset](#locked) or the **Public key** of the credited address in case of an [unlocked asset](#unlocked).
+The data fields relevant for the construction of an asset id are the **transaction ID** and **index** of the UTXO in case of a [locked asset](#locked) or the **locking script** of the UTXO in case of a [unlocked asset](#unlocked).
 
-As an example, look at the following [transaction](https://bitcoin.toshi.io/api/v0/transactions/84c8cd6d13414210f69201d6df78bd12b5ade17091d1fa0cfcd53fc2938ef252). If we were to build a locked asset id we would be interested in the Transaction_id and index corresponding to the fields **previous_transaction_hash** and **output_index** below.
-If on the other had we were to build an unlocked asset id, we would locate the public key of the credited address ('16yVP3cQ74DWpHj2CWfTHRbzaU8c5ymo1J' in this case) in the second part of the **script**.
+As an example, look at the following [transaction](https://bitcoin.toshi.io/api/v0/transactions/84c8cd6d13414210f69201d6df78bd12b5ade17091d1fa0cfcd53fc2938ef252). If we were to build a locked asset id we would be interested in the transaction ID and index corresponding to the fields **previous_transaction_hash** and **output_index** below.
+If on the other hand we were to build an unlocked asset id, we would need the **locking script** of that UTXO. In most cases, including the most common type of a payment as in this example, pay-to-public-key-hash, we can construct that locking script by using data from the issuance transaction itself without needing to fetch the referenced UTXO.
+Specifically, we would locate the public key of the credited address ('16yVP3cQ74DWpHj2CWfTHRbzaU8c5ymo1J' in this case) in the second part of the **script**.
+Then, we can construct and encode the predicted locking script.
 
 <pre>
 {
