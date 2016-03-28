@@ -7,15 +7,12 @@ Unlocked asset IDs look similar to Bitcoin addresses, except instead of starting
 
 An unlocked Asset ID is derived from the [script](#example)  of the UTXO referenced in the **first input** of the issuance transaction similar to the way that a [Bitcoin address is derived from a public key](https://en.bitcoin.it/wiki/Technical_background_of_version_1_Bitcoin_addresses).
 The difference is that instead of padding the network version `0x00` which gives the prefix 1 to standard Bitcoin addresses, we pad with a pre-defined 2 bytes sequence which ensures the asset ID has the prefix `U`, followed by one of the characters `d`, `a` or `h`, depending on the asset [aggregation policy](#aggregation_policy):
-```
-+--------------------+---------+
+
 | Aggregation policy | Padding |
-+--------------------+---------+
+|--------------------|:-------:|
 | aggregatable       | 0x2e37  |
 | hybrid             | 0x2e6b  |
 | dispersed          | 0x2e4e  |
-+--------------------+---------+
-```
 
 In detail, the process is
 ```
@@ -38,15 +35,13 @@ Locked asset IDs look similar to Bitcoin addresses, except instead of starting w
 
 A Locked Asset ID is derived in a similar way, except instead of using the script of the referenced output, we use the [transaction ID + index](#example) of the UTXO referenced in the **first input** of the issuance transaction.
 For padding, we use a different table of 2 byte sequences, which ensures the asset ID has the prefix `L`, followed by one of the characters `d`, `a` or `h`, depending on the asset [aggregation policy](#aggregation_policy):
-```
-+--------------------+---------+
+
 | Aggregation policy | Padding |
-+--------------------+---------+
+|--------------------|:-------:|
 | aggregatable       | 0x20ce  |
 | hybrid             | 0x2102  |
 | dispersed          | 0x20e4  |
-+--------------------+---------+
-```
+
 In detail, the process is
 ```
 txid = Transaction ID of first UTXO in the issuance transaction 
