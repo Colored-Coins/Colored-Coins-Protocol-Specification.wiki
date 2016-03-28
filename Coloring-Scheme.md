@@ -66,7 +66,7 @@ A transaction where only asset transfer occurs, no issuance.
 | 32     | SHA256 of [metadata](Metadata) |(*optional*), only when metadata is included<br/>Allows for torrent metadata verification| (1\|**2**) or (1\|**3**) Multisig|
 | 1-7    | [Amount](#amount) of **issued units**   | Encoded with the [Encoding Scheme](Number Encoding)|OP_RETURN|
 |2-9 (per<br/>instruction)| [Transfer Instruction](Transfer Instructions)| Encoding the flow of assets from inputs to outputs |OP_RETURN|
-| 1      | [Issuance Flag](#issuance-flag)     | At the moment only 4 bits are used| OP_RETURN|
+| 1      | [Issuance Flags](#issuance-flag)     | At the moment only 4 bits are used| OP_RETURN|
 
 ## Transfer Transaction Encoding
 
@@ -85,12 +85,13 @@ The number of issued units. A signed integer ranging from `1..10,000,000,000,000
 
 `Relevant only in the case of an issuance transaction`
 
-#### Issuance Flag
+#### Issuance Flags
 
-This flag specifies some extra information about a newly issued asset. At the moment only 4 bits are used (the remaining four reserved for future uses)
+This flags specify some extra information about a newly issued asset. At the moment only 6 bits are used (the remaining two reserved for future uses)
 
 * The first 3 bits describe the [divisibility](Coloring-Scheme#asset-divisibility) of the asset
-* The last bit designates whether the asset is [locked](Benefits#locked-assets) or [unlocked](Benefits#unlocked-assets)
+* The next bit designates whether the asset is [locked](Benefits#locked-assets) or [unlocked](Benefits#unlocked-assets)
+* The next 2 bits determine the [aggregation policy](Coloring-Scheme#asset-aggregation-policy) of the asset
 
 `Relevant only in the case of an issuance transaction`
 
@@ -101,7 +102,20 @@ Asset can be assigned an integer that denotes their divisibility. For example
 * **divisibility:3** corresponds to divisibility of up to 3 decimal points (Numbers like 0.001, 0.999, 123.456, etc...)
 
 Thus, if you issue 100 units of an asset with divisibility 0, you can send any integer amount (like 1 or 99 units) buy if you issue 100 units with divisibility 2 you can also send 0.01 or 9.99 of that asset.
-As an analogy, Bitcoin can be though of as an asset with 21 million units and divisibility 8 (the smallest indivisible units are Satoshis).
+As an analogy, Bitcoin can be thought of as an asset with 21 million units and divisibility 8 (the smallest indivisible units are Satoshis).
+
+#### Asset Aggregation Policy
+Asset instances can differ from each other in their accumulated metadata, which can be attached to any issuance or transfer throughout an asset colored transactions path.  
+An example for such use case can be an issuance of some amount of a movies theater tickets, where the row and seat numbers which are described in the asset's metadata, individualize each ticket. Such assets are called **dispersed**.
+The [encoding of transfer instructions](Transfer Instructions) *must* treat each instance of such assets identified by a different accumulated metadata, with a *separate* transfer instruction. That enforces keeping the different asset instances unique.
+On the other hand, all asset units may be considered the same. For example, all units of an asset representing a currency coin are equal (as Bitcoin). Such assets are called **aggregatable**.
+The [encoding of transfer instructions](Transfer Instructions) *may* aggregate instances of such assets into a single transfer instruction, require less space in the OP_RETURN, and as effect a union of these instances will be created and all units within it will be unified as the same.
+The 2-bit codes for each policy is as follows:
+| Aggregation Policy |  Code |
+|--------------------|:-----:|
+|aggregatable		 | 0x00	 |
+|hybrid				 | 0x01	 |
+|dispersed			 | 0x02	 |
 
 #### OP_CODE
 The [Issuance](#issuance_op_return) or [Transfer](#transfer_op_return) [OP_CODE](OP_CODEs)s to be executed during the processing of the transaction.
