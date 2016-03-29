@@ -10,9 +10,8 @@ Soon after the advent of Bitcoin, users started to look for [ways to embed data 
 
 At the moment of writing, the Bitcoin network accepts transactions with *at most one* OP_RETURN output of the form
 ```
- OP_RETURN <up to 40 bytes of arbitrary data>
+ OP_RETURN <up to 80 bytes of arbitrary data>
 ```
-where the data is currently limited to **40** bytes (but it is quiet possible that in the near future **80** bytes will be allowed).
 
 All asset manipulation data is [stored](#asset-manipulating-transactions) after the OP_RETURN command. However, since the protocol supports adding arbitrary amounts of [metadata](Metadata) stored in [Torrents](#metadata-and-torrents) we may need extra room to store the SHA1 torrent info_hash and (optionally) the SHA-256 of the metadata itself to allow verification of the torrent data.
 In those cases we encode the remaining data in an extra multisig output.
@@ -38,12 +37,12 @@ The new colored coins protocol supports adding (potentially unlimited amounts of
 The metadata is not stored directly on the blockchain but rather stored in plain JSON format using torrents. [Torrents](https://en.wikipedia.org/wiki/BitTorrent) give a decentralized way to share and store data. 
 
 ## Blockchain Data Recording logic
-We start by trying to fit everything into the 40 bytes available after the OP_RETURN command (in the future, hopefully, 80 bytes).
+We start by trying to fit everything into the 80 bytes available after the OP_RETURN command (in the future, hopefully, 80 bytes).
 * **Without metadata** there is always enough room to fit all asset manipulation instructions after the OP_RETURN.
 * **With metadata** we always have the SHA1 torrent info_hash that needs to be recorded on the blockchain.
  * If SHA-256 of the metadata is not required for verification, the SHA1 torrent info_hash is always encoded inside the OP_RETURN.
- * If a SHA-256 of the metadata is required, there cannot be enough room for it **and** the SHA1 torrent info_hash inside the 40 bytes OP_RETURN and therefore the SHA-256 hash must go into a multisig address.
-    * If we have enough room left within the available 40 bytes in the OP_RETURN for the SHA1 torrent info_hash then we use a (1\|**2**) multisig address for storing the SHA-256 of the metadata.
+ * If a SHA-256 of the metadata is required, there cannot be enough room for it **and** the SHA1 torrent info_hash inside the 80 bytes OP_RETURN and therefore the SHA-256 hash must go into a multisig address.
+    * If we have enough room left within the available 80 bytes in the OP_RETURN for the SHA1 torrent info_hash then we use a (1\|**2**) multisig address for storing the SHA-256 of the metadata.
     * Otherwise, when we **cannot** fit the SHA1 torrent info_hash into the OP_RETURN, both the SHA-256 of the metadata and the SHA1 torrent info_hash are encoded in a (1\|**3**) multisig address.
 
 
@@ -107,15 +106,16 @@ As an analogy, Bitcoin can be thought of as an asset with 21 million units and d
 #### Asset Aggregation Policy
 Asset instances can differ from each other in their accumulated metadata, which can be attached to any issuance or transfer throughout an asset colored transactions path.  
 An example for such use case can be an issuance of some amount of a movies theater tickets, where the row and seat numbers which are described in the asset's metadata, individualize each ticket. Such assets are called **dispersed**.
-The [encoding of transfer instructions](Transfer Instructions) *must* treat each instance of such assets identified by a different accumulated metadata, with a *separate* transfer instruction. That enforces keeping the different asset instances unique.
+The [encoding of transfer instructions](Transfer Instructions) *must* treat each instance of such assets identified by a different accumulated metadata, with a *separate* transfer instruction. That enforces keeping the different asset instances unique.<br>
 On the other hand, all asset units may be considered the same. For example, all units of an asset representing a currency coin are equal (as Bitcoin). Such assets are called **aggregatable**.
-The [encoding of transfer instructions](Transfer Instructions) *may* aggregate instances of such assets into a single transfer instruction, require less space in the OP_RETURN, and as effect a union of these instances will be created and all units within it will be unified as the same.
+The encoding of transfer instructions *may* aggregate instances of such assets into a single transfer instruction, require less space in the OP_RETURN, and as effect a union of these instances will be created and all units within it will be unified as the same.
 The 2-bit codes for each policy is as follows:
+
 | Aggregation Policy |  Code |
 |--------------------|:-----:|
-|aggregatable		 | 0x00	 |
-|hybrid				 | 0x01	 |
-|dispersed			 | 0x02	 |
+|aggregatable        | 0x00  |
+|hybrid		     | 0x01  |
+|dispersed	     | 0x02  |
 
 #### OP_CODE
 The [Issuance](#issuance_op_return) or [Transfer](#transfer_op_return) [OP_CODE](OP_CODEs)s to be executed during the processing of the transaction.
