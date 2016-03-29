@@ -39,14 +39,75 @@ Note that the total memory requirement for encoding the Skip+Range+Percent+Outpu
 
 ## Transfer Rules
 
-The rules by which the colored coins software transfers assets between inputs and output when parsing a valid asset transfer transaction are as follows:
+The rules by which the colored coins software transfers assets between inputs and outputs when parsing a valid asset transfer transaction are as follows:
 * Begin with the first asset of the first input in the transaction (order is determined recursively) 
-* Range
- * **0** move the specified amount of the currently processed asset to the output in the index specified in *Output*. The maximal index is 31.
- * **1** move the specified amount of the currently processed asset to all outputs in the range of indices from 0 all the way to the index specified in *Output*. The maximal index is 8191.
-* Process each asset type (a.k.a color) until it is exhausted
-* All inputs in the transaction must be encoded for (even if an input contains no assets)
-* All assets that are not explicitly accounted for are automatically transferred to the last output
+* **Range = 0**: move the specified amount of the currently processed asset to the output in the index specified in *Output*. The maximal index is 31.<br> 
+A transfer instruction amount can exceed the remaining amount of an asset currently processed, if the asset is *aggregatable* - in that case, the processing will try to satisfy the remaining amount of the current transfer instruction with the next asset if such exists and of the same asset ID.
+Otherwise, and in case it fails to satisfy the instruction, it is an invalid instruction and all assets are sent to the last output.<br>
+After transalating the skip mechanism to an input index in each transfer instruction, applying transfers should follow this pseudo-code:
+```
+function transfer (tx, transferInstructions) {
+	currentInput = 0, lastInput = -1, currentAsset = 0, lastAsset = -1, lastTransferInstruction = -1
+
+	for (i = 0 ; i < transferInstructions.length ; i++) {
+
+		if (Max(currentInput, transferInstructions[i].input) >= tx.vin.length || transferInstructions[i].output >= tx.vout.length) {
+			transferAllAssetsToLastOutput(tx)
+			return			
+		}
+
+		if (currrentInput < transferInstructions[i].input) {
+			currentInput = transferInstructions[i].input
+			currentAsset = 0
+		}
+
+		if (tx.vin[currentInput].assets[currentAsset].length == 0) {
+			transferAllAssetsToLastOutput(tx)
+			return		
+		}
+
+		if (lastTransferInstruction == i && (tx.vin[currentInput].assets[currentAsset].aggregationPolicy != 'aggregatable' || tx.vin[currentInput].assets[currentAsset].assetId != tx.vin[lastInput].assets[lastAsset].assetId)) {
+			transferAllAssetsToLastOutput(tx)
+			return			
+		}
+
+		transferFromInputToOutput(tx, transferInstructions[i], transferInstructions[i].input, currentAsset, transferInstructions[i].output, Min(transferInstructions[i].amount, tx.vin[currentInput].assets[currentAsset].amount))
+		lastInput = currentInput
+		lastAsset = currentAsset
+		lastTransferInstruction = i
+                
+		if (transferInstructions[i].amount > tx.vin[currentInput].assets[currentAsset].amount) {
+	  	    currentAsset++
+	        while (currentInput < tx.vin.length && currentAsset > tx.vin[currentInput].assets.length - 1) {
+	          currentAsset = 0
+	          currentInput++
+    	    }
+  		    i--		// stay on the same transfer instruction
+	  	}
+	}
+}
+
+function transferFromInputToOutput(tx, transferInstruction, input, assetIndex, output, amount) {
+	tx.vout[output].assets.concat(tx.vin[input].assets[assetIndex])
+	tx.vin[input].assets[assetIndex].amount -= amount
+	transferInstruction.amount -= amount
+}
+
+function transferAllAssetsToLastOutput(tx) {
+	for (i = 0 ; i < tx.vout.length ; i++) {
+		transfer.vout[output].assets = []
+	}
+
+	for (i = 0 ; i < tx.vin.length ; i++) {
+		for (j = 0 ; j < tx.vin[i].assets.length ; j++) {
+			tx.vout[tx.vout.length - 1].assets.concat(tx.vin[i].assets[j])
+			tx.vin[i].assets[j].amount = 0
+		}
+	}
+}
+```
+* **Range = 1**: move the specified amount of the currently processed asset to all outputs in the range of indices from 0 all the way to the index specified in *Output*. The maximal index is 8191.
+* All assets with remaining amounts are automatically transferred to the last output.
 
 ## Bitcoin requirements
 * A minimal dust amount in real satoshis is sent to each output for validity
@@ -54,7 +115,7 @@ The rules by which the colored coins software transfers assets between inputs an
 
 ## Examples
 * We have 3 assets of types `A, B, C`
-* The first input in our transaction has **10** units of asset `A` and **12** units of asset `B`
+* The first input in our transaction has **10** units of asset `A` and **13** units of asset `B`
 * The second input has **100** units of asset `C`
 
 The following chain of instructions
@@ -67,4 +128,5 @@ means:
 1. `0 0 0 1 7` Transfer the remaining 7 units of asset `A` from the first input to the second output (index 1). **Stay** on first input.
 1. `0 0 1 1 50` Transfer 6 units of asset `B` to second output. 6 units because 6 is 50% of 12 and we are now processing asset `B` because the previous instructions exhausted asset `A` in the first input. **Stay** on first input.
 1. `1 0 0 2 3` Transfer 3 units of asset `B` to the third output (index 2). **Skip** to second input.
-1. `0 1 0 49 2` Transfer 2 units of asset `C` from the second input to all outputs, starting from the first output all the way to the 50th output (index 49).
+1. `0 1 0 49 2` Transfer 2 units of asset `C` from the second input to each output, starting from the first output all the way to the 50th output (index 49).
+1. 1 unit of asset `B` is implicitly transferred to the last output, since it had 7 units and only 6 were transferred explicitly.
