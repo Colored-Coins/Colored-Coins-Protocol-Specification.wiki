@@ -18,8 +18,12 @@ Decides whether the **next** instruction will be processed against that same inp
 ### Range
 Decides whether the [Output](#output) integer specifies the actual index of an output or the maximal index in a range of outputs (starting from index 0) as the target for the transfer instruction.
 
+` Not yet supported in current version (0x02)`
+
 ### Percent
 Decides whether the [Amount](#amount) integer should be understood as a number of units to be transferred (percent = 0) or as a percent of existing units to be transferred (percent = 1).
+
+`Not yet supported in current version (0x02)`
 
 ### Output
 Specify the target output (or range of outputs) of the transfer.

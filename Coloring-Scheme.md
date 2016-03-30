@@ -59,23 +59,23 @@ A transaction where only asset transfer occurs, no issuance.
 | Bytes|Description              |Comments|Stored in|
 | :----: |-------------------------------------|--------|-------|
 | 2      | Protocol Identifier                 | `0x4343` ASCII representation of the string CC ("Colored Coins")| OP_RETURN |
-| 1      | Version Number                      | Currently `0x01`| OP_RETURN |
+| 1      | Version Number                      | Currently `0x02`| OP_RETURN |
 | 1      | **Issuance** [OP_CODEs](OP_CODEs)| | OP_RETURN |
 | 20     | SHA1 Torrent Hash | (*optional*), only when metadata is included| OP_RETURN<br/> or (1\|**3**) Multisig |
-| 32     | SHA256 of [metadata](Metadata) |(*optional*), only when metadata is included<br/>Allows for torrent metadata verification| (1\|**2**) or (1\|**3**) Multisig|
+| 32     | SHA256 of [metadata](Metadata) |(*optional*), only when metadata is included<br/>Allows for torrent metadata verification| OP_RETURN<br> or (1\|**2**) or (1\|**3**) Multisig|
 | 1-7    | [Amount](#amount) of **issued units**   | Encoded with the [Encoding Scheme](Number Encoding)|OP_RETURN|
 |2-9 (per<br/>instruction)| [Transfer Instruction](Transfer Instructions)| Encoding the flow of assets from inputs to outputs |OP_RETURN|
-| 1      | [Issuance Flags](#issuance-flag)     | At the moment only 4 bits are used| OP_RETURN|
+| 1      | [Issuance Flags](#issuance-flag)     | At the moment only 6 bits are used| OP_RETURN|
 
 ## Transfer Transaction Encoding
 
 | Bytes |Description                   |Comments|Stored in|
 | :----: |-------------------------------------|--------|:-------:|
 | 2      | Protocol Identifier                 | `0x4343` ASCII representation of the string CC ("Colored Coins")| OP_RETURN |
-| 1      | Version Number                      | Currently `0x01`| OP_RETURN |
+| 1      | Version Number                      | Currently `0x02`| OP_RETURN |
 | 1      | **Transfer** [OP_CODEs](OP_CODEs)| | OP_RETURN |
 | 20     | SHA1 Torrent Hash | (*optional*), only when metadata is included| OP_RETURN<br/> or (1\|**3**) Multisig  |
-| 32     | SHA256 of [metadata](Metadata) |(*optional*), only when metadata is included<br/>Allows for torrent metadata verification| (1\|**2**) or (1\|**3**) Multisig|
+| 32     | SHA256 of [metadata](Metadata) |(*optional*), only when metadata is included<br/>Allows for torrent metadata verification| OP_RETURN <br> or (1\|**2**) or (1\|**3**) Multisig|
 | 2-9 (per<br/>instruction)| [Transfer Instruction](Transfer Instructions)| Encoding the flow of assets from inputs to outputs |OP_RETURN|
 
 #### Amount
@@ -100,8 +100,8 @@ Asset can be assigned an integer that denotes their divisibility. For example
 * **divisibility:1** corresponds to divisibility of up to 1 decimal point (Numbers like 0.1, 0.9, 1.5, etc...)
 * **divisibility:3** corresponds to divisibility of up to 3 decimal points (Numbers like 0.001, 0.999, 123.456, etc...)
 
-Thus, if you issue 100 units of an asset with divisibility 0, you can send any integer amount (like 1 or 99 units) buy if you issue 100 units with divisibility 2 you can also send 0.01 or 9.99 of that asset.
-As an analogy, Bitcoin can be thought of as an asset with 21 million units and divisibility 8 (the smallest indivisible units are Satoshis).
+Thus, if you issue 100 units of an asset with divisibility 0, you can send any integer amount (like 1 or 99 units) but you can also issue 100 whole units, and send 0.01 or 9.99 of that asset: with *amount* = 100,000 and *divisibility* = 2.
+As an analogy, Bitcoin can be thought of as an asset with 21x10^14 units and divisibility 8 (the smallest indivisible units are Satoshis).
 
 #### Asset Aggregation Policy
 Asset instances can differ from each other in their accumulated metadata, which can be attached to any issuance or transfer throughout an asset colored transactions path.  
@@ -124,6 +124,6 @@ The [Issuance](#issuance_op_return) or [Transfer](#transfer_op_return) [OP_CODE]
 
 ### Asset processing capacity per transaction
 Note that the amount of assets that can be transferred in one transaction varies according to a number of parameters.
-For example, if we have no metadata and all transfers use the minimum of 2 bytes, we may process up to 18  transfer instructions in a single *transfer* transaction and up to 17 (provided the issued amount can be encoded with 1 byte) in a single *issuance* transaction. 
+For example, if we have no metadata and all transfers use the minimum of 2 bytes, we may process up to 38 transfer instructions in a single *transfer* transaction and up to 37 (provided the issued amount can be encoded with 1 byte) in a single *issuance* transaction. 
 
-In fact, the theoretical limit is much higher, due to our novel [encoding of transfer instructions](Transfer Instructions) which sends all unaccounted assets to the last output (similar to how miners fee work in Bitcoin). With this encoding, special cases can *in principle* be construed where 1 transfer transaction processes an unlimited amount of assets, determined only by the asset content of the inputs.
+In fact, the theoretical limit is much higher, due to our novel [encoding of transfer instructions](Transfer Instructions) which sends all unaccounted assets to the last output (similar to how miners fee work in Bitcoin). With this encoding, special cases can *in principle* be constructed where 1 transfer transaction processes an unlimited amount of assets, determined only by the asset content of the inputs.
