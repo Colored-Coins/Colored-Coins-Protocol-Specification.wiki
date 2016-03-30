@@ -109,13 +109,15 @@ An example for such use case can be an issuance of some amount of a movies theat
 The [encoding of transfer instructions](Transfer Instructions) *must* treat each instance of such assets identified by a different accumulated metadata, with a *separate* transfer instruction. That enforces keeping the different asset instances unique.<br>
 On the other hand, all asset units may be considered the same. For example, all units of an asset representing a currency coin are equal (as Bitcoin). Such assets are called **aggregatable**.
 The encoding of transfer instructions *may* aggregate instances of such assets into a single transfer instruction, require less space in the OP_RETURN, and as effect a union of these instances will be created and all units within it will be unified as the same.
-The 2-bit codes for each policy is as follows:
+The 2-bit codes for each policy are as follows:
 
 | Aggregation Policy |  Code |
 |--------------------|:-----:|
-|aggregatable        | 0x00  |
-|hybrid		     | 0x01  |
-|dispersed	     | 0x02  |
+|aggregatable		 | 0x00	 |
+|hybrid				 | 0x01	 |
+|dispersed			 | 0x02	 |
+
+* Note: **hybrid** is an intermediate aggregation policy and currently a placeholder for future use.
 
 #### OP_CODE
 The [Issuance](#issuance_op_return) or [Transfer](#transfer_op_return) [OP_CODE](OP_CODEs)s to be executed during the processing of the transaction.
