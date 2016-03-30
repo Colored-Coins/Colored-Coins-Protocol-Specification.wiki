@@ -143,9 +143,9 @@ In this example JSON we can see the `coloredCoinsData` decoded from the OP_RETUR
 the asset lockStatus is false, its divisibility is 2, and the aggregation policy is "dispersed".
 So we apply the [unlocked asset](#unlocked) ID derivation:
 ```
-pubkey = 0x022d18e1a4d1d97d15fbb238680d854dd95223054509d693c3aaacf0b8344ff6ec
+pubkey = 0x02b509613c7e5d9e47347635f872c3aa271d01ac4a9a6445839ce2c5820a0f48a8
 pubkeyhash = RIPEMD-160(SHA-256(pubkey)) = 0x97d2ee97e28c1cdb1c9b7febdf7c028062e99fed
-script = hex("OP_DUP OP_HASH160 "+pubkeyhash+"OP_EQUALVERIFY OP_CHECKSIG022d18e1a4d1d97d15") = 0x76a91497d2ee97e28c1cdb1c9b7febdf7c028062e99fed88ac
+script = hex("OP_DUP OP_HASH160 "+pubkeyhash+" OP_EQUALVERIFY OP_CHECKSIG022d18e1a4d1d97d15") = 0x76a91497d2ee97e28c1cdb1c9b7febdf7c028062e99fed88ac
 padding = 0x2e4e
 hash160 = RIPEMD-160(SHA-256(script)) = 0xb8d7e15197646177bfa7bd167d0d5bde826cf2bb
 divisibility = 0x0002
