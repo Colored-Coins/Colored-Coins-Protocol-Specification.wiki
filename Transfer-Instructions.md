@@ -133,4 +133,4 @@ means:
 1. `0 0 1 1 50` Transfer 6 units of asset `B` to second output. 6 units because 6 is 50% of 12 and we are now processing asset `B` because the previous instructions exhausted asset `A` in the first input. **Stay** on first input.
 1. `1 0 0 2 3` Transfer 3 more units of asset `B` to the third output (index 2). **Skip** to second input.
 1. `0 1 0 49 2` Transfer 2 units of asset `C` from the second input to each output, starting from the first output all the way to the 50th output (index 49).
-1. 3 units of asset `B` is implicitly transferred to the last output, since it had 12 units and only 9 were transferred explicitly.
+1. 3 units of asset `B` are implicitly transferred to the last output, since it had 12 units and only 9 were transferred explicitly.
