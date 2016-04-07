@@ -37,7 +37,7 @@ The new colored coins protocol supports adding (potentially unlimited amounts of
 The metadata is not stored directly on the blockchain but rather stored in plain JSON format using torrents. [Torrents](https://en.wikipedia.org/wiki/BitTorrent) give a decentralized way to share and store data. 
 
 ## Blockchain Data Recording logic
-We start by trying to fit everything into the 80 bytes available after the OP_RETURN command (in the future, hopefully, 80 bytes).
+We start by trying to fit everything into the 80 bytes available after the OP_RETURN command.
 * **Without metadata** there is always enough room to fit all asset manipulation instructions after the OP_RETURN.
 * **With metadata** we always have the SHA1 torrent info_hash that needs to be recorded on the blockchain.
  * If SHA-256 of the metadata is not required for verification, the SHA1 torrent info_hash is always encoded inside the OP_RETURN.
