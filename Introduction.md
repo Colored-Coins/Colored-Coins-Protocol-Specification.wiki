@@ -27,9 +27,9 @@ This document describes the Colored Coins protocol specification for issuing and
 
 This Document consists of two main parts:
 ## 1. The [coloring scheme](Coloring Scheme)
-The coloring scheme describes the encoding used to encode/decode the Colored Coins data that is stored in a bitcoin transaction after the OP_RETURN operator (and sometimes in one additional multisignature address). This coloring scheme is optimized for robust functionality by inserting the most data within the current size constraints of the OP_RETURN operator (40 Bytes).
+The coloring scheme describes the encoding used to encode/decode the Colored Coins data that is stored in a bitcoin transaction after the OP_RETURN operator (and sometimes in one additional multisignature output). This coloring scheme is optimized for robust functionality by inserting the most data within the current size constraints of the OP_RETURN operator (80 Bytes).
 
 ## 2. [Asset Metadata](Metadata) and the [Rule engine](Rules)
 This document introduces the first specification for handling metadata for digital assets.
-Because of the 40 Bytes limit of the OP_RETURN field, any metadata that is attached to a transaction is hashed and stored in torrents to allow decentralized access to the information.
+Because of the 80 Bytes limit of the OP_RETURN field, any metadata that is attached to a transaction is hashed and stored in torrents to allow decentralized access to the information.
 By hashing the metadata for every transaction, Colored Coins actually expands dramatically the basic Bitcoin functionality by allowing to insert rules that exist outside the blockchain and can be publicly accessed via torrents and verified against a specific transaction thus creating a rule engine with basic smart contract functionality.
