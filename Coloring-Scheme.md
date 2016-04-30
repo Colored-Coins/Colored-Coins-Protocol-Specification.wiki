@@ -82,8 +82,8 @@ A transaction where only asset transfer occurs, no issuance.
 
 The number of issued units. A signed integer ranging from `1..10,000,000,000,000,000 (10^16)` encoded with our [Encoding Scheme](Number Encoding).
 
-`Due to a bug in the original implementation, CC version 0x01 interprets the encoded amount as (amount / 10^divisiblity)`<br>
-`Relevant only in the case of an issuance transaction`
+`Relevant only in the case of an issuance transaction`<br>
+`Due to a bug in the original implementation, CC version 0x01 interprets the encoded amount as (amount / 10^divisiblity)`
 
 #### Issuance Flags
 
