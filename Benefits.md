@@ -36,7 +36,7 @@ For example, owning a fixed percentage of a company can be represented with lock
 Issuers of unlocked assets can [keep issuing](Asset%20ID#unlocked) more units of their asset.
 
 #### Examples
-For example, let's return to the company from our [previous example](Benefits#example-non-diluteable-shares). The company can issue 750,000 units of a new *unlocked* asset, call it *startup-x-round-B*. This time each unit is redeemable for its proportion in the total amount of the new asset out of the existing 750,000 locked *startup-x-to-the-moon*. Initially each unit of the new asset is redeemable for exactly one unit of the old asset, but in case of a new round of funding the new asset can be diluted by issuing more units.
+For example, let's return to the company from our [previous example](Benefits#example-non-diluteable-shares). The company can issue 7,500,000 units of a new *unlocked* asset, call it *startup-x-round-B*. This time each unit is redeemable for its proportion in the total amount of the new asset out of the existing 7,500,000 locked *startup-x-to-the-moon*. Initially each unit of the new asset is redeemable for exactly one unit of the old asset, but in case of a new round of funding the new asset can be diluted by issuing more units.
 
 As another example, a coffee shop brand issues each month 1000 units of a free-cup-of-coffee asset, each redeemable for a free cup of coffee. Each month, a 1000 new units of the same asset are issued. 
 
