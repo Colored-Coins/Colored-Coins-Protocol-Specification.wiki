@@ -46,10 +46,12 @@ In the following table we list the amount of bytes used to store a number based 
 ```
 The derivation of this table is straightforward (you can use [these few lines of ruby code](https://gist.github.com/assafshomer/88053ae92db4446f23a1) to reproduce it)
 
-Basically the logic is the following. Given a number of bytes
-* 3 bits are reserved for encoding the number of available bytes
-* With **1 byte** only use the mantissa (no exponent) so we can express all numbers in the range `0..2^5-1`
-* For bigger number of bytes we increment the number of bits in the mantissa until we can no longer express numbers with the desired precision
+Basically the logic is the following. Given a number of bytes:
+* With **1 byte** only use the mantissa (no encoding of the number of bytes and no exponent) so we can express all numbers in the range `0..2^5-1`
+* For bigger numbers: 2-3 bits are reserved for encoding the number of available bytes. 
+  When using 2-6 bytes, the number of bytes is encoded with 3 bits.<br>
+  When using 7 bytes, the number of bytes is encoded with 2 bits (see table above).
+* We increment the number of bits in the mantissa until we can no longer express numbers with the desired precision
 * The remaining bits go to the exponent
 * When the mantissa exhaust our desired precision we leave nothing for the exponent
 
@@ -57,5 +59,5 @@ For example, let's derive the second line of the table.
 
 We have 2 bytes which are 16 bits. 3 are reserved for the bytes flag so we have 13 bits left. Now we look for the smallest number of Mantissa bits such that `Mantissa X 10^(Exponent)` can still be expressed with at most 16 digits of precision but if we add one more bit to the Mantissa we can no longer support such precision. 
 
-This number turns out to be 9, because with **9** bits for the Mantissa we have 4 bits left for the exponent. This means that the maximal number we can reach in this form is `2^9 X 10^(2^(13-9))=516 X 10^16` which is **bigger** than `10^16` (our desired precision). But if we try to add one more bit to the mantissa we have 10 bits for the mantissa and only 3 left for the exponent and so the maximal number that can be represented is `2^10 X 10^(2^(13-10))=1024 X 10^8` which is **smaller** than `10^16`, and hence doesn't support our desired precision.
+This number turns out to be 9, because with **9** bits for the Mantissa we have 4 bits left for the exponent. This means that the maximal number we can reach in this form is `2^9 X 10^(2^(13-9))=512 X 10^16` which is **bigger** than `10^16` (our desired precision). But if we try to add one more bit to the mantissa we have 10 bits for the mantissa and only 3 left for the exponent and so the maximal number that can be represented is `2^10 X 10^(2^(13-10))=1024 X 10^8` which is **smaller** than `10^16`, and hence doesn't support our desired precision.
  
