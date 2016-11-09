@@ -10,12 +10,10 @@ The BitTorrent protocol uses a SHA1 hash to reference the file that stores the a
 Because SHA1 hashes are no longer considered cryptographically secure this opens up the (somewhat theoretical) possibility that a preimage attack on the torrent info_hash can cause us to load the wrong data from torrents. We provide a simple counter measure to deal with this possibility. The protocol supports recording an additional SHA-256 hash of the metadata on the blockchain. This way we can verify the torrent data integrity before using it. Including the SHA-256 hash of the metadata is optional and metadata recorded on the blockchain without the additional SHA2 for verification can be considered to be of lower security.
 
 ## Torrent Blockchain Record
-The torrent 20 byte SHA1 info_hash referencing the metadata in a colored transaction is currently recorded on the blockchain using a single [OP_RETURN](Coloring Scheme#op_return) output (if 40 bytes are enough) or potentially with one additional [(1|**3**) multisignature address](Coloring Scheme#multisignature-addresses-multisig) when also the SHA-256 metadata hash is included. 
-
-When a SHA-256 hash of the metadata is included for additional security, it is currently (as long as OP_RETURN is limited to 40 bytes) recorded on the blockchain using a [(1|2) or (1|3) multisig address](Coloring-Scheme#multisignature-addresses-multisig), depending on [circumstance](Coloring%20Scheme#data-recording-logic). 
+The torrent 20 byte SHA1 info_hash referencing the metadata in a colored transaction is currently recorded on the blockchain using a single [OP_RETURN](Coloring Scheme#op_return) output (if 80 bytes are enough) or potentially with one additional [(1|2) or (1|3) multisignature output](Coloring Scheme#multisignature-addresses-multisig), depending on the [coloring scheme](Coloring%20Scheme#data-recording-logic) and whether the SHA-256 metadata hash is included for additional security.
 
 ### Torrents and 80 bytes OP_RETURN
-In the future, when the Bitcoin network starts accepting **80** bytes OP_RETURN, we may include **both** the SHA1 torrent info_hash and the SHA-256 metadata hash after the OP_RETURN. In that case it may be beneficial to further compress the SHA-256 using an additional RIPEMD-160 so that also the SHA2 blockchain record size is limited to 20 bytes.
+Now that the vast majority of the Bitcoin network is accepting **80** bytes OP_RETURN, we may include **both** the SHA1 torrent info_hash and the SHA-256 metadata hash after the OP_RETURN. In that case it may be beneficial to further compress the SHA-256 using an additional RIPEMD-160 so that also the SHA2 blockchain record size is limited to 20 bytes.
 
 # Metadata Structure
 Metadata support is one of the new novelties introduced by the new colored coins protocol.
