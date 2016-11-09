@@ -82,8 +82,8 @@ A transaction where only asset transfer occurs, no issuance.
 
 The number of issued units. A signed integer ranging from `1..10,000,000,000,000,000 (10^16)` encoded with our [Encoding Scheme](Number Encoding).
 
-`Relevant only in the case of an issuance transaction`<br>
-`Due to a bug in the original implementation, CC version 0x01 interprets the encoded amount as (amount / 10^divisiblity)`
+&#42; Relevant only in the case of an issuance transaction<br>
+&#42; Due to a bug in the original implementation, CC version 0x01 interprets the encoded amount as (amount / 10^divisiblity)
 
 #### Issuance Flags
 
@@ -93,7 +93,7 @@ This flags specify some extra information about a newly issued asset. At the mom
 * The next bit designates whether the asset is [locked](Benefits#locked-assets) or [unlocked](Benefits#unlocked-assets)
 * The next 2 bits determine the [aggregation policy](Coloring-Scheme#asset-aggregation-policy) of the asset
 
-`Relevant only in the case of an issuance transaction`
+&#42; Relevant only in the case of an issuance transaction
 
 #### Asset Divisibility
 Asset can be assigned an integer that denotes their divisibility. For example
@@ -118,7 +118,7 @@ The 2-bit codes for each policy are as follows:
 |hybrid				 | 0x01	 |
 |dispersed			 | 0x02	 |
 
-* Note: **hybrid** is an intermediate aggregation policy and currently a placeholder for future use.
+&#42; Note: **hybrid** is an intermediate aggregation policy and currently a placeholder for future use.
 
 #### OP_CODE
 The [Issuance](#issuance_op_return) or [Transfer](#transfer_op_return) [OP_CODE](OP_CODEs)s to be executed during the processing of the transaction.
