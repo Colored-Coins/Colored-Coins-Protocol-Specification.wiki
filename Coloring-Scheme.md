@@ -53,6 +53,9 @@ In an issuance transaction a new asset is created and many of the asset's attrib
 Optionally, we can also transfer assets during an issuance transaction (even assets created in that very transaction).
 ### Transfer only transactions
 A transaction where only asset transfer occurs, no issuance.
+### Burn transactions
+In a burn transaction, a specified amount is being reduced from the total supply of an asset, i.e. these units are being "burned" and will not be available for further transfer.
+Optionally, we can also transfer assets during a burn transaction.
 
 ## Issuance Transaction Encoding
 
@@ -77,6 +80,10 @@ A transaction where only asset transfer occurs, no issuance.
 | 20     | SHA1 Torrent Hash | (*optional*), only when metadata is included| OP_RETURN<br/> or (1\|**3**) Multisig  |
 | 32     | SHA256 of [metadata](Metadata) |(*optional*), only when metadata is included<br/>Allows for torrent metadata verification| OP_RETURN <br> or (1\|**2**) or (1\|**3**) Multisig|
 | 2-9 (per<br/>instruction)| [Transfer Instruction](Transfer Instructions)| Encoding the flow of assets from inputs to outputs |OP_RETURN|
+
+## Burn Transaction Encoding
+Identical to [Transfer transaction encoding](Transfer Transaction Encoding), only that it uses **Burn** [OP_CODEs](OP_CODEs) instead of a Transfer OP_CODE.
+Also, the [Transfer Instructions](Transfer Instructions) will be interpreted differently under a specific encoding to allow the burn itself.
 
 #### Amount
 
