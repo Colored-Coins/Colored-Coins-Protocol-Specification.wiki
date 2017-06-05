@@ -14,5 +14,5 @@
     1. [Static Data](Static%20Data)
     1. [Rules](Rules)
 1. Miscellaneous
-    1. [Faq](Faq)
+    1. [FAQ](FAQ)
     1. [Data Storage Methods](Data%20Storage%20Methods)
