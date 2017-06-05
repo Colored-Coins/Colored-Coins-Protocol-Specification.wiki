@@ -23,10 +23,10 @@ The advantage given by using the blockchain as the backbone for such asset manip
 
 
 # The Colored Coins Protocol
-This document describes the Colored Coins protocol specification for issuing and transacting digital assets on top of the Bitcoin Blockchain, proposed by [Colu] (http://colu.co/).
+This document describes the Colored Coins protocol specification for issuing and transacting digital assets on top of the Bitcoin Blockchain, proposed by [Colu](https://colu.com/).
 
 This Document consists of two main parts:
-## 1. The [coloring scheme](Coloring Scheme)
+## 1. The [Coloring Scheme](Coloring%20Scheme)
 The coloring scheme describes the encoding used to encode/decode the Colored Coins data that is stored in a bitcoin transaction after the OP_RETURN operator (and sometimes in one additional multisignature output). This coloring scheme is optimized for robust functionality by inserting the most data within the current size constraints of the OP_RETURN operator (80 Bytes).
 
 ## 2. [Asset Metadata](Metadata) and the [Rule engine](Rules)
